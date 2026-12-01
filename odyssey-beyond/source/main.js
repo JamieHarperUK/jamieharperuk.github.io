@@ -19,6 +19,7 @@ const skillSheet = document.getElementById("sheet-view");
 let rulesData;
 let sheetSchema;
 let character;
+let isRolling = false;
 
 const statusMessage = (message) => {
     document.getElementById("app-status").textContent = message;
@@ -60,7 +61,16 @@ function loadCharacter() {
             clean.bio = { ...clean.bio, ...(parsed.bio || {}) };
             clean.attributes = { ...clean.attributes, ...(parsed.attributes || {}) };
             clean.skills = { ...clean.skills, ...(parsed.skills || {}) };
-            clean.pokemon = Array.isArray(parsed.pokemon) ? parsed.pokemon.slice(0, 6) : [];
+            clean.pokemon = Array.isArray(parsed.pokemon) ? parsed.pokemon.slice(0, 6).map((savedPokemon) => {
+                const pokemon = savedPokemon && typeof savedPokemon === "object" ? savedPokemon : {};
+                let attacks = Array.isArray(pokemon.attacks)
+                    ? pokemon.attacks.slice(0, 4).map((attack) => ({ ...attack }))
+                    : [];
+                if (!Array.isArray(pokemon.attacks) && typeof pokemon.attacks === "string" && pokemon.attacks.trim()) {
+                    attacks = [{ energy: "", name: pokemon.attacks, damage: "" }];
+                }
+                return { ...pokemon, attacks };
+            }) : [];
             clean.inventory = Array.isArray(parsed.inventory) ? parsed.inventory : clean.inventory;
             clean.level = Math.min(8, Math.max(1, Number(parsed.level) || 1));
             clean.xp = Math.max(0, Number(parsed.xp) || 0);
@@ -324,6 +334,11 @@ function validAttributeProgression(values, level) {
 function renderSheet() {
     const view = skillSheet;
     view.innerHTML = `
+        <div class="print-sheet-header">
+            <img src="source/images/pob_logo.png" alt="Odyssey Beyond">
+            <div><p class="eyebrow">Trainer character record</p><h1>Odyssey Beyond</h1><p>A story-first Pokémon tabletop adventure</p></div>
+            <span class="print-version">Rules ${rulesData.metadata.version}</span>
+        </div>
         <div class="page-heading"><p class="eyebrow">Character creator · autosaves in this browser</p><h1 id="sheet-title">Your Trainer sheet</h1><p>Start with the story, then shape your Trainer and their Pokémon partners.</p></div>
         <div class="sheet-toolbar">
             <span id="save-indicator" class="save-indicator">Saved on this device</span>
@@ -389,14 +404,14 @@ function renderSheet() {
         card.className = "collection-card";
         card.innerHTML = `<div class="collection-heading"><strong>Pokémon ${index + 1}</strong><button type="button" class="remove-button" data-remove="pokemon" data-index="${index}" aria-label="Remove Pokémon ${index + 1}">Remove</button></div>`;
         const grid = document.createElement("div");
-        grid.className = "collection-fields";
+        grid.className = "collection-fields pokemon-fields";
         [
             ["name", "Name", "text"], ["hp", "HP", "number"], ["type", "Type", "text"],
-            ["stage", "Evolution stage", "text"], ["attacks", "Attacks & energy costs", "textarea"],
-            ["weakness", "Weakness", "text"], ["retreat", "Retreat cost", "text"], ["notes", "Card / relationship notes", "textarea"]
+            ["stage", "Evolution stage", "text"], ["weakness", "Weakness", "text"],
+            ["retreat", "Retreat cost", "text"], ["notes", "Card / relationship notes", "textarea"]
         ].forEach(([key, label, type]) => {
             const field = document.createElement("label");
-            field.className = key === "attacks" || key === "notes" ? "field wide-field" : "field";
+            field.className = key === "notes" ? "field wide-field" : "field";
             field.appendChild(Object.assign(document.createElement("span"), { textContent: label }));
             const input = type === "textarea" ? document.createElement("textarea") : document.createElement("input");
             if (type !== "textarea") input.type = type;
@@ -410,6 +425,71 @@ function renderSheet() {
             grid.appendChild(field);
         });
         card.appendChild(grid);
+
+        const attackSection = document.createElement("section");
+        attackSection.className = "pokemon-attacks";
+        const attackHeading = document.createElement("div");
+        attackHeading.className = "attacks-heading";
+        const attackTitle = document.createElement("h4");
+        attackTitle.textContent = "Printed attacks";
+        const attackCount = document.createElement("span");
+        attackCount.className = "counter";
+        attackCount.textContent = `${(pokemon.attacks || []).length} / 4`;
+        const addAttack = document.createElement("button");
+        addAttack.type = "button";
+        addAttack.className = "button button-small button-outline";
+        addAttack.dataset.addAttack = String(index);
+        addAttack.textContent = "＋ Add attack";
+        addAttack.disabled = (pokemon.attacks || []).length >= 4;
+        attackHeading.append(attackTitle, attackCount, addAttack);
+        attackSection.appendChild(attackHeading);
+        const attackList = document.createElement("div");
+        attackList.className = "attack-list";
+        (pokemon.attacks || []).forEach((attack, attackIndex) => {
+            const attackCard = document.createElement("div");
+            attackCard.className = "attack-card";
+            const attackCardHeading = document.createElement("div");
+            attackCardHeading.className = "attack-card-heading";
+            const title = document.createElement("strong");
+            title.textContent = `Attack ${attackIndex + 1}`;
+            const removeAttack = document.createElement("button");
+            removeAttack.type = "button";
+            removeAttack.className = "remove-button";
+            removeAttack.dataset.removeAttack = String(attackIndex);
+            removeAttack.dataset.pokemonIndex = String(index);
+            removeAttack.setAttribute("aria-label", `Remove attack ${attackIndex + 1}`);
+            removeAttack.textContent = "Remove";
+            attackCardHeading.append(title, removeAttack);
+            attackCard.appendChild(attackCardHeading);
+            const attackFields = document.createElement("div");
+            attackFields.className = "attack-fields";
+            [
+                ["energy", "Energy requirement", "e.g. 1 Fire, 2 Colorless"],
+                ["name", "Attack name", "Printed attack name"],
+                ["damage", "Damage", "e.g. 30 or 20+"]
+            ].forEach(([key, label, placeholder]) => {
+                const field = document.createElement("label");
+                field.className = "field";
+                field.appendChild(Object.assign(document.createElement("span"), { textContent: label }));
+                const input = document.createElement("input");
+                input.type = "text";
+                input.maxLength = key === "damage" ? 20 : 80;
+                input.placeholder = placeholder;
+                input.value = attack[key] || "";
+                input.dataset.attackIndex = String(attackIndex);
+                input.dataset.pokemonIndex = String(index);
+                input.dataset.key = key;
+                field.appendChild(input);
+                attackFields.appendChild(field);
+            });
+            attackCard.appendChild(attackFields);
+            attackList.appendChild(attackCard);
+        });
+        if (!(pokemon.attacks || []).length) {
+            attackList.appendChild(emptyCollection("No attacks added. Add up to four attacks from the card."));
+        }
+        attackSection.appendChild(attackList);
+        card.appendChild(attackSection);
         pokemonList.appendChild(card);
     });
 
@@ -470,6 +550,14 @@ function readFormValues() {
         collection[control.dataset.index][control.dataset.key] =
             control.type === "number" ? (Number(control.value) || 0) : control.value;
     });
+    form.querySelectorAll("[data-attack-index]").forEach((control) => {
+        const pokemon = character.pokemon[control.dataset.pokemonIndex];
+        if (!pokemon) return;
+        if (!Array.isArray(pokemon.attacks)) pokemon.attacks = [];
+        const attackIndex = Number(control.dataset.attackIndex);
+        if (!pokemon.attacks[attackIndex]) pokemon.attacks[attackIndex] = { energy: "", name: "", damage: "" };
+        pokemon.attacks[attackIndex][control.dataset.key] = control.value;
+    });
 }
 
 function updateSheetSummary() {
@@ -513,6 +601,26 @@ function bindSheetEvents() {
     form.addEventListener("input", onSheetEdit);
     form.addEventListener("change", onSheetEdit);
     form.addEventListener("click", (event) => {
+        const addAttack = event.target.closest("[data-add-attack]");
+        if (addAttack) {
+            readFormValues();
+            const pokemon = character.pokemon[Number(addAttack.dataset.addAttack)];
+            if (pokemon && pokemon.attacks.length < 4) {
+                pokemon.attacks.push({ energy: "", name: "", damage: "" });
+                saveCharacter();
+                renderSheet();
+            }
+            return;
+        }
+        const removeAttack = event.target.closest("[data-remove-attack]");
+        if (removeAttack) {
+            readFormValues();
+            const pokemon = character.pokemon[Number(removeAttack.dataset.pokemonIndex)];
+            if (pokemon) pokemon.attacks.splice(Number(removeAttack.dataset.removeAttack), 1);
+            saveCharacter();
+            renderSheet();
+            return;
+        }
         const remove = event.target.closest("[data-remove]");
         if (!remove) return;
         readFormValues();
@@ -523,7 +631,7 @@ function bindSheetEvents() {
     skillSheet.querySelector("#add-pokemon").addEventListener("click", () => {
         readFormValues();
         if (character.pokemon.length >= 6) return;
-        character.pokemon.push({});
+        character.pokemon.push({ attacks: [{ energy: "", name: "", damage: "" }] });
         saveCharacter();
         renderSheet();
     });
@@ -630,8 +738,10 @@ function updateRollMode() {
     else updateRollAttribute();
 }
 
-function rollCheck(event) {
+async function rollCheck(event) {
     event.preventDefault();
+    if (isRolling) return;
+    isRolling = true;
     const isCatch = document.getElementById("check-type").value === "catch";
     const skill = document.getElementById("roll-skill").value;
     const attribute = isCatch ? "Wisdom" : document.getElementById("roll-attribute").value;
@@ -649,9 +759,30 @@ function rollCheck(event) {
     const total = kept + modifier + proficiencyBonus + backgroundBonus + equipmentBonus;
     const success = target > 0 && total >= target;
     const result = document.getElementById("roll-result");
+    const rollButton = document.querySelector(".roll-button");
     result.classList.toggle("success", success);
     result.classList.toggle("failure", target > 0 && !success);
+    result.classList.add("rolling");
+    result.setAttribute("aria-busy", "true");
+    result.innerHTML = `<span>ROLLING THE D20</span><div class="d20-scene" aria-hidden="true"><div class="d20-die"><span id="rolling-die-value">${1 + Math.floor(Math.random() * 20)}</span></div></div><p>Finding your result…</p>`;
+    rollButton.disabled = true;
+    statusMessage("Rolling the D20.");
+
+    let animationTimer;
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        animationTimer = window.setInterval(() => {
+            const face = result.querySelector("#rolling-die-value");
+            if (face) face.textContent = String(1 + Math.floor(Math.random() * 20));
+        }, 85);
+        await new Promise((resolve) => window.setTimeout(resolve, 1050));
+    }
+    if (animationTimer) window.clearInterval(animationTimer);
+
+    result.classList.remove("rolling");
     result.innerHTML = `<span>${success ? "SUCCESS" : target > 0 ? "NOT THIS TIME" : "CHECK TOTAL"}</span><strong>${total}</strong><p>D20${dice.length > 1 ? ` rolls ${dice.join(" &amp; ")}, kept ${kept}` : ` roll ${kept}`} ${modifier >= 0 ? "+" : "−"}${Math.abs(modifier)} attribute${proficiencyBonus ? ` +${proficiencyBonus} proficiency` : ""}${backgroundBonus ? " +2 background" : ""}${equipmentBonus ? ` +${equipmentBonus} equipment` : ""}${target > 0 ? ` · target ${target}` : ""}</p>`;
+    result.removeAttribute("aria-busy");
+    rollButton.disabled = false;
+    isRolling = false;
     statusMessage(`Roll result ${total}${target > 0 ? success ? ", success." : ", below target." : "."}`);
 }
 

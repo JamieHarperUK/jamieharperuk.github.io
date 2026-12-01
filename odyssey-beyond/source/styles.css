@@ -256,6 +256,7 @@ h2 { letter-spacing: -.025em; line-height: 1.25; }
 .page-heading { margin: 3px 0 30px; }
 .page-heading h1 { font-size: clamp(34px, 4vw, 48px); }
 .page-heading > p:last-child { color: var(--muted); }
+.print-sheet-header { display: none; }
 
 .rules-layout { display: grid; grid-template-columns: 255px minmax(0, 1fr); align-items: start; gap: 34px; }
 .rules-sidebar {
@@ -353,6 +354,18 @@ h2 { letter-spacing: -.025em; line-height: 1.25; }
 .collection-heading { display: flex; justify-content: space-between; align-items: center; margin-bottom: 11px; font-size: 12px; }
 .collection-fields { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
 .collection-fields .wide-field { grid-column: span 2; }
+.pokemon-fields { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.pokemon-fields .wide-field { grid-column: 1 / -1; }
+.pokemon-attacks { margin-top: 15px; padding-top: 13px; border-top: 1px solid var(--line); }
+.attacks-heading { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+.attacks-heading h4 { margin: 0; font: 600 12px "Space Grotesk", sans-serif; }
+.attacks-heading .counter { margin-left: auto; }
+.attack-list { display: grid; gap: 8px; }
+.attack-card { padding: 11px; border: 1px solid var(--line); border-radius: 8px; background: rgba(8,12,17,.22); }
+.attack-card-heading { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; font-size: 10px; }
+.attack-fields { display: grid; grid-template-columns: 1.15fr 1.4fr .7fr; gap: 9px; }
+.attack-fields input { min-width: 0; }
+.attack-fields input::placeholder { color: #777f8d; font-size: 10px; }
 .remove-button { padding: 3px 7px; border: 0; border-radius: 5px; background: transparent; color: #ff9a84; cursor: pointer; font-size: 10px; }
 .remove-button:hover { background: rgba(255,136,110,.1); }
 .empty-state { margin: 0; padding: 14px; border: 1px dashed var(--line); border-radius: 9px; color: var(--muted); font-size: 11px; }
@@ -389,6 +402,27 @@ h2 { letter-spacing: -.025em; line-height: 1.25; }
 .roll-result.success { border-color: rgba(201,239,106,.5); background: rgba(201,239,106,.1); }
 .roll-result.failure { border-color: rgba(255,136,110,.35); background: rgba(255,136,110,.07); }
 .roll-result.failure > span { color: #ff9f8b; }
+.roll-result.rolling { display: flex; min-height: 205px; flex-direction: column; align-items: center; justify-content: center; gap: 7px; border-color: rgba(201,239,106,.38); background: radial-gradient(circle at center, rgba(201,239,106,.1), rgba(201,239,106,.025) 65%); }
+.d20-scene { display: grid; width: 110px; height: 110px; place-items: center; perspective: 420px; }
+.d20-die {
+    display: grid;
+    width: 78px;
+    height: 86px;
+    place-items: center;
+    clip-path: polygon(50% 0, 88% 14%, 100% 48%, 82% 86%, 50% 100%, 15% 86%, 0 48%, 12% 14%);
+    background: linear-gradient(145deg, #e5ffa2 1%, #c9ef6a 48%, #84aa39 100%);
+    color: #17200c;
+    filter: drop-shadow(0 10px 12px rgba(0,0,0,.4));
+    animation: d20-tumble .82s cubic-bezier(.36,.07,.19,.97) infinite;
+}
+.d20-die span { font: 700 29px "Space Grotesk", sans-serif; text-shadow: 0 1px 0 rgba(255,255,255,.35); }
+.roll-result.rolling > p { color: var(--muted); }
+@keyframes d20-tumble {
+    0% { transform: rotateX(0) rotateY(0) rotateZ(0) scale(.9); }
+    30% { transform: rotateX(125deg) rotateY(85deg) rotateZ(72deg) scale(1.05); }
+    65% { transform: rotateX(235deg) rotateY(210deg) rotateZ(210deg) scale(.96); }
+    100% { transform: rotateX(360deg) rotateY(360deg) rotateZ(360deg) scale(.9); }
+}
 .roll-result:not(:has(strong)) { display: flex; flex-direction: column; justify-content: center; }
 .quick-tools .eyebrow { margin-bottom: 6px; }
 .quick-tools h2 { margin-bottom: 14px; }
@@ -410,8 +444,11 @@ h2 { letter-spacing: -.025em; line-height: 1.25; }
     .rules-layout { grid-template-columns: 210px minmax(0,1fr); gap: 20px; }
     .sheet-layout { grid-template-columns: minmax(0, 1fr) 230px; }
     .tools-layout { grid-template-columns: minmax(0,1fr) 310px; }
-    .collection-fields { grid-template-columns: repeat(2, minmax(0,1fr)); }
+    .collection-fields, .pokemon-fields { grid-template-columns: repeat(2, minmax(0,1fr)); }
     .collection-fields .wide-field { grid-column: 1 / -1; }
+    .pokemon-fields .wide-field { grid-column: 1 / -1; }
+    .attack-fields { grid-template-columns: 1fr 1fr; }
+    .attack-fields .field:first-child { grid-column: 1 / -1; }
 }
 @media (max-width: 680px) {
     .site-header { width: calc(100% - 30px); min-height: auto; flex-wrap: wrap; gap: 10px; padding: 12px 0; }
@@ -446,7 +483,10 @@ h2 { letter-spacing: -.025em; line-height: 1.25; }
 @media (max-width: 430px) {
     .form-grid, .attribute-grid, .skill-grid, .dice-card form { grid-template-columns: 1fr; }
     .wide-field, .dice-card form > .field:nth-child(4), .dice-card form > .field:nth-child(5), .roll-options, .roll-button { grid-column: auto; }
-    .collection-fields { grid-template-columns: 1fr 1fr; }
+    .collection-fields, .pokemon-fields { grid-template-columns: 1fr 1fr; }
+    .pokemon-fields .wide-field { grid-column: 1 / -1; }
+    .attack-fields { grid-template-columns: 1fr; }
+    .attack-fields .field:first-child { grid-column: auto; }
     .inventory-row { grid-template-columns: minmax(0,1fr) 65px; }
     .inventory-row .field:nth-child(3) { grid-column: 1 / 2; }
     .inventory-row .remove-button { grid-column: 2; grid-row: 2; justify-self: end; }
@@ -454,18 +494,51 @@ h2 { letter-spacing: -.025em; line-height: 1.25; }
     .hero-actions .button { width: 100%; }
     .advantage-options { gap: 9px; }
 }
+@page { size: A4; margin: 12mm; }
 @media print {
-    :root { color-scheme: light; --ink: #111; --muted: #444; --panel: #fff; --line: #bbb; }
-    body { background: #fff; color: #111; }
-    .site-header, .site-footer, .page-heading, .sheet-toolbar, .sheet-aside, .button, .remove-button { display: none !important; }
-    main { width: 100%; }
+    :root { color-scheme: light; --ink: #172033; --muted: #4b5565; --panel: #fff; --line: #d7dce5; }
+    body { background: #fff; color: #172033; font: 10pt/1.45 "DM Sans", "Segoe UI", sans-serif; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .site-header, .site-footer, .page-heading, .sheet-toolbar, .sheet-aside, .button, .remove-button,
+    #home-view, #rules-view, #tools-view { display: none !important; }
+    main { width: 100%; min-height: 0; }
     #sheet-view { display: block !important; padding: 0; }
+    .print-sheet-header { display: flex; align-items: center; gap: 17px; margin-bottom: 14px; padding: 12px 16px; border-radius: 8px; background: #111b31; color: #f5f7fb; }
+    .print-sheet-header img { width: 138px; height: 82px; flex: 0 0 auto; border-radius: 5px; background: #111b31; object-fit: contain; }
+    .print-sheet-header div { flex: 1; }
+    .print-sheet-header .eyebrow { margin: 0 0 2px; color: #c9ef6a; font-size: 7pt; }
+    .print-sheet-header h1 { margin: 0; color: #fff; font: 700 21pt/1.1 "Space Grotesk", "Segoe UI", sans-serif; }
+    .print-sheet-header div > p:last-child { margin: 3px 0 0; color: #d7dce5; font-size: 8pt; }
+    .print-version { align-self: flex-end; color: #d7dce5; font-size: 7pt; white-space: nowrap; }
     .sheet-layout { display: block; }
     .sheet-main { gap: 8px; }
-    .sheet-card { break-inside: avoid; padding: 12px; border-color: #aaa; background: #fff; }
-    .sheet-card h2, .sheet-card h3, .sheet-card .eyebrow { color: #111; }
-    .helper-text, .inline-feedback, .counter { color: #444; }
-    .field input, .field textarea, .field select { min-height: 28px; padding: 3px; border: 0; border-bottom: 1px solid #999; border-radius: 0; background: #fff; color: #111; }
-    .skill-option, .collection-card, .inventory-row { border-color: #bbb; background: #fff; color: #111; }
-    .skill-option span, .collection-heading { color: #111; }
+    .sheet-card { break-inside: avoid; margin: 0 0 8px; padding: 11px 13px; border: 1px solid #d7dce5; border-radius: 7px; background: #fff; box-shadow: none; }
+    .section-title { margin-bottom: 8px; }
+    .section-title h2, .sheet-card h3 { color: #172033; font-size: 12pt; }
+    .sheet-card .eyebrow { color: #4e6f22; }
+    .helper-text, .inline-feedback, .counter { color: #4b5565; }
+    .helper-text { margin-bottom: 8px; font-size: 8pt; }
+    .form-grid, .attribute-grid, .skill-grid { gap: 6px; }
+    .field > span { margin-bottom: 2px; color: #394253; font-size: 7pt; }
+    .field input, .field textarea, .field select { min-height: 23px; padding: 3px 5px; border: 1px solid #d7dce5; border-radius: 4px; background: #f8f9fb; color: #172033; font-size: 8pt; }
+    .field textarea { min-height: 38px; }
+    .level-controls { gap: 7px; padding: 8px 0; }
+    .skill-option, .collection-card, .attack-card, .inventory-row { border-color: #d7dce5; background: #fbfcfe; color: #172033; }
+    .skill-option { min-height: 27px; padding: 4px 7px; }
+    .skill-option span, .collection-heading, .attack-card-heading { color: #172033; }
+    .collection-card { padding: 9px; }
+    .collection-fields { gap: 6px; }
+    .pokemon-attacks { margin-top: 8px; padding-top: 7px; border-color: #d7dce5; }
+    .attacks-heading { margin-bottom: 5px; }
+    .attacks-heading h4 { color: #172033; font-size: 9pt; }
+    .attack-list { gap: 5px; }
+    .attack-card { padding: 6px 8px; break-inside: avoid; }
+    .attack-card-heading { margin-bottom: 4px; }
+    .attack-fields { gap: 5px; }
+    .attack-fields input::placeholder { color: transparent; }
+    .inventory-row { gap: 6px; padding: 7px; }
+    .empty-state { padding: 7px; border-color: #d7dce5; color: #4b5565; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
