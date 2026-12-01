@@ -83,12 +83,12 @@
                         "Every character has six attributes.",
                         [
                             ["Attribute", "Governs"],
-                            ["Strength", ""],
-                            ["Dexterity", ""],
-                            ["Intelligence", ""],
-                            ["Wisdom", ""],
-                            ["Charisma", ""],
-                            ["Resilience", ""]
+                            ["Strength", "Physical strength, lifting and physical exertion"],
+                            ["Dexterity", "Agility, coordination and reflexes"],
+                            ["Intelligence", "Knowledge, research and problem-solving"],
+                            ["Wisdom", "Awareness, intuition and understanding Pokémon"],
+                            ["Charisma", "Persuasion, negotiation and social interaction"],
+                            ["Resilience", "Endurance, determination and resistance to hardship"]
                         ],
                         "Each attribute has a score between 1 and 5.",
                         "Brand new characters distribute the following scores:",
@@ -709,6 +709,32 @@
                         "A short rest allows players to recover and address minor problems.",
                         "A long rest in a safe location restores each non-Knocked-Out Pokémon by 20 HP.",
                         "A Pokémon Centre restores all Pokémon to full HP and can revive Knocked-Out Pokémon."
+                    ]
+                },
+                {
+                    "subtitle": "20.4 Poké Marts",
+                    "content": [
+                        "The following are suggested guide prices for items in Poké Marts. The DM may adjust prices based on the campaign setting, story and availability.",
+                        [
+                            ["Item", "Category", "Cost", "Quantity", "Effect / Rules"],
+                            ["Poké Ball", "Capture", "100", "1", "+0 bonus to Catching Roll. Consumes full turn in battle."],
+                            ["Great Ball", "Capture", "300", "1", "+2 bonus to Catching Roll. Consumes full turn in battle."],
+                            ["Ultra Ball", "Capture", "600", "1", "+4 bonus to Catching Roll. Consumes full turn in battle."],
+                            ["Poké Snack", "Capture", "150", "1", "Grants Advantage on a non-combat Catching Roll, when befriending a receptive / wary Pokémon."],
+                            
+                            ["Potion", "Medical", "100", "1", "Restores 20 HP to one Pokémon (1 medical item per turn)."],
+                            ["Super Potion", "Medical", "350", "1", "Restores 50 HP to one Pokémon (1 medical item per turn)."],
+                            ["Hyper Potion", "Medical", "700", "1", "Restores 120 HP to one Pokémon (1 medical item per turn)."],
+                            ["Revive", "Medical", "500", "1", "Revives a Knocked-Out Pokémon to 50% of its maximum HP (round down to nearest 10)."],
+                            ["Andidote", "Medical", "100", "1", "Cures status condition (future-proofing for future ruleset versions; narrative use only in v0.1)"],
+                            
+                            ["Repel", "Utility", "200", "1", "Grants Advantage on Stealth / Survival checks to avoid wild Pokémon encounters for 1 travel leg."],
+                            ["Fishing Rod", "Utility", "500", "1", "Unlocks Water-type wild encounters near rivers, lakes and coastlines."],
+                            ["Bicycle", "Utility", "1,500", "1", "Doubles overland travel speed on roads and paths. Cannot be used in forests, mountains or other difficult terrain."],
+
+                            ["Rope and Torch Set", "Exploration", "100", "1", "Essential gear for caves / ruins. Prevents Disadvantage in dark or vertical terrain (effect is removed when exiting the environment)."],
+                            ["Camping Tent", "Exploration", "400", "1", "Allows a party to take a safe Long Rest in the wilderness (+20 HP regeneration to active Pokémon roster)."]
+                        ]
                     ]
                 }
             ]
