@@ -1,0 +1,41 @@
+{
+    "metadata": {
+        "last_updated": "01-12-2026",
+        "version": "0.1"
+    },
+    "sheet_data": {
+        "bio": [
+            ["Name", "String", 50],
+            ["Gender", "String", 25],
+            ["Age", "Number", 3],
+            ["Occupation", "String", 50],
+            ["Home Town", "String", 50],
+            ["Personality", "String", 250],
+            ["Appearance", "String", 250],
+            ["Personal Motivation", "String", 500],
+            ["Long-Term Motivation", "String", 500],
+            ["Background", "String", 50],
+            ["Special Benefit", "String", 250]
+        ],
+        "attributes": [
+            ["Strength", "Number", 1],
+            ["Dexterity", "Number", 1],
+            ["Intelligence", "Number", 1],
+            ["Wisdom", "Number", 1],
+            ["Charisma", "Number", 1],
+            ["Resilience", "Number", 1]
+        ],
+        "skills": [
+            ["Athletics", "Boolean", 1],
+            ["Stealth", "Boolean", 1],
+            ["Survival", "Boolean", 1],
+            ["Investigation", "Boolean", 1],
+            ["Pokémon Knowledge", "Boolean", 1],
+            ["Medicine", "Boolean", 1],
+            ["Persuasion", "Boolean", 1],
+            ["Deception", "Boolean", 1],
+            ["Performance", "Boolean", 1],
+            ["Crafting", "Boolean", 1]
+        ]
+    }
+}

@@ -1,0 +1,972 @@
+{
+    "metadata": {
+        "last_updated": "01-12-2026",
+        "version": "0.1"
+    },
+    "sections": [
+        {
+            "title": "Section 1 - What is Odyssey Beyond?",
+            "content": [
+                "Odyssey Beyond is a tabletop roleplaying game in which players assume the roles of Pokémon Trainers living within a shared Pokémon world.",
+                "The game combines traditional tabletop roleplaying mechanics with a simplified Pokémon Trading Card Game-inspired battle system.",
+                "Players create their own characters, develop personal backstories, explore the world, interact with NPCs, complete quests, discover Pokémon and develop lasting relationships with their companions.",
+                "Pokémon battles use physical Pokémon TCG cards as the primary source of combat statistics.",
+                "The game is divided into two interconnected systems:",
+                [
+                    "<b>The Roleplaying System:</b> Governs exploration, dialogue, character development, skill checks, quests and other activities.",
+                    "<b>The Battle System:</b> Governs structured Pokémon combat using physical Pokémon cards."
+                ],
+                "The Dungeon Master (DM) manages the world, controls NPCs, creates encounters and guides the overarching narrative.",
+                "Players control their characters and the Pokémon that accompany them."
+            ]
+        },
+        {
+            "title": "Section 2 - Fundamental Principles",
+            "content": [
+                "The following principles guide the game:",
+                [
+                    "1. Storytelling is as important as battling.",
+                    "2. Every character should have their own motivations and identity.",
+                    "3. Every Pokémon should have a meaningful place in its owner’s story.",
+                    "4. Players should influence the direction of the campaign.",
+                    "5. Pokémon acquisition should happen naturally within the world (the player must own the real-world Pokémon card to allow its usage however).",
+                    "6. Physical Pokémon cards should provide the primary combat statistics.",
+                    "7. Rules should be simple enough that they don’t interrupt the adventure."
+                ],
+                "The DM should prioritise interesting outcomes over unnecessary dice rolling."
+            ]
+        },
+        {
+            "title": "Section 3 - Creating your Character",
+            "content": [
+                "Every player begins by creating an original character.",
+                "Character creation consists of:",
+                {
+                    "subtitle": "3.1 Character Identity",
+                    "content": [
+                        "Every character should have:",
+                        [
+                            "Name",
+                            "Age",
+                            "Appearance",
+                            "Personality",
+                            "Home Location",
+                            "Occupation (or Previous Occupation)",
+                            "Personal Motivation",
+                            "Long-term Ambition"
+                        ],
+                        "There are no restrictions on the type of character a player can create, provided the concept fits the campaign setting."
+                    ]
+                },
+                {
+                    "subtitle": "3.2 Backgrounds",
+                    "content": [
+                        "Every character selects a background representing their previous experiences.",
+                        "Backgrounds provide a narrative identity as well as one special benefit.",
+                        [
+                            ["Background", "Special Benefit"],
+                            ["Researcher", "Once per session, gain a +2 on a Pokémon Knowledge check"],
+                            ["Athlete", "Once per session, gain a +2 on an Athletics check"],
+                            ["Coordinator", "Once per session, gain a +2 on a Performance check"],
+                            ["Ranger", "Once per session, gain a +2 on a Survival check"],
+                            ["Collector", "Once per session, gain a +2 when identifying an unusual item or Pokémon"],
+                            ["Mechanic", "Once per session, gain a +2 on a Crafting check"],
+                            ["Former Grunt", "Once per session, gain a +2 on a Stealth or Deception check"]
+                        ],
+                        "The DM may approve alternative or additional backgrounds and benefits when crafting a campaign.",
+                        "A background bonus must be declared before the roll of the dice."
+                    ]
+                },
+                {
+                    "subtitle": "3.3 Attributes",
+                    "content": [
+                        "Every character has six attributes.",
+                        [
+                            ["Attribute", "Governs"],
+                            ["Strength", ""],
+                            ["Dexterity", ""],
+                            ["Intelligence", ""],
+                            ["Wisdom", ""],
+                            ["Charisma", ""],
+                            ["Resilience", ""]
+                        ],
+                        "Each attribute has a score between 1 and 5.",
+                        "Brand new characters distribute the following scores:",
+                        "<b>4, 3, 3, 2, 2, 1</b>",
+                        "Each score must be assigned to one attribute.",
+                        "Attribute modifiers are calculated as:",
+                        "<i>Attribute Modifier = Attribute Score - 3</i>",
+                        "Examples:",
+                        [
+                            ["Attribute Score", "Attribute Modifier"],
+                            ["1", "-2"],
+                            ["2", "-1"],
+                            ["3", "0"],
+                            ["4", "+1"],
+                            ["5", "+2"]
+                        ]
+                    ]
+                },
+                {
+                    "subtitle": "3.4 Skills",
+                    "content": [
+                        "Skills represent specific areas of expertise.",
+                        "The initial skill list is:",
+                        [
+                            ["Skill", "Common Application"],
+                            ["Athletics", "Climbing, running, swimming"],
+                            ["Stealth", "Sneaking and avoiding detection"],
+                            ["Survival", "Navigation, tracking and wilderness survival"],
+                            ["Investigation", "Searching and examining evidence"],
+                            ["Pokémon Knowledge", "Identifying species and understanding behaviour"],
+                            ["Medicine", "Treating injuries and medical situations"],
+                            ["Persuasion", "Convincing and negotiation"],
+                            ["Deception", "Lying, disguises and misdirection"],
+                            ["Performance", "Entertaining and public presentation"],
+                            ["Crafting", "Repairing and creating equipment"]
+                        ],
+                        "During character creation, a player chooses three skills in which their character is proficient.",
+                        "Proficiency provides a +2 bonus when using that skill.",
+                        "A character cannot initially be proficient in the same skill more than once."
+                    ]
+                },
+                {
+                    "subtitle": "3.5 Skills and Attributes",
+                    "content": [
+                        "As previously outlined, attributes and skills are commonly used together to perform certain checks.",
+                        "The following skills generally have the corresponding attributes (unless there is a narrative reason to allow for a different attribute to be paired):",
+                        [
+                            ["Skill", "Default Attribute"],
+                            ["Athletics", "Strength"],
+                            ["Stealth", "Dexterity"],
+                            ["Survival", "Wisdom"],
+                            ["Investigation", "Intelligence"],
+                            ["Pokémon Knowledge", "Intelligence"],
+                            ["Medicine", "Wisdom"],
+                            ["Persuasion", "Charisma"],
+                            ["Deception", "Charisma"],
+                            ["Performance", "Charisma"],
+                            ["Crafting", "Intelligence"]
+                        ],
+                        "The DM could occasionally substitute an attribute if the player’s approach justifies it."
+                    ]
+                },
+                {
+                    "subtitle": "3.6 Backstory",
+                    "content": [
+                        "Players should write a short backstory explaining:",
+                        [
+                            "Where their character came from.",
+                            "What their childhood was like.",
+                            "How they became interested in Pokémon.",
+                            "What motivates them to travel.",
+                            "What their long-term ambitions are.",
+                            "Whether they have existing friends, family or rivals."
+                        ],
+                        "Players are encouraged to establish relationships with their Pokémon before the campaign begins.",
+                        "For example, a starting Pokémon might be:",
+                        [
+                            "A family companion.",
+                            "A gift from a relative.",
+                            "A Pokémon rescued during childhood.",
+                            "A partner from a previous occupation.",
+                            "A Pokémon inherited from somebody important.",
+                            "A Pokémon discovered during a previous adventure."
+                        ],
+                        "The DM should help integrate these details into the campaign where appropriate."
+                    ]
+                },
+                {
+                    "subtitle": "3.7 Starting Equipment",
+                    "content": [
+                        "Each character begins with:",
+                        [
+                            "500 Pokédollars",
+                            "One Backpack",
+                            "Two Poké Balls",
+                            "One Potion",
+                            "One Tent"
+                        ]
+                    ]
+                },
+                {
+                    "subtitle": "3.8 Starting Pokémon",
+                    "content": [
+                        "Each character starts with two Basic Pokémon cards:",
+                        [
+                            "One designated as their primary partner.",
+                            "One additional Pokémon with an explanation in their backstory."
+                        ],
+                        "Neither can initially be a <b>Pokémon ex</b> or <b>Mega Pokémon ex</b>. The DM approves starting cards to keep the party reasonably balanced."
+                    ]
+                }
+            ]
+        },
+        {
+            "title": "Section 4 - Dice Checks",
+            "content": [
+                "The primary dice used outside battles is a twenty-sided die (D20).",
+                "When an action has an uncertain outcome, the DM may request a skill check.",
+                "The formula for a skill check is:",
+                "D20 + Attribute Modifier + Skill Proficiency",
+                "If the character performing the check is not proficient in the relevant skill, the proficiency bonus is not added.",
+                {
+                    "subtitle": "4.1 Difficulty Levels",
+                    "content": [
+                        [
+                            ["Difficulty", "Target Number"],
+                            ["Very Easy", "8"],
+                            ["Easy", "11"],
+                            ["Moderate", "14"],
+                            ["Difficult", "17"],
+                            ["Very Difficult", "20"]
+                        ],
+                        "A result equal to or greater than the target number succeeds."
+                    ]
+                },
+                {
+                    "subtitle": "4.2 Natural Roles",
+                    "content": [
+                        [
+                            "A natural 20 represents an exceptional success.",
+                            "A natural 1 represents an unfortunate complication."
+                        ],
+                        "A natural 20 does not automatically make an impossible action possible.",
+                        "Similarly, a natural 1 does not necessarily mean a catastrophic failure."
+                    ]
+                },
+                {
+                    "subtitle": "4.3 Advantage and Disadvantage",
+                    "content": [
+                        "Sometimes circumstances significantly improve or worsen an attempt.",
+                        [
+                            "<b>Advantage:</b> Roll two D20s and keep the higher result.",
+                            "<b>Disadvantage:</b> Roll two D20s and keep the lower result."
+                        ],
+                        "Advantage and disadvantage cancel each other out.",
+                        "Multiple sources of advantage do not grant additional dice."
+                    ]
+                }
+            ]
+        },
+        {
+            "title": "Section 5 - Exploration",
+            "content": [
+                "Exploration is handled through narrative descriptions and player decisions.",
+                "The DM describes locations, notable features, potential hazards and NPCs.",
+                "Players decide what they want to investigate or interact with.",
+                "Examples include:",
+                [
+                    "Exploring a forest.",
+                    "Searching an abandoned building.",
+                    "Investigating strange Pokémon behaviour.",
+                    "Discovering hidden locations.",
+                    "Navigating unfamiliar terrain.",
+                    "Finding resources.",
+                    "Interacting with local wildlife."
+                ],
+                "The DM should not require a dice roll for every single action.",
+                "If an action is straightforward, and there is no meaningful uncertainty, it should simply succeed."
+            ]
+        },
+        {
+            "title": "Section 6 - Social Interaction",
+            "content": [
+                "NPCs should have their own personalities, motivations and opinions.",
+                "Players may use roleplaying and appropriate skill checks in order to influence them.",
+                "A successful Persuasion check does not force an NPC to abandon their fundamental beliefs. Instead, it determines whether the character can convince the NPC that their proposal is reasonable.",
+                "The DM should consider:",
+                [
+                    "The NPC’s personality.",
+                    "Their existing relationship with the player.",
+                    "The circumstances.",
+                    "The player’s approach.",
+                    "The consequences of agreeing."
+                ]
+            ]
+        },
+        {
+            "title": "Section 7 - Pokémon Rosters",
+            "content": [
+                "Each character may maintain a collection of up to six active roster Pokémon.",
+                "Additional Pokémon must be kept at an appropriate storage location, such as a Pokémon Centre or another agreed campaign facility.",
+                "During battles, each character may use:",
+                [
+                    "One Active Pokémon",
+                    "Up to three Benched Pokémon"
+                ],
+                "The remaining roster of Pokémon cannot participate in that battle unless the encounter specifically allows for a change before combat begins."
+            ]
+        },
+        {
+            "title": "Section 8 - Pokémon Cards",
+            "content": [
+                "Physical Pokémon TCG cards represent the Pokémon owned by each player.",
+                "The card determines the Pokémon’s battle statistics.",
+                "These include:",
+                [
+                    "Name",
+                    "HP",
+                    "Type",
+                    "Evolution Stage",
+                    "Attack Names",
+                    "Attack Damage",
+                    "Energy Requirements",
+                    "Weakness",
+                    "Retreat Cost"
+                ],
+                "The physical card is the authoritative reference for these statistics.",
+                "A player should keep a copy of each of their Pokémon’s corresponding cards with their character sheet or in a separate Pokémon roster binder.",
+                {
+                    "subtitle": "8.1 Card Availability",
+                    "content": [
+                        "The game does not require players to purchase additional cards.",
+                        "Acceptable options include:",
+                        [
+                            "Cards already owned by the player.",
+                            "Cards borrowed from another player.",
+                            "Shared DM cards.",
+                            "Printed proxies used for tabletop playtesting."
+                        ],
+                        "A proxy should accurately represent the chosen Pokémon card, and must be approved for use by the DM prior to being used in a given campaign."
+                    ]
+                },
+                {
+                    "subtitle": "8.2 Card Compatibility",
+                    "content": [
+                        "The system is designed to accommodate physical Pokémon TCG cards from different expansions.",
+                        "For the initial ruleset:",
+                        [
+                            "Use the card’s printed HP.",
+                            "Use the printed Attack Names and Energy Costs.",
+                            "Use the printed Attack Damage.",
+                            "Use the printed Weakness.",
+                            "Use the printed Retreat Cost.",
+                            "Use the printed evolutionary line."
+                        ],
+                        "Ignore Resistance.",
+                        "Ignore Pokémon Abilities.",
+                        "Ignore special card effects and status conditions during battles in version 0.1.",
+                        "If an attack has a fixed printed damage value, use that value.",
+                        "For attacks with variable damage, use the minimum printed damage.",
+                        "This deliberately removes some complexity while we test the core system."
+                    ]
+                }
+            ]
+        },
+        {
+            "title": "Section 9 - Pokémon Relationships",
+            "content": [
+                "Every Pokémon has an individual relationship with their owner.",
+                "Relationships are divided into four stages:",
+                [
+                    ["Stage", "Description"],
+                    ["New Acquaintance", "Newly acquired or unfamiliar Pokémon"],
+                    ["Companion", "Beginning to trust its owner"],
+                    ["Trusted Partner", "Strong established relationship"],
+                    ["Unbreakable Bond", "Exceptional mutual understanding"]
+                ],
+                "The DM determines when a Pokémon reaches a new stage.",
+                "Progress should reflect meaningful events rather than simply the passage of time.",
+                "Possible milestones could include:",
+                [
+                    "Protecting its owner.",
+                    "Overcoming a fear.",
+                    "Helping another Pokémon.",
+                    "Participating in a significant adventure.",
+                    "Resolving a conflict.",
+                    "Developing mutual trust."
+                ],
+                "Relationship stages provide narrative benefits, not automatic increases to card statistics.",
+                "Examples include:",
+                [
+                    "Being more willing to assist during exploration.",
+                    "Becoming comfortable with unfamiliar environments.",
+                    "Helping with specific skill checks.",
+                    "Recognising when its owner is distressed.",
+                    "Participating in special story moments."
+                ]
+            ]
+        },
+        {
+            "title": "Section 10 - Battle Overview",
+            "content": [
+                "Pokémon battles use a simplified, card-based system inspired by Pokémon TCG Pocket.",
+                "The purpose is to retain the recognisable mechanics of Pokémon card battles without requiring the full complexity of the traditional trading card game.",
+                "The initial battle rules use:",
+                [
+                    "One Active Pokémon",
+                    "Up to three Benched Pokémon",
+                    "Energy generation",
+                    "One Energy attachment per turn",
+                    "Pokémon attacks",
+                    "Evolution",
+                    "Retreating",
+                    "Weakness",
+                    "Knockout points"
+                ],
+                "Battles end when a battler reaches three points."
+            ]
+        },
+        {
+            "title": "Section 11 - Preparing for Battle",
+            "content": [
+                "Each battler selects the Pokémon they intend to use.",
+                "The battlers then:",
+                [
+                    "1. Select One Active Pokémon.",
+                    "2. Select up to three Benched Pokémon.",
+                    "3. Place the remaining Pokémon roster outside the battle.",
+                    "4. Place damage counters or dice nearby.",
+                    "5. Prepare Energy tokens."
+                ],
+                "The DM determines which Pokémon are participating in a wild or NPC encounter.",
+                {
+                    "subtitle": "11.1 Battle Turn Order",
+                    "content": [
+                        "The DM may determine which battler goes first in an NPC or wild encounter, or choose to allow a coin toss decision to allow a battler to choose who goes first. Whichever fits the narrative best.",
+                        "Battlers alternate turns. And while the first battler cannot attack during their first turn, all other normal turn actions remain available."
+                    ]
+                }
+            ]
+        },
+        {
+            "title": "Section 12 - Energy System",
+            "content": [
+                "The Energy system replaces the need for physical Energy cards.",
+                "Each battler generates one Energy per turn.",
+                "Energy is represented by tokens, counters or another agreed marker.",
+                "At the beginning of their turn, the battler chooses one Energy type that appears among the Pokémon currently participating in their battle.",
+                "The chosen Energy can then be attached to any one of their Pokémon in play.",
+                "Energy remains attached until either battle ends, or said Pokémon is knocked out.",
+                "Only one Energy may be attached per turn.",
+                {
+                    "subtitle": "12.1 Paying Attack Costs",
+                    "content": [
+                        "The Energy requirements printed on the Pokémon card must be satisfied.",
+                        "For example:",
+                        [
+                            "One Fire Energy",
+                            "One Colourless Energy"
+                        ],
+                        "Can be paid using:",
+                        [
+                            "One Fire Energy",
+                            "One additional Energy of any type."
+                        ],
+                        "Colourless requirements can be satisfied by any Energy type.",
+                        "Energy cannot be transferred between Pokémon."
+                    ]
+                },
+                {
+                    "subtitle": "12.2 Energy Generation Example",
+                    "content": [
+                        "A battler has:",
+                        [
+                            "Charmander",
+                            "Bulbasaur",
+                            "Squirtle"
+                        ],
+                        "During their turn, they may generate one Energy of a type represented by their Pokémon in play.",
+                        "They choose Fire Energy and attach it to Charmander. Now, on their next turn, they may generate another Energy and attach it to any one of their Pokémon again."
+                    ]
+                }
+            ]
+        },
+        {
+            "title": "Section 13 - Battle Turn Structure",
+            "content": [
+                "Each turn follows this order:",
+                [
+                    "<b>1. Generate Energy:</b> Generate one Energy token and attach it to one Pokémon.",
+                    "<b>2. Evolve Pokémon:</b> The battler may evolve eligible Pokémon.",
+                    "<b>3. Retreat or Switch:</b> The battler may retreat their Active Pokémon by paying its printed Retreat Cost. A retreat can only happen once per turn.",
+                    "<b>4. Attack:</b> The Active Pokémon may use one available attack if it has sufficient Energy attached. Attacking ends the battler’s turn. A battler may also choose not to attack."
+                ],
+                {
+                    "subtitle": "13.1 Evolution",
+                    "content": [
+                        "Pokémon evolve according to their printed evolutionary line.",
+                        "The following restrictions apply:",
+                        [
+                            "A Pokémon cannot evolve during the same turn that it entered play.",
+                            "A Pokémon cannot evolve during the battler’s first turn.",
+                            "A Pokémon must evolve from the correct preceding stage.",
+                            "Evolution replaces the previous Pokémon card.",
+                            "Attached Energy remains attached.",
+                            "Existing damage counters remain attached."
+                        ],
+                        "For simplicity, evolution restores the Pokémon’s maximum HP difference.",
+                        "Example:",
+                        "A Charmander has 70 HP and has taken 30 damage.",
+                        "It evolves into Charmeleon with 100 HP.",
+                        "Its damage remains 30, meaning it now has 70 HP remaining."
+                    ]
+                }
+            ]
+        },
+        {
+            "title": "Section 14 - Attacking and Damage",
+            "content": [
+                "When attacking, the battler announces which attack they are using.",
+                "If sufficient Energy is attached, the attack succeeds. Damage is then calculated using the printed attack damage.",
+                {
+                    "subtitle": "14.1 Weakness",
+                    "content": [
+                        "If the defending Pokémon is weak to the attacking Pokémon’s type, add 20 damage.",
+                        "Example:",
+                        "A Fire-type Pokémon attacks a Grass-type Pokémon with a printed damage value of 40.",
+                        "The Grass-type Pokémon has Fire Weakness.",
+                        "Final damage:",
+                        "<i>40 + 20 = 60</i>"
+                    ]
+                },
+                {
+                    "subtitle": "14.2 Knockouts",
+                    "content": [
+                        "When damage equals or exceeds a Pokémon’s current HP, it is deemed to have been Knocked Out.",
+                        "The opposing battler then receives points:",
+                        [
+                            ["Pokémon Defeated", "Points Awarded"],
+                            ["Regular Pokémon", "1"],
+                            ["Pokémon ex", "2"],
+                            ["Mega Pokémon ex", "3"]
+                        ],
+                        "The defeated Pokémon is removed from play.",
+                        "If the battler has Benched Pokémon, one must be chosen to become the Active Pokémon. However, if the battler has no remaining Pokémon in play, they lose the battle."
+                    ]
+                }
+            ]
+        },
+        {
+            "title": "Section 15 - Retreating",
+            "content": [
+                "A battler may retreat their Active Pokémon once per turn.",
+                "To retreat:",
+                [
+                    "1. Pay the Retreat Cost printed on the card.",
+                    "2. Move the Active Pokémon to the Bench.",
+                    "3. Promote a Benched Pokémon to the Active position."
+                ],
+                "If the Pokémon has no Retreat Cost, it can retreat without spending Energy.",
+                "When a Pokémon retreats, the battler discards Energy attached to that Pokémon equal to its Retreat Cost (regardless of Energy type)."
+            ]
+        },
+        {
+            "title": "Section 16 - Winning a Battle",
+            "content": [
+                "The first battler to accumulate three knockout points wins the battle.",
+                "A battler also loses if they have no Pokémon remaining in play.",
+                "The DM may modify victory conditions for special encounters, tournaments or story-specific battles.",
+                {
+                    "subtitle": "16.1 Battle Conclusion",
+                    "content": [
+                        "When a battle ends:",
+                        [
+                            "Record the outcome.",
+                            "Record any important narrative developments.",
+                            "Return Pokémon cards to their respective owners.",
+                            "Remove battle-only Energy.",
+                            "Retain any damage counters until the Pokémon receives appropriate treatment."
+                        ],
+                        "Pokémon that were Knocked Out retain their remaining HP.",
+                        "Knocked Out Pokémon cannot participate in another battle until they have been revived."
+                    ]
+                }
+            ]
+        },
+        {
+            "title": "Section 17 - Wild Pokémon Encounters",
+            "content": [
+                "Wild encounters are introduced by the DM.",
+                "Players may discover Pokémon through:",
+                [
+                    "Exploration.",
+                    "Environmental clues.",
+                    "NPC information.",
+                    "Quests.",
+                    "Special events.",
+                    "Player-requested encounters."
+                ],
+                "The DM decides which species may appear, taking into account the environment, story and campaign progression.",
+                "Players should be able to request specific Pokémon they would like to encounter.",
+                "However a request does not guarantee an encounter or successful capture."
+            ]
+        },
+        {
+            "title": "Section 18 - Catching Attempts",
+            "content": [
+                "A Pokémon does not automatically join a player after being defeated.",
+                "Catching is a separate action.",
+                "A player may attempt to catch a wild Pokémon when the DM considers the circumstances appropriate.",
+                "Possible approaches may include:",
+                [
+                    "Using a Poké Ball.",
+                    "Offering food.",
+                    "Helping an injured Pokémon.",
+                    "Developing trust.",
+                    "Approaching carefully.",
+                    "Establishing a connection through roleplaying."
+                ],
+                {
+                    "subtitle": "18.1 Battle Conclusion",
+                    "content": [
+                        "When a catching attempt requires a roll:",
+                        "<i>D20 + Wisdom Modifier + Relevant Skill Proficiency</i>",
+                        "The DM determines the difficulty:",
+                        [
+                            ["Circumstances", "Target Number"],
+                            ["Pokémon is receptive or has willingly approached", "8"],
+                            ["Pokémon is calm and cooperative", "11"],
+                            ["Pokémon is wary", "14"],
+                            ["Pokémon is frightened or resistant", "17"],
+                            ["Pokémon is exceptionally hostile", "20"]
+                        ],
+                        "A successful roll means the Pokémon agrees to join the player or is successfully caught.",
+                        "A failed roll may mean the Pokémon escapes, refuses or requires further interaction.",
+                        "The DM should consider alternative outcomes rather than treating every failed attempt as a permanent failure."
+                    ]
+                },
+                {
+                    "subtitle": "18.2 Capture Equipment",
+                    "content": [
+                        "Poké Balls and other capture equipment can provide bonuses when used.",
+                        [
+                            ["Equipment", "Catching Bonus"],
+                            ["Poké Ball", "+0"],
+                            ["Great Ball", "+2"],
+                            ["Ultra Ball", "+4"]
+                        ],
+                        "These bonuses apply only to the catching roll."
+                    ]
+                },
+                {
+                    "subtitle": "18.3 Pokémon Cards After Capture",
+                    "content": [
+                        "Once a Pokémon joins a player, the corresponding card is added to their roster.",
+                        "If an appropriate card is unavailable, the DM may approve the use of a proxy.",
+                        "The proxy should represent the correct Pokémon and its intended battle form.",
+                        "The player must also record how the Pokémon was acquired."
+                    ]
+                }
+            ]
+        },
+        {
+            "title": "Section 19 - Pokédollars",
+            "content": [
+                "Pokédollars are the primary currency.",
+                "Players may earn Pokédollars through:",
+                [
+                    "Completing quests.",
+                    "Working for NPCs.",
+                    "Winning competitions.",
+                    "Selling approved items.",
+                    "Completing professional activities.",
+                    "Beating certain NPCs in battles."
+                ],
+                "The DM determines appropriate rewards.",
+                "Suggested starting funds: <b>500 Pokédollars per player</b>."
+            ]
+        },
+        {
+            "title": "Section 20 - Items",
+            "content": [
+                "Items are divided into categories.",
+                [
+                    ["Category", "Examples"],
+                    ["Medical", "Potion, Super Potion, Antidote, Revive"],
+                    ["Capture", "Poké Ball, Great Ball, Ultra Ball"],
+                    ["Exploration", "Rope, Torch, Camping Equipment"],
+                    ["Utility", "Bicycle, Fishing Rod, Repel"],
+                    ["Quest Items", "Keys, Letters, Artefacts"],
+                    ["Collecibiles", "Fossils, Memorabilia"]
+                ],
+                {
+                    "subtitle": "20.1 Medical Items",
+                    "content": [
+                        "For the initial ruleset:",
+                        [
+                            "Potion restores 20 HP.",
+                            "Super Potion restores 50 HP.",
+                            "Revive restores a Knocked Out Pokémon to 50% of its maximum HP."
+                        ],
+                        "Healing items may be used both inside and outside of battle in version 0.1. However, it is worth noting that while using medical items inside a battle, only one item can be used per turn.",
+                        "In addition, the DM may also introduce other items as the campaign develops."
+                    ]
+                },
+                {
+                    "subtitle": "20.2 Pokémon Centres",
+                    "content": [
+                        "Pokémon Centres provide a full recovery service.",
+                        "When a player has access to a Pokémon Centre, their Pokémon can be fully healed.",
+                        "The DM may introduce costs or restrictions when appropriate to the story."
+                    ]
+                },
+                {
+                    "subtitle": "20.3 Resting",
+                    "content": [
+                        "A player (and / or their party) can establish a camp or take a suitable rest.",
+                        "A short rest allows players to recover and address minor problems.",
+                        "A long rest in a safe location restores each non-Knocked-Out Pokémon by 20 HP.",
+                        "A Pokémon Centre restores all Pokémon to full HP and can revive Knocked-Out Pokémon."
+                    ]
+                }
+            ]
+        },
+        {
+            "title": "Section 21 - Experience Points",
+            "content": [
+                "Players can earn Experience Points (XP) through meaningful participation in the campaign.",
+                "XP should reward more than battling.",
+                "Examples include:",
+                [
+                    "Completing quests.",
+                    "Resolving important conflicts.",
+                    "Discovering significant locations.",
+                    "Developing important relationships.",
+                    "Achieving personal objectives.",
+                    "Overcoming difficult challenges.",
+                    "Making meaningful contributions to the story."
+                ],
+                "Suggested rewards:",
+                [
+                    ["Achievement", "XP"],
+                    ["Minor Objective", "1"],
+                    ["Significant Quest", "2"],
+                    ["Major Campaign Milestone", "2"],
+                    ["Personal Character Milestone", "1"],
+                    ["Major Story Conclusion", "3"]
+                ],
+                "The DM should award XP at the end of a session or significant story event.",
+                "Repeatedly performing the same trivial activity does not generate additional XP."
+            ]
+        },
+        {
+            "title": "Section 22 - Character Levels",
+            "content": [
+                "Characters begin at Level 1.",
+                [
+                    ["Level", "Total XP Required"],
+                    ["1", "0"],
+                    ["2", "3"],
+                    ["3", "6"],
+                    ["4", "10"],
+                    ["5", "15"],
+                    ["6", "21"],
+                    ["7", "27"],
+                    ["8", "34"]
+                ],
+                "At each new level, the character receives a progression reward.",
+                [
+                    ["Level", "Reward"],
+                    ["2", "Increase one attribute by 1"],
+                    ["3", "Gain one additional skill proficiency"],
+                    ["4", "Increase one attribute by 1"],
+                    ["5", "Gain one additional skill proficiency"],
+                    ["6", "Increase one attribute by 1"],
+                    ["7", "Gain one additional skill proficiency"],
+                    ["8", "Increase one attribute by 1"]
+                ],
+                "Attributes cannot exceed their maximum of 5.",
+                "Additional levels may be introduced in future versions."
+            ]
+        },
+        {
+            "title": "Section 23 - Pokémon Progression",
+            "content": [
+                "Pokémon develop through their relationships and experiences.",
+                "The DM may award relationship milestones when appropriate.",
+                "Mechanical evolution follows the Pokémon’s card evolutionary line.",
+                "Pokémon do not receive independent damage or HP increases through XP, instead their printed statistics remain authoritative."
+            ]
+        },
+        {
+            "title": "Section 24 - Campaign Structure",
+            "content": [
+                "The DM creates a shared setting and overarching campaign.",
+                "The campaign may take place in:",
+                [
+                    "An established Pokémon region.",
+                    "An original Pokémon region.",
+                    "A combination of existing locations and original material."
+                ],
+                "There is no mandatory Pokémon League storyline.",
+                "Campaigns may focus on:",
+                [
+                    "Exploration.",
+                    "Research.",
+                    "Pokémon Conservation.",
+                    "Competitions.",
+                    "Gym Challenges.",
+                    "Mystery and Investigation.",
+                    "Personal Character Development.",
+                    "Rivalries.",
+                    "Regional Conflicts."
+                ],
+                "Players should have individual objectives that can develop alongside the main campaign."
+            ]
+        },
+        {
+            "title": "Section 25 - Quest Types",
+            "content": [
+                "Quests are divided into three categories.",
+                [
+                    ["Quest Type", "Description"],
+                    ["Main Quest", "Advance the main campaign narrative."],
+                    ["Side Quest", "Provide optional adventures, rewards and opportunities for exploration."],
+                    ["Personal Quest", "Focus on the ambitions, relationships and histories of individual characters."]
+                ],
+                "All three should contribute to the campaign in some way."
+            ]
+        },
+        {
+            "title": "Section 26 - Player-Requested Encounters",
+            "content": [
+                "Players may submit Pokémon encounter requests to the DM between sessions.",
+                "Each request should include:",
+                [
+                    "Desired Pokémon.",
+                    "Reason for wanting to encounter it.",
+                    "Any relevant backstory.",
+                    "Preferred acquisition method, if applicable."
+                ],
+                "The DM considers these requests when planning future sessions.",
+                "Requests do not constitute guarantees.",
+                "The DM may introduce alternative encounters if the requested Pokémon does not fit the immediate setting.",
+                "The goal is to create opportunities that feel natural rather than inserting Pokémon arbitrarily."
+            ]
+        },
+        {
+            "title": "Section 27 - NPCs",
+            "content": [
+                "Important NPCs should have:",
+                [
+                    "A name.",
+                    "A personality.",
+                    "A motivation.",
+                    "A disposition towards the players.",
+                    "A relevant history.",
+                    "Potential relationships with the party."
+                ],
+                "NPCs can become recurring characters, allies, rivals or antagonists.",
+                "The DM should allow relationships to develop through player decisions."
+            ]
+        },
+        {
+            "title": "Section 28 - DM Responsibilities",
+            "content": [
+                "The DM is responsible for:",
+                [
+                    "Establishing the campaign setting.",
+                    "Describing locations and environments.",
+                    "Controlling NPCs.",
+                    "Creating quests and encounters.",
+                    "Managing wild Pokémon appearances.",
+                    "Running opposing Pokémon during NPC or wild Pokémon battles.",
+                    "Adjudicating skill checks.",
+                    "Awarding XP and progression.",
+                    "Tracking campaign continuity.",
+                    "Ensuring players have meaningful opportunities to influence the story."
+                ],
+                "The DM is not expected to prepare every possible outcome.",
+                "Improvisation is strongly encouraged."
+            ]
+        },
+        {
+            "title": "Section 29 - Encounter Preparation",
+            "content": [
+                "Before each session, the DM should consider:",
+                [
+                    "What is happening in the world?",
+                    "What opportunities are available to the players?",
+                    "Which NPCs are relevant?",
+                    "What locations might be explored?",
+                    "Which Pokémon could appear?",
+                    "What consequences might follow from player decisions?"
+                ],
+                "The DM should also consider the personal goals of each player’s character."
+            ]
+        },
+        {
+            "title": "Section 30 - Battle Balancing",
+            "content": [
+                "The DM should avoid using extremely powerful Pokémon against inexperienced players without a suitable narrative reason.",
+                "Wild encounters should be selected based on:",
+                [
+                    "The current campaign stage.",
+                    "The number of participating players.",
+                    "Their available Pokémon.",
+                    "Their previous battle experience.",
+                    "The narrative purpose of the encounter."
+                ],
+                "The DM should also consider that physical Pokémon cards can vary significantly in power.",
+                "For the initial playtesting, comparable cards should be used wherever possible."
+            ]
+        },
+        {
+            "title": "Quick Reference",
+            "content": [
+                {
+                    "subtitle": "Core Dice Mechanics",
+                    "content": [
+                        "<b>Skill Check:</b>",
+                        "<i>D20 + Attribute Modifier + Proficiency (if applicable)</i>",
+                        " ",
+                        "<b>Catching Check:</b>",
+                        "<i>D20 + Wisdom Modifier + Relevant Proficiency + Capture Equipment Bonus (if applicable)</i>",
+                        " ",
+                        "<b>Difficulty:</b>",
+                        [
+                            "<i>Very Easy (8)</i>",
+                            "<i>Easy (11)</i>",
+                            "<i>Moderate (14)</i>",
+                            "<i>Difficult (17)</i>",
+                            "<i>Very Difficult (20)</i>"
+                        ],
+                        " ",
+                        "<b>Advantage:</b>",
+                        "<i>Roll twice and keep the higher result.</i>",
+                        " ",
+                        "<b>Disadvantage:</b>",
+                        "<i>Roll twice and keep the lower result.</i>"
+                    ]
+                },
+                {
+                    "subtitle": "Core Battle Mechanics",
+                    "content": [
+                        [
+                            "One Active Pokémon.",
+                            "Up to three Benched Pokémon.",
+                            "One Energy generation per turn.",
+                            "One Energy attachment per turn.",
+                            "Energy remains attached until battle ends (or until the Pokémon is Knocked-Out).",
+                            "One attack per turn.",
+                            "The battler who goes first cannot attack during their first turn.",
+                            "Pokémon evolutions must follow printed evolutionary lines.",
+                            "Weakness adds 20 damage to incoming attacks.",
+                            "Resistance and card abilities are ignored.",
+                            "Knocking out a <b>Regular Pokémon</b> is worth <b>1 point</b>.",
+                            "Knocking out a <b>Pokémon ex</b> is worth <b>2 points</b>.",
+                            "Knocking out a <b>Mega Pokémon ex</b> is worth <b>3 points</b>.",
+                            "First battler to three points wins."
+                        ]
+                    ]
+                },
+                {
+                    "subtitle": "Core Character Progression",
+                    "content": [
+                        [
+                            "Six attributes.",
+                            "Three starting skill proficiencies.",
+                            "One background benefit.",
+                            "XP awarded for meaningful participation.",
+                            "Eight character levels in the initial ruleset.",
+                            "Pokémon relationships progress through narrative milestones.",
+                            "Pokémon combat statistics remain tied to the physical card counterparts."
+                        ]
+                    ]
+                }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<!-- Unofficial fan-made Pokémon tabletop roleplaying resource; not affiliated with The Pokémon Company. -->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#111827">
+    <meta name="description" content="Explore the Odyssey Beyond tabletop rules, build a Trainer character, and roll checks.">
+    <link rel="stylesheet" href="source/styles.css">
+    <link rel="shortcut icon" href="source/images/pob_icon.png" type="image/png">
+    <title>Odyssey Beyond — Pokémon Tabletop Roleplaying</title>
+    <script src="source/main.js" defer></script>
+</head>
+<body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <header class="site-header">
+        <a class="brand" href="#home" data-open-view="home" aria-label="Odyssey Beyond home">
+            <img src="source/images/pob_icon.png" alt="" width="42" height="42">
+            <span><strong>ODYSSEY</strong><small>BEYOND</small></span>
+        </a>
+        <nav class="top-nav" aria-label="Main navigation">
+            <button type="button" class="nav-button active" data-view="home">Home</button>
+            <button type="button" class="nav-button" data-view="rules">Rules</button>
+            <button type="button" class="nav-button" data-view="sheet">Character sheet</button>
+            <button type="button" class="nav-button" data-view="tools">Dice &amp; tools</button>
+        </nav>
+    </header>
+    <main id="main-content">
+        <div id="app-status" class="sr-only" role="status" aria-live="polite"></div>
+        <section id="home-view" class="view active" aria-labelledby="welcome-title"></section>
+        <section id="rules-view" class="view" aria-labelledby="rules-title" hidden></section>
+        <section id="sheet-view" class="view" aria-labelledby="sheet-title" hidden></section>
+        <section id="tools-view" class="view" aria-labelledby="tools-title" hidden></section>
+    </main>
+    <footer class="site-footer">
+        <p>Odyssey Beyond is an unofficial fan-made tabletop roleplaying game and is not affiliated with, endorsed by, or sponsored by The Pokémon Company.</p>
+        <p>Pokémon and all related names and imagery are trademarks of their respective owners. Ruleset version <span id="rules-version">—</span>.</p>
+    </footer>
+</body>
+</html>
