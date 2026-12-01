@@ -726,7 +726,7 @@
                             ["Super Potion", "Medical", "350", "1", "Restores 50 HP to one Pokémon (1 medical item per turn)."],
                             ["Hyper Potion", "Medical", "700", "1", "Restores 120 HP to one Pokémon (1 medical item per turn)."],
                             ["Revive", "Medical", "500", "1", "Revives a Knocked-Out Pokémon to 50% of its maximum HP (round down to nearest 10)."],
-                            ["Andidote", "Medical", "100", "1", "Cures status condition (future-proofing for future ruleset versions; narrative use only in v0.1)"],
+                            ["Antidote", "Medical", "100", "1", "Cures status condition (future-proofing for future ruleset versions; narrative use only in v0.1)"],
                             
                             ["Repel", "Utility", "200", "1", "Grants Advantage on Stealth / Survival checks to avoid wild Pokémon encounters for 1 travel leg."],
                             ["Fishing Rod", "Utility", "500", "1", "Unlocks Water-type wild encounters near rivers, lakes and coastlines."],
