@@ -28,6 +28,9 @@
           "attacks": [
             {
               "name": "Bite",
+              "energyCost": [
+                "Darkness x1"
+              ],
               "damage": 20,
               "effect": ""
             }
@@ -50,6 +53,10 @@
           "attacks": [
             {
               "name": "Corner",
+              "energyCost": [
+                "Darkness x1",
+                "Colourless x1"
+              ],
               "damage": 60,
               "effect": "During your opponent's next turn, the Defending Pokémon can't retreat."
             }
@@ -60,6 +67,255 @@
           "retreat": [
             "Colourless x2"
           ]
+        },
+        {
+          "name": "Darkrai Ex",
+          "quantity": 1,
+          "imageUrl": "source/images/pocket/deluxe-pack-ex-0491-darkrai-ex.png",
+          "stage": "Basic",
+          "type": "Darkness",
+          "hp": 140,
+          "ability": "Nightmare Aura - Whenever you attach a Darkness Energy from your Energy Zone to this Pokémon, do 20 damage to your opponent's Active Pokémon.",
+          "attacks": [
+            {
+              "name": "Dark Prism",
+              "energyCost": [
+                "Darkness x2",
+                "Colourless x1"
+              ],
+              "damage": 80,
+              "effect": ""
+            }
+          ],
+          "weakness": [
+            "Leaf +20"
+          ],
+          "retreat": [
+            "Colourless x2"
+          ]
+        },
+        {
+          "name": "Koffing",
+          "quantity": 1,
+          "imageUrl": "source/images/pocket/genetic-apex-0109-koffing.png",
+          "stage": "Basic",
+          "type": "Darkness",
+          "hp": 70,
+          "ability": "",
+          "attacks": [
+            {
+              "name": "Suffocating Gas",
+              "energyCost": [
+                "Darkness x1"
+              ],
+              "damage": 20,
+              "effect": ""
+            }
+          ],
+          "weakness": [
+            "Fighting +20"
+          ],
+          "retreat": [
+            "Colourless x1"
+          ]
+        },
+        {
+          "name": "Weezing",
+          "quantity": 1,
+          "imageUrl": "source/images/pocket/genetic-apex-0109-weezing.png",
+          "stage": "Stage 1",
+          "type": "Darkness",
+          "hp": 110,
+          "ability": "Gas Leak - Once during your turn, if this Pokémon is in the Active Spot, you may make your opponent's Active Pokémon Poisoned.",
+          "attacks": [
+            {
+              "name": "Tackle",
+              "energyCost": [
+                "Darkness x1"
+              ],
+              "damage": 30,
+              "effect": ""
+            }
+          ],
+          "weakness": [
+            "Fighting +20"
+          ],
+          "retreat": [
+            "Colourless x3"
+          ]
+        },
+        {
+          "name": "Gastly",
+          "quantity": 1,
+          "imageUrl": "source/images/pocket/dual-fusion-0092-gastly.png",
+          "stage": "Basic",
+          "type": "Darkness",
+          "hp": 60,
+          "ability": "",
+          "attacks": [
+            {
+              "name": "Severe Gas",
+              "energyCost": [
+                "Darkness x1"
+              ],
+              "damage": 0,
+              "effect": "Your opponent's Active Pokémon is now Poisoned."
+            }
+          ],
+          "weakness": [
+            "Fighting +20"
+          ],
+          "retreat": [
+            "Colourless x1"
+          ]
+        },
+        {
+          "name": "Haunter",
+          "quantity": 1,
+          "imageUrl": "source/images/pocket/dual-fusion-0093-haunter.png",
+          "stage": "Stage 1",
+          "type": "Darkness",
+          "hp": 80,
+          "ability": "",
+          "attacks": [
+            {
+              "name": "Suffocating Gas",
+              "energyCost": [
+                "Darkness x1"
+              ],
+              "damage": 30,
+              "effect": ""
+            }
+          ],
+          "weakness": [
+            "Fighting +20"
+          ],
+          "retreat": [
+            "Colourless x1"
+          ]
+        },
+        {
+          "name": "Gengar",
+          "quantity": 1,
+          "imageUrl": "source/images/pocket/dual-fusion-0094-gengar.png",
+          "stage": "Stage 2",
+          "type": "Darkness",
+          "hp": 130,
+          "ability": "",
+          "attacks": [
+            {
+              "name": "Twilight Poison",
+              "energyCost": [
+                "Darkness x1"
+              ],
+              "damage": 50,
+              "effect": "Your opponent's Active Pokémon is now Poisoned and Asleep."
+            }
+          ],
+          "weakness": [
+            "Fighting +20"
+          ],
+          "retreat": [
+            "Colourless x1"
+          ]
+        },
+        {
+          "name": "Nickit",
+          "quantity": 2,
+          "imageUrl": "source/images/pocket/dual-fusion-0827-nickit.png",
+          "stage": "Basic",
+          "type": "Darkness",
+          "hp": 60,
+          "ability": "",
+          "attacks": [
+            {
+              "name": "Rear Kick",
+              "energyCost": [
+                "Darkness x1"
+              ],
+              "damage": 20,
+              "effect": ""
+            }
+          ],
+          "weakness": [
+            "Leaf +20"
+          ],
+          "retreat": [
+            "Colourless x1"
+          ]
+        },
+        {
+          "name": "Thievul",
+          "quantity": 2,
+          "imageUrl": "source/images/pocket/dual-fusion-0828-thievul.png",
+          "stage": "Stage 1",
+          "type": "Darkness",
+          "hp": 100,
+          "ability": "",
+          "attacks": [
+            {
+              "name": "Claw Slash",
+              "energyCost": [
+                "Darkness x2"
+              ],
+              "damage": 70,
+              "effect": ""
+            }
+          ],
+          "weakness": [
+            "Leaf +20"
+          ],
+          "retreat": [
+            "Colourless x1"
+          ]
+        },
+        {
+          "name": "X Speed",
+          "quantity": 1,
+          "imageUrl": "source/images/pocket/promo-a-x-speed.png",
+          "type": "Item",
+          "effect": "During this turn, the Retreat Cost of your Active Pokémon is 1 less.",
+          "additionalInfo": "You may play any number of Item cards during your turn."
+        },
+        {
+          "name": "Poké Ball",
+          "quantity": 2,
+          "imageUrl": "source/images/pocket/promo-a-poke-ball.png",
+          "type": "Item",
+          "effect": "Put a random Basic Pokémon from your deck into your hand.",
+          "additionalInfo": "You may play any number of Item cards during your turn."
+        },
+        {
+          "name": "Potion",
+          "quantity": 1,
+          "imageUrl": "source/images/pocket/promo-a-potion.png",
+          "type": "Item",
+          "effect": "Heal 20 damage from 1 of your Pokémon.",
+          "additionalInfo": "You may play any number of Item cards during your turn."
+        },
+        {
+          "name": "Lucky Ice Pop",
+          "quantity": 1,
+          "imageUrl": "source/images/pocket/fantastical-parade-lucky-ice-pop.png",
+          "type": "Item",
+          "effect": "Heal 20 damage from your Active Pokémon. If you healed and damage in this way, flip a coin. If heads, put this Lucky Ice Pop into your hand instead of the discard pile.",
+          "additionalInfo": "You may play any number of Item cards during your turn."
+        },
+        {
+          "name": "Professors Research",
+          "quantity": 2,
+          "imageUrl": "source/images/pocket/promo-a-professors-research.png",
+          "type": "Supporter",
+          "effect": "Draw 2 cards.",
+          "additionalInfo": "You may play only 1 Supporter card during your turn."
+        },
+        {
+          "name": "Copycat",
+          "quantity": 1,
+          "imageUrl": "source/images/pocket/mega-rising-copycat.png",
+          "type": "Supporter",
+          "effect": "Shuffle your hand into you deck. Draw a card for each card in your opponent's hand.",
+          "additionalInfo": "You may play only 1 Supporter card during your turn."
         }
       ]
     }
