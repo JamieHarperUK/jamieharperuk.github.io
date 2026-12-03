@@ -200,7 +200,7 @@ h1, h2, h3, p { margin-top: 0; }
 .route-heading h1 { margin: 15px 0 13px; font: 600 clamp(38px, 6vw, 65px)/1.04 "Space Grotesk", sans-serif; letter-spacing: -0.06em; }
 .route-heading > p { max-width: 580px; color: #aab4c3; font-size: 14px; line-height: 1.75; margin: 0; }
 .format-detail { padding-bottom: 30px; }
-.format-detail .format-card { max-width: 760px; min-height: 284px; }
+.format-detail .format-card { max-width: -webkit-fill-available; min-height: 284px; }
 .detail-section { padding: 39px 0 56px; border-top: 1px solid var(--line); }
 .detail-section .section-heading { margin-bottom: 20px; }
 .detail-section .section-heading h2 { font-size: clamp(24px, 3.5vw, 34px); }
