@@ -1,17 +1,193 @@
 {
-    "metadata": {
-        "username": "JamieHarperUK",
-        "id": null,
-        "level": {
-            "level": 8,
-            "experience": 450
-        },
-        "ranked": {
-            "ladder": "November 2026 Ladder",
-            "league": "Nest League",
-            "stage": "Togepi",
-            "points": 5
-        }
+  "metadata": {
+    "username": "JamieHarperUK",
+    "id": null,
+    "level": {
+      "level": 8,
+      "experience": 450
     },
-    "decks": []
+    "ranked": {
+      "ladder": "November 2026 Ladder",
+      "league": "Nest League",
+      "stage": "Togepi",
+      "points": 5
+    }
+  },
+  "decks": [
+    {
+      "name": "Fighting",
+      "cards": [
+        {
+          "name": "Basic Fighting Energy",
+          "quantity": 14,
+          "imageUrl": "source/images/live/basic-fighting-energy.png",
+          "type": "Fighting",
+          "effect": ""
+        },
+        {
+          "name": "Fighting Gong",
+          "quantity": 4,
+          "imageUrl": "source/images/live/training-item-fighting-gong.png",
+          "type": "Item",
+          "effect": "TBC",
+          "additionalInfo": "You may play any number of Item cards during your turn."
+        },
+        {
+          "name": "Night Stretcher",
+          "quantity": 1,
+          "imageUrl": "source/images/live/trainer-item-night-stretcher.png",
+          "type": "Item",
+          "effect": "TBC",
+          "additionalInfo": "You may play any number of Item cards during your turn."
+        },
+        {
+          "name": "Poké Pad",
+          "quantity": 1,
+          "imageUrl": "source/images/live/trainer-item-poke-pad.png",
+          "type": "Item",
+          "effect": "TBC",
+          "additionalInfo": "You may play any number of Item cards during your turn."
+        },
+        {
+          "name": "Premium Power Pro",
+          "quantity": 4,
+          "imageUrl": "source/images/live/trainer-item-premium-power-pro.png",
+          "type": "Item",
+          "effect": "TBC",
+          "additionalInfo": "You may play any number of Item cards during your turn."
+        },
+        {
+          "name": "Switch",
+          "quantity": 2,
+          "imageUrl": "source/images/live/trainer-item-switch.png",
+          "type": "Item",
+          "effect": "TBC",
+          "additionalInfo": "You may play any number of Item cards during your turn."
+        },
+        {
+          "name": "Ultra Ball",
+          "quantity": 2,
+          "imageUrl": "source/images/live/trainer-item-ultra-ball.png",
+          "type": "Item",
+          "effect": "TBC",
+          "additionalInfo": "You may play any number of Item cards during your turn."
+        },
+        {
+          "name": "Gravity Mountain",
+          "quantity": 1,
+          "imageUrl": "source/images/live/trainer-stadium-gravity-mountain.png",
+          "type": "Stadium",
+          "effect": "TBC",
+          "additionalInfo": "You may play only 1 Stadium card during your turn. Put it next to the Active Spot, and discard it if another Stadium comes into play. A Stadium with the same name can't be played."
+        },
+        {
+          "name": "Boss's Orders",
+          "quantity": 2,
+          "imageUrl": "source/images/live/trainer-supporter-boss-orders.png",
+          "type": "Supporter",
+          "effect": "TBC",
+          "additionalInfo": "You may play only 1 Supporter card during your turn."
+        },
+        {
+          "name": "Hilda",
+          "quantity": 1,
+          "imageUrl": "source/images/live/trainer-supporter-hilda.png",
+          "type": "Supporter",
+          "effect": "TBC",
+          "additionalInfo": "You may play only 1 Supporter card during your turn."
+        },
+        {
+          "name": "Judge",
+          "quantity": 2,
+          "imageUrl": "source/images/live/trainer-supporter-judge.png",
+          "type": "Supporter",
+          "effect": "TBC",
+          "additionalInfo": "You may play only 1 Supporter card during your turn."
+        },
+        {
+          "name": "Lillie's Determination",
+          "quantity": 2,
+          "imageUrl": "source/images/live/trainer-supporter-lillies-determination.png",
+          "type": "Supporter",
+          "effect": "TBC",
+          "additionalInfo": "You may play only 1 Supporter card during your turn."
+        },
+        {
+          "name": "Salvatore",
+          "quantity": 1,
+          "imageUrl": "source/images/live/trainer-supporter-salvatore.png",
+          "type": "Supporter",
+          "effect": "TBC",
+          "additionalInfo": "You may play only 1 Supporter card during your turn."
+        },
+        {
+          "name": "Tarragon",
+          "quantity": 1,
+          "imageUrl": "source/images/live/trainer-supporter-tarragon.png",
+          "type": "Supporter",
+          "effect": "TBC",
+          "additionalInfo": "You may play only 1 Supporter card during your turn."
+        },
+        {
+          "name": "Team Rocket's Petrel",
+          "quantity": 1,
+          "imageUrl": "source/images/live/trainer-supporter-team-rockets-petrel.png",
+          "type": "Supporter",
+          "effect": "TBC",
+          "additionalInfo": "You may play only 1 Supporter card during your turn."
+        },
+        {
+          "name": "Air Balloon",
+          "quantity": 2,
+          "imageUrl": "source/images/live/trainer-pokemon-tool-air-balloon.png",
+          "type": "Pokémon Tool",
+          "effect": "TBC",
+          "additionalInfo": "You may attach any number of Pokémon Tools to your Pokémon during this turn. You may attach only 1 Pokémon Tool to each Pokémon, and it stays attached."
+        },
+        {
+          "name": "Maximum Belt",
+          "quantity": 1,
+          "imageUrl": "source/images/live/trainer-pokemon-tool-maximum-belt.png",
+          "type": "Pokémon Tool",
+          "effect": "TBC",
+          "additionalInfo": "You may attach any number of Pokémon Tools to your Pokémon during this turn. You may attach only 1 Pokémon Tool to each Pokémon, and it stays attached."
+        },
+        {
+          "name": "Groudon",
+          "quantity": 1,
+          "imageUrl": "source/images/live/0383-groudon.png",
+          "stage": "Basic",
+          "type": "Fighting",
+          "hp": 150,
+          "ability": "",
+          "attacks": [
+            {
+              "name": "Strength",
+              "energyCost": [
+                "Fighting x1",
+                "Colourless x1"
+              ],
+              "damage": 40,
+              "effect": ""
+            },
+            {
+              "name": "Brutal Lands",
+              "energyCost": [
+                "Fighting x2",
+                "Colourless x1"
+              ],
+              "damage": 100,
+              "effect": "If a Stadium that has 'Legendary' in its name is in play, this attack does 170 more damage."
+            }
+          ],
+          "weakness": [
+            "Leaf x2"
+          ],
+          "retreat": [
+            "Colourless x4"
+          ]
+        }
+      ]
+    }
+  ]
 }
