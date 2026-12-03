@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#111622">
+        <title>Record manager — Pokémon TCG</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="source/styles.css">
+        <style>
+            .manager-main { max-width: 900px; margin: 0 auto; padding: 56px 0 90px; }
+            .manager-intro { max-width: 680px; padding-bottom: 30px; }
+            .manager-intro h1 { font: 600 clamp(40px, 7vw, 64px)/1.05 "Space Grotesk", sans-serif; letter-spacing: -0.06em; margin: 17px 0 13px; }
+            .manager-intro > p:last-child { color: #aab4c3; line-height: 1.7; font-size: 14px; }
+            .manager-card { padding: 25px; background: var(--panel); border: 1px solid var(--line); border-radius: 5px; margin-bottom: 15px; }
+            .manager-card h2 { font: 600 18px "Space Grotesk", sans-serif; margin: 0 0 14px; }
+            .manager-row { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; }
+            .manager-label { display: block; margin: 0 0 8px; color: #b8c2d0; font-size: 11px; font-weight: 600; }
+            .manager-button, .manager-select, .manager-input, .manager-textarea { color: var(--paper); border: 1px solid rgba(235, 241, 252, 0.19); border-radius: 3px; background: #121823; }
+            .manager-button { padding: 11px 16px; cursor: pointer; font-size: 12px; font-weight: 600; }
+            .manager-button:hover:not(:disabled) { border-color: var(--mint); }
+            .manager-button:disabled { opacity: 0.55; cursor: wait; }
+            .manager-button.primary { background: var(--mint); color: #132018; border-color: var(--mint); }
+            .manager-button.danger { color: #ffb1b1; }
+            .manager-select, .manager-input { width: 100%; padding: 11px 12px; }
+            .manager-textarea { display: block; width: 100%; min-height: 390px; padding: 15px; resize: vertical; font: 12px/1.65 Consolas, "Courier New", monospace; tab-size: 2; }
+            .manager-field { flex: 1; min-width: 210px; }
+            .manager-status { padding: 12px 14px; border: 1px solid var(--line); border-radius: 3px; color: #d4dce7; background: rgba(255,255,255,0.035); font-size: 12px; line-height: 1.55; margin-top: 14px; }
+            .manager-status[data-kind="error"] { color: #ffb1b1; border-color: rgba(255, 100, 100, 0.32); background: rgba(255, 100, 100, 0.06); }
+            .manager-status[data-kind="success"] { color: var(--mint); border-color: rgba(167, 243, 208, 0.25); }
+            .manager-status[data-kind="info"] { color: var(--blue); }
+            .manager-muted { color: #929eaf; font-size: 11px; line-height: 1.6; margin: 12px 0 0; }
+            .manager-file-meta { color: #929eaf; font: 10px Consolas, monospace; overflow-wrap: anywhere; }
+            .manager-device { display: none; padding: 13px 15px; margin-top: 13px; border: 1px dashed rgba(167, 243, 208, 0.34); color: #dbe5ed; background: rgba(167, 243, 208, 0.04); font-size: 12px; line-height: 1.7; }
+            .manager-device.active { display: block; }
+            .manager-code { display: inline-block; margin: 5px 0; color: var(--mint); font: 700 22px "Space Grotesk", sans-serif; letter-spacing: 0.12em; }
+            .manager-device a { color: var(--mint); text-decoration: underline; }
+            .manager-toolbar { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; margin: 12px 0; }
+            .manager-toolbar-group { display: flex; flex-wrap: wrap; gap: 8px; }
+            .manager-hidden { display: none !important; }
+            @media (max-width: 600px) {
+                .manager-main { padding: 40px 0 65px; }
+                .manager-card { padding: 18px; }
+                .manager-textarea { min-height: 330px; }
+            }
+        </style>
+    </head>
+    <body>
+        <div class="page-shell">
+            <header class="site-header">
+                <a class="wordmark" href="index.html"><span class="wordmark-ball" aria-hidden="true"></span><span>JH<span class="wordmark-dot">.</span>TCG</span></a>
+                <nav aria-label="Main navigation"><a href="index.html">View showcase</a></nav>
+                <a class="manage-link" href="index.html">Back to records <span aria-hidden="true">↗</span></a>
+            </header>
+            <main class="manager-main">
+                <section class="manager-intro">
+                    <p class="eyebrow"><span class="eyebrow-line"></span> Private publishing tool</p>
+                    <h1>Record manager.</h1>
+                    <p>Sign in with GitHub, choose one of the Pokémon record files, edit its JSON, and publish the update directly to the site repository.</p>
+                </section>
+
+                <section class="manager-card" aria-labelledby="auth-heading">
+                    <h2 id="auth-heading">01 / GitHub access</h2>
+                    <div class="manager-row">
+                        <button class="manager-button primary" id="login-button" type="button">Sign in with GitHub</button>
+                        <button class="manager-button danger" id="logout-button" type="button">Sign out</button>
+                        <span class="manager-file-meta" id="auth-account">Not signed in</span>
+                    </div>
+                    <div class="manager-device" id="device-instructions">
+                        Open <a id="device-link" href="https://github.com/login/device" target="_blank" rel="noopener noreferrer">github.com/login/device</a> and enter this one-time code:
+                        <br><span class="manager-code" id="device-code"></span>
+                    </div>
+                    <div class="manager-status" id="auth-status" role="status" aria-live="polite">Access is restricted to the configured Pokémon site repository.</div>
+                    <p class="manager-muted">GitHub grants this browser the <code>public_repo</code> and <code>read:user</code> scopes. The manager only offers the four configured record files, and the token is kept in this browser session.</p>
+                </section>
+
+                <section class="manager-card manager-hidden" id="editor-panel" aria-labelledby="editor-heading">
+                    <h2 id="editor-heading">02 / JSON editor</h2>
+                    <div class="manager-row">
+                        <div class="manager-field">
+                            <label class="manager-label" for="file-select">Record file</label>
+                            <select class="manager-select" id="file-select"></select>
+                        </div>
+                        <button class="manager-button" id="load-button" type="button">Load file</button>
+                    </div>
+                    <p class="manager-file-meta" id="file-meta">No file loaded</p>
+                    <div class="manager-toolbar">
+                        <div class="manager-toolbar-group">
+                            <button class="manager-button" id="format-button" type="button">Format JSON</button>
+                            <button class="manager-button" id="reload-button" type="button">Discard &amp; reload</button>
+                        </div>
+                        <span class="manager-file-meta" id="dirty-state">No unsaved changes</span>
+                    </div>
+                    <label class="manager-label" for="json-editor">JSON content</label>
+                    <textarea class="manager-textarea" id="json-editor" spellcheck="false" disabled></textarea>
+                    <div class="manager-row" style="margin-top: 14px;">
+                        <div class="manager-field">
+                            <label class="manager-label" for="commit-message">Commit message</label>
+                            <input class="manager-input" id="commit-message" type="text" value="Update Pokémon TCG records" maxlength="120">
+                        </div>
+                        <button class="manager-button primary" id="save-button" type="button" disabled>Commit changes</button>
+                    </div>
+                    <div class="manager-status manager-hidden" id="editor-status" role="status" aria-live="polite"></div>
+                    <p class="manager-muted">Each update is committed to the default branch. The editor checks for remote changes before saving to help prevent overwriting a newer edit.</p>
+                </section>
+            </main>
+            <footer class="site-footer">
+                <a class="wordmark" href="index.html"><span class="wordmark-ball" aria-hidden="true"></span><span>JH<span class="wordmark-dot">.</span>TCG</span></a>
+                <p>Only configured Pokémon JSON files can be changed here.</p>
+                <a href="index.html">Back to showcase</a>
+            </footer>
+        </div>
+
+        <script>
+            (() => {
+                "use strict";
+
+                const CONFIG = {
+                    repo: "jamieharperuk/jamieharperuk.github.io",
+                    oauthClientId: "Ov23liJxZCIXpxYWlATm",
+                    oauthScope: "public_repo read:user",
+                    brokerUrl: "https://ghwe.oakshiftsoftware.workers.dev",
+                    sessionKey: "pokemon-record-editor-session",
+                    sessionTtlSeconds: 8 * 60 * 60,
+                    files: [
+                        { label: "Pokémon TCG Play!", path: "pokemon/source/data/tcg_play.json" },
+                        { label: "Pokémon TCG Live", path: "pokemon/source/data/tcg_live.json" },
+                        { label: "Pokémon TCG Pocket", path: "pokemon/source/data/tcg_pocket.json" },
+                        { label: "Hall of Fame", path: "pokemon/source/data/hall_of_fame.json" }
+                    ]
+                };
+                const els = {
+                    login: document.getElementById("login-button"),
+                    logout: document.getElementById("logout-button"),
+                    account: document.getElementById("auth-account"),
+                    authStatus: document.getElementById("auth-status"),
+                    device: document.getElementById("device-instructions"),
+                    deviceCode: document.getElementById("device-code"),
+                    deviceLink: document.getElementById("device-link"),
+                    editorPanel: document.getElementById("editor-panel"),
+                    fileSelect: document.getElementById("file-select"),
+                    load: document.getElementById("load-button"),
+                    format: document.getElementById("format-button"),
+                    reload: document.getElementById("reload-button"),
+                    fileMeta: document.getElementById("file-meta"),
+                    dirty: document.getElementById("dirty-state"),
+                    textarea: document.getElementById("json-editor"),
+                    commitMessage: document.getElementById("commit-message"),
+                    save: document.getElementById("save-button"),
+                    editorStatus: document.getElementById("editor-status")
+                };
+                const state = {
+                    token: "",
+                    expiresAt: 0,
+                    branch: "",
+                    currentPath: "",
+                    currentSha: "",
+                    originalText: "",
+                    busy: false
+                };
+
+                function setStatus(element, message, kind) {
+                    element.textContent = message;
+                    element.dataset.kind = kind || "info";
+                    element.classList.remove("manager-hidden");
+                }
+
+                function setBusy(busy) {
+                    state.busy = busy;
+                    els.login.disabled = busy;
+                    els.logout.disabled = busy;
+                    els.load.disabled = busy || !state.token;
+                    els.fileSelect.disabled = busy;
+                    els.save.disabled = busy || !state.currentSha;
+                    els.format.disabled = busy || !state.currentSha;
+                    els.reload.disabled = busy || !state.currentSha;
+                    els.textarea.disabled = busy || !state.currentSha;
+                }
+
+                function encodeBase64(value) {
+                    const bytes = new TextEncoder().encode(value);
+                    let binary = "";
+                    for (let offset = 0; offset < bytes.length; offset += 0x8000) {
+                        binary += String.fromCharCode.apply(null, bytes.subarray(offset, offset + 0x8000));
+                    }
+                    return btoa(binary);
+                }
+
+                function decodeBase64(value) {
+                    const binary = atob(value.replace(/\s/g, ""));
+                    const bytes = new Uint8Array(binary.length);
+                    for (let index = 0; index < binary.length; index += 1) bytes[index] = binary.charCodeAt(index);
+                    return new TextDecoder().decode(bytes);
+                }
+
+                async function api(path, options = {}) {
+                    if (!state.token) throw new Error("Sign in with GitHub first.");
+                    const response = await fetch("https://api.github.com" + path, {
+                        ...options,
+                        headers: {
+                            Accept: "application/vnd.github+json",
+                            Authorization: "Bearer " + state.token,
+                            ...(options.headers || {})
+                        }
+                    });
+                    if (!response.ok) {
+                        const message = await response.text();
+                        if (response.status === 401) signOut("Your GitHub session has expired. Please sign in again.");
+                        throw new Error("GitHub API returned " + response.status + (message ? ": " + message : "."));
+                    }
+                    return response;
+                }
+
+                function saveSession(token, tokenData) {
+                    const expiresIn = Number(tokenData.expires_in) || CONFIG.sessionTtlSeconds;
+                    const expiresAt = Date.now() + expiresIn * 1000;
+                    sessionStorage.setItem(CONFIG.sessionKey, JSON.stringify({ token, expiresAt }));
+                    state.token = token;
+                    state.expiresAt = expiresAt;
+                }
+
+                function clearSession() {
+                    sessionStorage.removeItem(CONFIG.sessionKey);
+                    state.token = "";
+                    state.expiresAt = 0;
+                    state.branch = "";
+                }
+
+                function clearEditor() {
+                    state.currentPath = "";
+                    state.currentSha = "";
+                    state.originalText = "";
+                    els.textarea.value = "";
+                    els.textarea.disabled = true;
+                    els.fileMeta.textContent = "No file loaded";
+                    els.dirty.textContent = "No unsaved changes";
+                    els.save.disabled = true;
+                    els.format.disabled = true;
+                    els.reload.disabled = true;
+                    els.editorStatus.classList.add("manager-hidden");
+                }
+
+                function signOut(message) {
+                    clearSession();
+                    clearEditor();
+                    els.editorPanel.classList.add("manager-hidden");
+                    els.account.textContent = "Not signed in";
+                    els.device.classList.remove("active");
+                    setBusy(false);
+                    if (message) setStatus(els.authStatus, message, "info");
+                }
+
+                async function verifyRepository() {
+                    const response = await api("/repos/" + CONFIG.repo);
+                    const repository = await response.json();
+                    const fullName = String(repository.full_name || "").toLowerCase();
+                    const permissions = repository.permissions || {};
+                    if (fullName !== CONFIG.repo.toLowerCase()) {
+                        throw new Error("The authenticated repository did not match the configured site.");
+                    }
+                    if (!(permissions.push || permissions.admin || permissions.maintain)) {
+                        throw new Error("Your GitHub account does not have write access to " + CONFIG.repo + ".");
+                    }
+                    state.branch = repository.default_branch;
+                    if (!state.branch) throw new Error("The repository did not report a default branch.");
+                    els.editorPanel.classList.remove("manager-hidden");
+                    els.account.textContent = "Signed in as " + state.user;
+                    setStatus(els.authStatus, "Connected to " + CONFIG.repo + " on branch " + state.branch + ".", "success");
+                    setBusy(false);
+                }
+
+                async function completeSignIn() {
+                    const response = await api("/user");
+                    const profile = await response.json();
+                    state.user = profile.login;
+                    await verifyRepository();
+                }
+
+                async function startDeviceFlow() {
+                    if (state.busy) return;
+                    setBusy(true);
+                    setStatus(els.authStatus, "Starting GitHub device authorization…", "info");
+                    const popup = window.open("about:blank", "pokemon-record-github-login", "popup=yes,width=840,height=900");
+                    try {
+                        const body = new URLSearchParams();
+                        body.set("client_id", CONFIG.oauthClientId);
+                        body.set("scope", CONFIG.oauthScope);
+                        const startResponse = await fetch(CONFIG.brokerUrl + "/github/device/code", {
+                            method: "POST",
+                            headers: { "Content-Type": "application/x-www-form-urlencoded", Accept: "application/json" },
+                            body
+                        });
+                        if (!startResponse.ok) throw new Error("Could not start GitHub sign-in: " + await startResponse.text());
+                        const device = await startResponse.json();
+                        if (!device.device_code || !device.user_code) throw new Error("GitHub returned an incomplete device authorization response.");
+                        const verifyUrl = device.verification_uri_complete || device.verification_uri || "https://github.com/login/device";
+                        els.deviceCode.textContent = device.user_code;
+                        els.deviceLink.href = verifyUrl;
+                        els.device.classList.add("active");
+                        if (popup) {
+                            popup.location.href = verifyUrl;
+                            popup.focus();
+                        }
+                        setStatus(els.authStatus, "Approve the sign-in request in GitHub. Waiting for authorization…", "info");
+                        await pollDeviceToken(device.device_code, Number(device.interval) || 5);
+                    } catch (error) {
+                        if (popup && !popup.closed) popup.close();
+                        setStatus(els.authStatus, error.message, "error");
+                        setBusy(false);
+                    }
+                }
+
+                async function pollDeviceToken(deviceCode, intervalSeconds) {
+                    const broker = CONFIG.brokerUrl.replace(/\/$/, "");
+                    for (let attempt = 0; attempt < 120; attempt += 1) {
+                        await new Promise(resolve => setTimeout(resolve, intervalSeconds * 1000));
+                        const body = new URLSearchParams();
+                        body.set("client_id", CONFIG.oauthClientId);
+                        body.set("device_code", deviceCode);
+                        body.set("grant_type", "urn:ietf:params:oauth:grant-type:device_code");
+                        const response = await fetch(broker + "/github/oauth/access_token", {
+                            method: "POST",
+                            headers: { "Content-Type": "application/x-www-form-urlencoded", Accept: "application/json" },
+                            body
+                        });
+                        if (!response.ok) throw new Error("GitHub token polling failed: " + await response.text());
+                        const result = await response.json();
+                        if (result.access_token) {
+                            saveSession(result.access_token, result);
+                            els.device.classList.remove("active");
+                            await completeSignIn();
+                            return;
+                        }
+                        if (result.error === "authorization_pending") continue;
+                        if (result.error === "slow_down") {
+                            intervalSeconds += 5;
+                            continue;
+                        }
+                        throw new Error("GitHub sign-in stopped: " + (result.error || "unknown error") + ".");
+                    }
+                    throw new Error("GitHub sign-in timed out. Start again to request a new device code.");
+                }
+
+                async function loadFile() {
+                    if (!state.token || state.busy) return;
+                    const selected = CONFIG.files.find(file => file.path === els.fileSelect.value);
+                    if (!selected) throw new Error("Choose a configured record file.");
+                    if (state.currentSha && els.textarea.value !== state.originalText &&
+                        !window.confirm("Discard your unsaved edits and load this file from GitHub?")) return;
+                    setBusy(true);
+                    setStatus(els.authStatus, "Loading " + selected.label + "…", "info");
+                    try {
+                        const response = await api("/repos/" + CONFIG.repo + "/contents/" + selected.path + "?ref=" + encodeURIComponent(state.branch));
+                        const file = await response.json();
+                        if (file.encoding !== "base64" || typeof file.content !== "string" || !file.sha) {
+                            throw new Error("GitHub returned an unsupported file response.");
+                        }
+                        const content = decodeBase64(file.content);
+                        JSON.parse(content);
+                        state.currentPath = selected.path;
+                        state.currentSha = file.sha;
+                        state.originalText = content;
+                        els.textarea.value = content;
+                        els.textarea.disabled = false;
+                        els.fileMeta.textContent = selected.label + " · " + selected.path + " · " + state.branch;
+                        updateDirtyState();
+                        els.editorPanel.classList.remove("manager-hidden");
+                        setStatus(els.editorStatus, "File loaded and valid JSON.", "success");
+                    } finally {
+                        setBusy(false);
+                    }
+                }
+
+                function updateDirtyState() {
+                    const dirty = els.textarea.value !== state.originalText;
+                    els.dirty.textContent = dirty ? "Unsaved changes" : "No unsaved changes";
+                    els.dirty.style.color = dirty ? "var(--yellow)" : "";
+                    els.save.disabled = state.busy || !state.currentSha || !dirty;
+                }
+
+                function validateJson() {
+                    try {
+                        return JSON.parse(els.textarea.value);
+                    } catch (error) {
+                        throw new Error("Invalid JSON: " + error.message);
+                    }
+                }
+
+                async function saveFile() {
+                    if (!state.currentPath || !state.currentSha || state.busy) throw new Error("Load a JSON file before committing.");
+                    const parsed = validateJson();
+                    if (!parsed || typeof parsed !== "object") throw new Error("The JSON root must be an object or array.");
+                    const message = els.commitMessage.value.trim();
+                    if (!message) throw new Error("Enter a commit message.");
+                    setBusy(true);
+                    setStatus(els.editorStatus, "Checking the latest file version before publishing…", "info");
+                    try {
+                        const filePath = "/repos/" + CONFIG.repo + "/contents/" + state.currentPath;
+                        const latestResponse = await api(filePath + "?ref=" + encodeURIComponent(state.branch));
+                        const latest = await latestResponse.json();
+                        if (latest.sha !== state.currentSha) {
+                            throw new Error("This file changed on GitHub since it was loaded. Reload it, then reapply your changes.");
+                        }
+                        const response = await api(filePath, {
+                            method: "PUT",
+                            headers: { "Content-Type": "application/json" },
+                            body: JSON.stringify({
+                                message,
+                                content: encodeBase64(JSON.stringify(parsed, null, 2) + "\n"),
+                                sha: latest.sha,
+                                branch: state.branch
+                            })
+                        });
+                        const result = await response.json();
+                        state.currentSha = result.content.sha;
+                        state.originalText = JSON.stringify(parsed, null, 2) + "\n";
+                        els.textarea.value = state.originalText;
+                        updateDirtyState();
+                        setStatus(els.editorStatus, "Changes committed successfully.", "success");
+                        const commitUrl = result.commit && result.commit.html_url;
+                        if (typeof commitUrl === "string" && /^https:\/\/github\.com\/[A-Za-z0-9._/-]+$/.test(commitUrl)) {
+                            const link = document.createElement("a");
+                            link.href = commitUrl;
+                            link.target = "_blank";
+                            link.rel = "noopener noreferrer";
+                            link.textContent = " View commit";
+                            els.editorStatus.append(link);
+                        }
+                    } finally {
+                        setBusy(false);
+                        updateDirtyState();
+                    }
+                }
+
+                function formatJson() {
+                    const value = validateJson();
+                    els.textarea.value = JSON.stringify(value, null, 2) + "\n";
+                    updateDirtyState();
+                    setStatus(els.editorStatus, "JSON formatted and valid.", "success");
+                }
+
+                async function restoreSession() {
+                    const stored = sessionStorage.getItem(CONFIG.sessionKey);
+                    if (!stored) return;
+                    try {
+                        const session = JSON.parse(stored);
+                        if (!session.token || !session.expiresAt || Date.now() >= session.expiresAt) {
+                            clearSession();
+                            return;
+                        }
+                        state.token = session.token;
+                        state.expiresAt = session.expiresAt;
+                        setBusy(true);
+                        setStatus(els.authStatus, "Restoring your GitHub session…", "info");
+                        await completeSignIn();
+                    } catch (error) {
+                        signOut("Could not restore the GitHub session. " + error.message);
+                    } finally {
+                        setBusy(false);
+                    }
+                }
+
+                CONFIG.files.forEach(file => {
+                    const option = document.createElement("option");
+                    option.value = file.path;
+                    option.textContent = file.label + " — " + file.path.split("/").pop();
+                    els.fileSelect.append(option);
+                });
+
+                els.login.addEventListener("click", startDeviceFlow);
+                els.logout.addEventListener("click", () => {
+                    if (els.textarea.value !== state.originalText &&
+                        !window.confirm("Sign out and discard your unsaved edits?")) return;
+                    signOut("Signed out. Your GitHub token was removed from this browser session.");
+                });
+                els.load.addEventListener("click", async () => {
+                    try {
+                        await loadFile();
+                    } catch (error) {
+                        setStatus(els.authStatus, error.message, "error");
+                        setBusy(false);
+                    }
+                });
+                els.format.addEventListener("click", () => {
+                    try {
+                        formatJson();
+                    } catch (error) {
+                        setStatus(els.editorStatus, error.message, "error");
+                    }
+                });
+                els.reload.addEventListener("click", async () => {
+                    if (els.textarea.value !== state.originalText && !window.confirm("Discard your unsaved edits and reload this file from GitHub?")) return;
+                    try {
+                        await loadFile();
+                    } catch (error) {
+                        setStatus(els.editorStatus, error.message, "error");
+                        setBusy(false);
+                    }
+                });
+                els.save.addEventListener("click", async () => {
+                    try {
+                        await saveFile();
+                    } catch (error) {
+                        setStatus(els.editorStatus, error.message, "error");
+                        setBusy(false);
+                    }
+                });
+                els.textarea.addEventListener("input", updateDirtyState);
+                els.fileSelect.addEventListener("change", () => {
+                    if (!state.currentPath || els.fileSelect.value === state.currentPath) return;
+                    if (els.textarea.value !== state.originalText && !window.confirm("Discard your unsaved edits?")) {
+                        els.fileSelect.value = state.currentPath;
+                    } else {
+                        clearEditor();
+                    }
+                });
+                window.addEventListener("beforeunload", event => {
+                    if (state.currentSha && els.textarea.value !== state.originalText) {
+                        event.preventDefault();
+                        event.returnValue = "";
+                    }
+                });
+                restoreSession();
+            })();
+        </script>
+    </body>
+</html>
