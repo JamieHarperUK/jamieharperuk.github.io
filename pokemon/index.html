@@ -198,6 +198,34 @@
                 <a href="#/disclaimer">Disclaimer <span aria-hidden="true">↗</span></a>
             </footer>
         </div>
+        <dialog class="published-dialog deck-dialog" id="published-deck-dialog" aria-labelledby="published-deck-title">
+            <div class="published-dialog-inner">
+                <div class="published-dialog-heading">
+                    <div>
+                        <span class="published-deck-format" id="published-deck-format"></span>
+                        <h2 id="published-deck-title"></h2>
+                        <p id="published-deck-count"></p>
+                    </div>
+                    <button class="published-dialog-close" type="button" data-close-published-dialog="published-deck-dialog" aria-label="Close deck details">×</button>
+                </div>
+                <div class="published-deck-cards" id="published-deck-cards"></div>
+            </div>
+        </dialog>
+        <dialog class="published-dialog card-dialog" id="published-card-dialog" aria-labelledby="published-card-dialog-label">
+            <div class="published-dialog-inner">
+                <div class="published-dialog-heading">
+                    <span class="visually-hidden" id="published-card-dialog-label">Card details</span>
+                    <button class="published-dialog-close" type="button" data-close-published-dialog="published-card-dialog" aria-label="Close card details">×</button>
+                </div>
+                <div class="published-card-content" id="published-card-content"></div>
+            </div>
+        </dialog>
+        <script>
+            document.addEventListener("click", event => {
+                const button = event.target.closest("[data-close-published-dialog]");
+                if (button) document.getElementById(button.dataset.closePublishedDialog).close();
+            });
+        </script>
         <script src="source/main.js"></script>
     </body>
 </html>

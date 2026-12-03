@@ -98,10 +98,12 @@ function makeHallEvent(event, isMilestone = false) {
 }
 
 function makeDeckCard(deck, format) {
-    const card = makeElement("article", "deck-card " + format.color);
+    const card = makeElement("button", "deck-card " + format.color);
+    card.type = "button";
+    card.addEventListener("click", () => openDeckDialog(deck, format));
     const icon = makeElement("span", "deck-symbol", format.mark);
     icon.setAttribute("aria-hidden", "true");
-    const body = makeElement("div", "deck-card-body");
+    const body = makeElement("span", "deck-card-body");
     const cards = Array.isArray(deck.cards) ? deck.cards : [];
     const totalCards = cards.reduce((total, item) => {
         const quantity = Number(item && item.quantity);
@@ -109,18 +111,14 @@ function makeDeckCard(deck, format) {
     }, 0);
     body.append(
         makeElement("span", "deck-format", format.label),
-        makeElement("h3", "", displayValue(deck.name, "Untitled deck")),
-        makeElement("p", "", totalCards + (totalCards === 1 ? " card" : " cards"))
+        makeElement("span", "deck-card-name", displayValue(deck.name, "Untitled deck")),
+        makeElement("span", "deck-card-count", totalCards + (totalCards === 1 ? " card" : " cards"))
     );
-    const artwork = makeElement("div", "deck-art");
-    const formatImagePrefix = "source/images/" + format.key + "/";
-    const illustratedCards = cards.filter(item => {
-        const imageUrl = String(item && item.imageUrl || "").replace(/\\/g, "/");
-        return imageUrl.startsWith(formatImagePrefix) && !imageUrl.includes("..");
-    }).slice(0, 4);
+    const artwork = makeElement("span", "deck-art");
+    const illustratedCards = cards.filter(item => localCardImage(item, format)).slice(0, 4);
     illustratedCards.forEach(item => {
         const image = makeElement("img", "", "");
-        image.src = item.imageUrl;
+        image.src = localCardImage(item, format);
         image.alt = displayValue(item.name, "Card artwork");
         image.loading = "lazy";
         artwork.append(image);
@@ -131,6 +129,137 @@ function makeDeckCard(deck, format) {
         card.append(icon, body);
     }
     return card;
+}
+
+function localCardImage(card, format) {
+    const imageUrl = String(card && card.imageUrl || "").replace(/\\/g, "/");
+    const prefix = "source/images/" + format.key + "/";
+    return imageUrl.startsWith(prefix) && !imageUrl.includes("..") ? imageUrl : "";
+}
+
+function cardTotal(cards) {
+    return cards.reduce((total, item) => {
+        const quantity = Number(item && item.quantity);
+        return total + (Number.isFinite(quantity) && quantity > 0 ? quantity : 1);
+    }, 0);
+}
+
+function cardCategory(card) {
+    if (card && ("stage" in card || "hp" in card || Array.isArray(card.attacks))) return "Pokémon";
+    if (card && ("additionalInfo" in card || ["Item", "Supporter", "Pokémon Tool", "Stadium", "Technical Machine"].includes(card.type))) return "Trainer";
+    return "Energy";
+}
+
+function appendDetail(container, label, value) {
+    if (value === undefined || value === null || value === "") return;
+    if (Array.isArray(value) && !value.length) return;
+    const detail = makeElement("div", "published-detail");
+    detail.append(makeElement("span", "published-detail-label", label));
+    detail.append(makeElement("p", "", Array.isArray(value) ? value.join(", ") : String(value)));
+    container.append(detail);
+}
+
+function energyCosts(attack) {
+    if (Array.isArray(attack.energyCost)) return attack.energyCost.map(String).filter(Boolean);
+    return typeof attack.energyCost === "string"
+        ? attack.energyCost.split(",").map(value => value.trim()).filter(Boolean)
+        : [];
+}
+
+function openDeckDialog(deck, format) {
+    const cards = Array.isArray(deck.cards) ? deck.cards : [];
+    const totalCards = cardTotal(cards);
+    document.getElementById("published-deck-format").textContent = format.label;
+    document.getElementById("published-deck-title").textContent = displayValue(deck.name, "Untitled deck");
+    document.getElementById("published-deck-count").textContent = totalCards + " card" + (totalCards === 1 ? "" : "s") + " total";
+    const list = document.getElementById("published-deck-cards");
+    list.replaceChildren();
+    if (!cards.length) {
+        list.append(makeEmptyState("No cards in this deck.", "Add cards to this deck in the manager to see its list here."));
+    } else {
+        cards.forEach(card => {
+            const button = makeElement("button", "published-card");
+            button.type = "button";
+            const imageUrl = localCardImage(card, format);
+            if (imageUrl) {
+                const image = makeElement("img", "published-card-image", "");
+                image.src = imageUrl;
+                image.alt = "";
+                image.loading = "lazy";
+                button.append(image);
+            } else {
+                button.append(makeElement("span", "published-card-placeholder", "✦"));
+            }
+            const info = makeElement("span", "published-card-info");
+            info.append(
+                makeElement("span", "published-card-name", displayValue(card.name, "Unnamed card")),
+                makeElement("span", "published-card-meta", [cardCategory(card), card.type].filter(Boolean).join(" · ")),
+                makeElement("span", "published-card-quantity", "Quantity: " + displayValue(card.quantity, "1"))
+            );
+            button.append(info, makeElement("span", "published-card-arrow", "↗"));
+            button.addEventListener("click", () => openPublishedCardDialog(card, format));
+            list.append(button);
+        });
+    }
+    document.getElementById("published-deck-dialog").showModal();
+}
+
+function openPublishedCardDialog(card, format) {
+    const dialog = document.getElementById("published-card-dialog");
+    const content = document.getElementById("published-card-content");
+    content.replaceChildren();
+    const imageUrl = localCardImage(card, format);
+    if (imageUrl) {
+        const image = makeElement("img", "published-card-detail-image", "");
+        image.src = imageUrl;
+        image.alt = displayValue(card.name, "Card artwork");
+        content.append(image);
+    }
+
+    const details = makeElement("div", "published-card-details");
+    details.append(
+        makeElement("span", "published-deck-format", format.label + " · " + cardCategory(card)),
+        makeElement("h2", "published-card-title", displayValue(card.name, "Unnamed card"))
+    );
+    appendDetail(details, "Card type", card.type);
+    appendDetail(details, "Quantity in deck", displayValue(card.quantity, "1"));
+    appendDetail(details, "Stage", card.stage);
+    appendDetail(details, "HP", card.hp);
+    appendDetail(details, "Ability", card.ability);
+    appendDetail(details, "Effect / rules text", card.effect);
+    appendDetail(details, "Additional information", card.additionalInfo);
+    appendDetail(details, "Weakness", card.weakness);
+    appendDetail(details, "Retreat cost", card.retreat);
+
+    if (Array.isArray(card.attacks) && card.attacks.length) {
+        const attacks = makeElement("section", "published-attacks");
+        attacks.append(makeElement("h3", "", "Attacks"));
+        card.attacks.forEach(attack => {
+            const item = makeElement("article", "published-attack");
+            const heading = makeElement("div", "published-attack-heading");
+            heading.append(
+                makeElement("h4", "", displayValue(attack.name, "Attack")),
+                makeElement("span", "published-attack-damage", attack.damage === undefined || attack.damage === "" ? "Damage —" : "Damage " + attack.damage)
+            );
+            item.append(heading);
+            const costs = energyCosts(attack);
+            const costList = makeElement("div", "published-energy-cost");
+            costList.append(makeElement("span", "published-detail-label", "Energy cost"));
+            if (costs.length) {
+                const badges = makeElement("span", "energy-cost-badges");
+                costs.forEach(cost => badges.append(makeElement("span", "energy-cost-badge", cost)));
+                costList.append(badges);
+            } else {
+                costList.append(makeElement("span", "published-no-cost", "Not specified"));
+            }
+            item.append(costList);
+            if (attack.effect) item.append(makeElement("p", "published-attack-effect", attack.effect));
+            attacks.append(item);
+        });
+        details.append(attacks);
+    }
+    content.append(details);
+    dialog.showModal();
 }
 
 function makeEmptyState(title, message) {
