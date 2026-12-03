@@ -1,17 +1,67 @@
 {
-    "metadata": {
-        "username": "JHUK",
-        "id": "9062-9749-1082-7235",
-        "level": {
-            "level": 19,
-            "experience": 400
-        },
-        "ranked": {
-            "ladder": "Season C1",
-            "league": "Poké Ball",
-            "stage": "Rank 3",
-            "points": 192
-        }
+  "metadata": {
+    "username": "JHUK",
+    "id": "9062-9749-1082-7235",
+    "level": {
+      "level": 19,
+      "experience": 400
     },
-    "decks": []
+    "ranked": {
+      "ladder": "Season C1",
+      "league": "Poké Ball",
+      "stage": "Rank 3",
+      "points": 192
+    }
+  },
+  "decks": [
+    {
+      "name": "Darkness",
+      "cards": [
+        {
+          "name": "Ekans",
+          "quantity": 1,
+          "imageUrl": "source/images/pocket/genetic-apex-0023-ekans.png",
+          "stage": "Basic",
+          "type": "Darkness",
+          "hp": 60,
+          "ability": "",
+          "attacks": [
+            {
+              "name": "Bite",
+              "damage": 20,
+              "effect": ""
+            }
+          ],
+          "weakness": [
+            "Fighting +20"
+          ],
+          "retreat": [
+            "Colourless x1"
+          ]
+        },
+        {
+          "name": "Arbok",
+          "quantity": 1,
+          "imageUrl": "source/images/pocket/genetic-apex-0024-arbok.png",
+          "stage": "Stage 1",
+          "type": "Darkness",
+          "hp": 100,
+          "ability": "",
+          "attacks": [
+            {
+              "name": "Corner",
+              "damage": 60,
+              "effect": "During your opponent's next turn, the Defending Pokémon can't retreat."
+            }
+          ],
+          "weakness": [
+            "Fighting +20"
+          ],
+          "retreat": [
+            "Colourless x2"
+          ]
+        }
+      ]
+    }
+  ]
 }
