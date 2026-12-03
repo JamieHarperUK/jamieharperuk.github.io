@@ -72,21 +72,27 @@ function makeFormatCard(record, data, showFormatLink = true) {
     return card;
 }
 
-function makeHallEvent(event) {
+function makeHallEvent(event, isMilestone = false) {
     const item = makeElement("article", "hall-event");
     const marker = makeElement("span", "event-marker", "✦");
     marker.setAttribute("aria-hidden", "true");
     const detail = makeElement("div", "event-detail");
     detail.append(
-        makeElement("h3", "", displayValue(event.name, "TCG milestone")),
-        makeElement("p", "", [event.division, event.qualification_period].filter(Boolean).join(" · "))
+        makeElement("h3", "", displayValue(event.name || event.title, "TCG milestone")),
+        makeElement("p", "", [
+            isMilestone ? event.format : event.division,
+            isMilestone ? event.date || event.last_updated : event.qualification_period
+        ].filter(Boolean).join(" · "))
     );
+    if (isMilestone && event.description) detail.append(makeElement("p", "event-description", event.description));
     const result = makeElement("div", "event-result");
     result.append(
-        makeElement("span", "event-points", displayValue(event.points, "—")),
-        makeElement("span", "event-result-label", "Championship points")
+        makeElement("span", "event-points", isMilestone
+            ? displayValue(event.result || event.achievement, "Milestone")
+            : displayValue(event.points, "—")),
+        makeElement("span", "event-result-label", isMilestone ? "Recognition" : "Championship points")
     );
-    if (event.ranking) result.append(makeElement("span", "event-ranking", "Ranking: " + event.ranking));
+    if (!isMilestone && event.ranking) result.append(makeElement("span", "event-ranking", "Ranking: " + event.ranking));
     item.append(marker, detail, result);
     return item;
 }
@@ -97,12 +103,33 @@ function makeDeckCard(deck, format) {
     icon.setAttribute("aria-hidden", "true");
     const body = makeElement("div", "deck-card-body");
     const cards = Array.isArray(deck.cards) ? deck.cards : [];
+    const totalCards = cards.reduce((total, item) => {
+        const quantity = Number(item && item.quantity);
+        return total + (Number.isFinite(quantity) && quantity > 0 ? quantity : 1);
+    }, 0);
     body.append(
         makeElement("span", "deck-format", format.label),
         makeElement("h3", "", displayValue(deck.name, "Untitled deck")),
-        makeElement("p", "", cards.length + (cards.length === 1 ? " card entry" : " card entries"))
+        makeElement("p", "", totalCards + (totalCards === 1 ? " card" : " cards"))
     );
-    card.append(icon, body);
+    const artwork = makeElement("div", "deck-art");
+    const formatImagePrefix = "source/images/" + format.key + "/";
+    const illustratedCards = cards.filter(item => {
+        const imageUrl = String(item && item.imageUrl || "").replace(/\\/g, "/");
+        return imageUrl.startsWith(formatImagePrefix) && !imageUrl.includes("..");
+    }).slice(0, 4);
+    illustratedCards.forEach(item => {
+        const image = makeElement("img", "", "");
+        image.src = item.imageUrl;
+        image.alt = displayValue(item.name, "Card artwork");
+        image.loading = "lazy";
+        artwork.append(image);
+    });
+    if (illustratedCards.length) {
+        card.append(artwork, body);
+    } else {
+        card.append(icon, body);
+    }
     return card;
 }
 
@@ -187,7 +214,7 @@ function render(recordsByKey, hallOfFame) {
     hallEventList.replaceChildren();
     const hallEntries = Array.isArray(hallOfFame) ? hallOfFame : [];
     if (hallEntries.length) {
-        hallEntries.forEach(event => hallEventList.append(makeHallEvent(event)));
+        hallEntries.forEach(event => hallEventList.append(makeHallEvent(event, true)));
     } else {
         hallEventList.append(makeEmptyState(
             "No entries yet.",

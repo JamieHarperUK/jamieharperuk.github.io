@@ -10,55 +10,123 @@
         <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
         <link rel="stylesheet" href="source/styles.css">
         <style>
-            .manager-main { max-width: 900px; margin: 0 auto; padding: 56px 0 90px; }
-            .manager-intro { max-width: 680px; padding-bottom: 30px; }
-            .manager-intro h1 { font: 600 clamp(40px, 7vw, 64px)/1.05 "Space Grotesk", sans-serif; letter-spacing: -0.06em; margin: 17px 0 13px; }
-            .manager-intro > p:last-child { color: #aab4c3; line-height: 1.7; font-size: 14px; }
-            .manager-card { padding: 25px; background: var(--panel); border: 1px solid var(--line); border-radius: 5px; margin-bottom: 15px; }
-            .manager-card h2 { font: 600 18px "Space Grotesk", sans-serif; margin: 0 0 14px; }
-            .manager-row { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; }
-            .manager-label { display: block; margin: 0 0 8px; color: #b8c2d0; font-size: 11px; font-weight: 600; }
+            .manager-main { max-width: 1080px; margin: 0 auto; padding: 48px 0 90px; }
+            .manager-intro { max-width: 760px; padding-bottom: 28px; }
+            .manager-intro h1 { font: 600 clamp(38px, 6vw, 62px)/1.04 "Space Grotesk", sans-serif; letter-spacing: -0.06em; margin: 16px 0 13px; }
+            .manager-intro > p:last-child { color: #aab4c3; line-height: 1.7; font-size: 13px; }
+            .manager-card, .crm-panel { padding: 22px; background: var(--panel); border: 1px solid var(--line); border-radius: 5px; margin-bottom: 14px; }
+            .manager-card h2, .crm-panel h2 { font: 600 17px "Space Grotesk", sans-serif; margin: 0 0 14px; }
+            .manager-row { display: flex; align-items: center; flex-wrap: wrap; gap: 11px; }
             .manager-button, .manager-select, .manager-input, .manager-textarea { color: var(--paper); border: 1px solid rgba(235, 241, 252, 0.19); border-radius: 3px; background: #121823; }
-            .manager-button { padding: 11px 16px; cursor: pointer; font-size: 12px; font-weight: 600; }
+            .manager-button { padding: 10px 14px; cursor: pointer; font-size: 11px; font-weight: 700; }
             .manager-button:hover:not(:disabled) { border-color: var(--mint); }
-            .manager-button:disabled { opacity: 0.55; cursor: wait; }
+            .manager-button:disabled { opacity: 0.5; cursor: wait; }
             .manager-button.primary { background: var(--mint); color: #132018; border-color: var(--mint); }
             .manager-button.danger { color: #ffb1b1; }
-            .manager-select, .manager-input { width: 100%; padding: 11px 12px; }
-            .manager-textarea { display: block; width: 100%; min-height: 390px; padding: 15px; resize: vertical; font: 12px/1.65 Consolas, "Courier New", monospace; tab-size: 2; }
-            .manager-field { flex: 1; min-width: 210px; }
-            .manager-status { padding: 12px 14px; border: 1px solid var(--line); border-radius: 3px; color: #d4dce7; background: rgba(255,255,255,0.035); font-size: 12px; line-height: 1.55; margin-top: 14px; }
+            .manager-button.quiet { color: #c3ccda; background: transparent; }
+            .manager-select, .manager-input { width: 100%; padding: 10px 11px; }
+            .manager-textarea { width: 100%; min-height: 82px; padding: 10px 11px; resize: vertical; }
+            .manager-label { display: block; margin: 0 0 7px; color: #b8c2d0; font-size: 10px; font-weight: 700; }
+            .manager-field { min-width: 180px; flex: 1; }
+            .manager-status { padding: 11px 13px; border: 1px solid var(--line); border-radius: 3px; color: #d4dce7; background: rgba(255,255,255,0.035); font-size: 11px; line-height: 1.55; margin-top: 12px; }
             .manager-status[data-kind="error"] { color: #ffb1b1; border-color: rgba(255, 100, 100, 0.32); background: rgba(255, 100, 100, 0.06); }
             .manager-status[data-kind="success"] { color: var(--mint); border-color: rgba(167, 243, 208, 0.25); }
             .manager-status[data-kind="info"] { color: var(--blue); }
-            .manager-muted { color: #929eaf; font-size: 11px; line-height: 1.6; margin: 12px 0 0; }
-            .manager-file-meta { color: #929eaf; font: 10px Consolas, monospace; overflow-wrap: anywhere; }
-            .manager-device { display: none; padding: 13px 15px; margin-top: 13px; border: 1px dashed rgba(167, 243, 208, 0.34); color: #dbe5ed; background: rgba(167, 243, 208, 0.04); font-size: 12px; line-height: 1.7; }
+            .manager-muted, .manager-file-meta { color: #929eaf; font-size: 10px; line-height: 1.6; }
+            .manager-file-meta { font-family: Consolas, "Courier New", monospace; overflow-wrap: anywhere; }
+            .manager-device { display: none; padding: 12px 14px; margin-top: 12px; border: 1px dashed rgba(167, 243, 208, 0.34); color: #dbe5ed; background: rgba(167, 243, 208, 0.04); font-size: 11px; line-height: 1.7; }
             .manager-device.active { display: block; }
-            .manager-code { display: inline-block; margin: 5px 0; color: var(--mint); font: 700 22px "Space Grotesk", sans-serif; letter-spacing: 0.12em; }
-            .manager-device a { color: var(--mint); text-decoration: underline; }
-            .manager-toolbar { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; margin: 12px 0; }
-            .manager-toolbar-group { display: flex; flex-wrap: wrap; gap: 8px; }
+            .manager-code { display: inline-block; margin: 5px 0; color: var(--mint); font: 700 21px "Space Grotesk", sans-serif; letter-spacing: 0.12em; }
+            .manager-device a, .editor-summary a { color: var(--mint); text-decoration: underline; }
             .manager-hidden { display: none !important; }
-            @media (max-width: 600px) {
-                .manager-main { padding: 40px 0 65px; }
-                .manager-card { padding: 18px; }
-                .manager-textarea { min-height: 330px; }
+            .editor-toolbar { display: grid; grid-template-columns: minmax(200px, 1fr) auto auto; align-items: end; gap: 10px; }
+            .editor-toolbar .manager-field { min-width: 0; }
+            .editor-summary { display: flex; justify-content: space-between; align-items: center; gap: 15px; padding: 15px 0 18px; margin-bottom: 14px; border-bottom: 1px solid var(--line); }
+            .editor-summary h2 { margin: 0 0 4px; font-size: 20px; }
+            .editor-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+            .crm-panel { padding: 19px; margin-bottom: 12px; }
+            .crm-panel-head { display: flex; justify-content: space-between; align-items: center; gap: 14px; margin-bottom: 13px; }
+            .crm-panel-head h2 { margin: 0; }
+            .profile-summary { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+            .summary-item { min-width: 0; padding: 12px; border: 1px solid var(--line); background: rgba(255,255,255,0.025); border-radius: 3px; }
+            .summary-item span { display: block; color: #929eaf; font-size: 9px; margin-bottom: 5px; }
+            .summary-item strong { display: block; overflow-wrap: anywhere; font: 600 13px "Space Grotesk", sans-serif; }
+            .crm-event-list, .crm-deck-list { display: grid; gap: 9px; }
+            .crm-event, .crm-deck { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 12px; padding: 13px; border: 1px solid var(--line); border-radius: 3px; background: rgba(255,255,255,0.025); }
+            .crm-event h3, .crm-deck h3 { margin: 0 0 4px; font: 600 13px "Space Grotesk", sans-serif; }
+            .crm-event p, .crm-deck p { margin: 0; color: #929eaf; font-size: 10px; line-height: 1.5; }
+            .crm-deck { grid-template-columns: 58px minmax(0, 1fr) auto; }
+            .crm-deck-art { width: 58px; height: 72px; object-fit: cover; border-radius: 3px; background: #101520; }
+            .crm-deck-placeholder { display: grid; place-items: center; color: var(--mint); font: 700 11px "Space Grotesk", sans-serif; border: 1px solid var(--line); }
+            .crm-item-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+            .crm-item-actions .manager-button { padding: 7px 9px; }
+            .crm-empty { padding: 22px; text-align: center; border: 1px dashed rgba(235, 241, 252, 0.17); color: #929eaf; font-size: 11px; }
+            .crm-empty strong { display: block; color: var(--paper); font: 500 15px "Space Grotesk", sans-serif; margin-bottom: 5px; }
+            .modal { width: min(760px, calc(100vw - 28px)); max-width: none; max-height: min(88vh, 900px); padding: 0; color: var(--paper); border: 1px solid rgba(235, 241, 252, 0.2); border-radius: 6px; background: #171d29; box-shadow: 0 25px 100px rgba(0,0,0,0.5); }
+            .modal::backdrop { background: rgba(5, 8, 14, 0.78); backdrop-filter: blur(4px); }
+            .modal-inner { padding: 22px; }
+            .modal-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 18px; }
+            .modal-head h2 { margin: 0; font: 600 20px "Space Grotesk", sans-serif; }
+            .modal-head p { margin: 4px 0 0; color: #929eaf; font-size: 10px; }
+            .modal-close { padding: 5px 9px; color: #aab4c3; background: transparent; border: 1px solid var(--line); border-radius: 3px; cursor: pointer; }
+            .modal-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 13px; }
+            .modal-fields .manager-field.wide { grid-column: 1 / -1; }
+            .modal-actions { display: flex; justify-content: flex-end; gap: 8px; padding-top: 17px; margin-top: 18px; border-top: 1px solid var(--line); }
+            .modal-section { padding-top: 14px; margin-top: 14px; border-top: 1px solid var(--line); }
+            .modal-section-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px; }
+            .modal-section-head h3 { margin: 0; font: 600 12px "Space Grotesk", sans-serif; }
+            .attack-list { display: grid; gap: 8px; }
+            .attack-row { display: grid; grid-template-columns: minmax(110px, 1fr) 80px minmax(120px, 1.2fr) auto; gap: 7px; align-items: center; }
+            .attack-row input { min-width: 0; }
+            .image-gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 8px; max-height: 285px; overflow: auto; padding: 2px; }
+            .image-choice { min-width: 0; padding: 6px; color: #cbd4e0; background: rgba(255,255,255,0.035); border: 1px solid var(--line); border-radius: 4px; cursor: pointer; text-align: left; }
+            .image-choice:hover, .image-choice.selected { border-color: var(--mint); color: var(--mint); }
+            .image-choice img { display: block; width: 100%; height: 108px; object-fit: contain; background: #0e131d; border-radius: 2px; }
+            .image-choice span { display: block; overflow: hidden; margin-top: 5px; font-size: 8px; line-height: 1.3; text-overflow: ellipsis; white-space: nowrap; }
+            .image-choice.no-image { min-height: 145px; display: grid; place-items: center; text-align: center; font-size: 10px; }
+            .draft-card { display: grid; grid-template-columns: 45px minmax(0, 1fr) auto; align-items: center; gap: 10px; padding: 9px; margin-bottom: 7px; border: 1px solid var(--line); border-radius: 3px; }
+            .draft-card img, .draft-card-placeholder { width: 45px; height: 58px; object-fit: cover; border-radius: 2px; }
+            .draft-card-placeholder { display: grid; place-items: center; color: var(--mint); border: 1px solid var(--line); font-size: 9px; }
+            .draft-card strong { display: block; font-size: 10px; }
+            .draft-card small { color: #929eaf; font-size: 9px; }
+            .draft-card .manager-button { padding: 6px 8px; }
+            @media (max-width: 700px) {
+                .manager-main { padding: 34px 0 60px; }
+                .manager-card, .crm-panel { padding: 16px; }
+                .editor-toolbar { grid-template-columns: 1fr 1fr; }
+                .editor-toolbar .manager-field { grid-column: 1 / -1; }
+                .editor-summary { align-items: flex-start; flex-direction: column; }
+                .profile-summary { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+                .crm-event, .crm-deck { grid-template-columns: 1fr; }
+                .crm-deck { grid-template-columns: 48px minmax(0,1fr); }
+                .crm-deck .crm-item-actions { grid-column: 1 / -1; }
+                .crm-deck-art { width: 48px; height: 62px; }
+                .attack-row { grid-template-columns: 1fr 72px; }
+                .attack-row input:nth-child(3) { grid-column: 1 / -1; }
+                .attack-row button { grid-column: 2; grid-row: 1; }
+                .modal-inner { padding: 17px; }
+            }
+            @media (max-width: 430px) {
+                .modal-fields { grid-template-columns: 1fr; }
+                .modal-fields .manager-field.wide { grid-column: auto; }
+                .image-gallery { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+                .image-choice img { height: 95px; }
             }
         </style>
     </head>
     <body>
         <div class="page-shell">
             <header class="site-header">
-                <a class="wordmark" href="index.html"><span class="wordmark-ball" aria-hidden="true"></span><span>JH<span class="wordmark-dot">.</span>TCG</span></a>
-                <nav aria-label="Main navigation"><a href="index.html">View showcase</a></nav>
-                <a class="manage-link" href="index.html">Back to records <span aria-hidden="true">↗</span></a>
+                <a class="wordmark" href="index.html#/"><span class="wordmark-ball" aria-hidden="true"></span><span>JH<span class="wordmark-dot">.</span>TCG</span></a>
+                <nav aria-label="Manager navigation"><a href="index.html#/">View showcase</a></nav>
+                <a class="manage-link" href="index.html#/">Back to records <span aria-hidden="true">↗</span></a>
             </header>
+
             <main class="manager-main">
                 <section class="manager-intro">
                     <p class="eyebrow"><span class="eyebrow-line"></span> Private publishing tool</p>
-                    <h1>Record manager.</h1>
-                    <p>Sign in with GitHub, choose one of the Pokémon record files, edit its JSON, and publish the update directly to the site repository.</p>
+                    <h1>Record studio.</h1>
+                    <p>Manage player profiles, events, Hall of Fame entries, and deck lists with visual forms. Card art is selected from the images already in this site.</p>
                 </section>
 
                 <section class="manager-card" aria-labelledby="auth-heading">
@@ -73,45 +141,176 @@
                         <br><span class="manager-code" id="device-code"></span>
                     </div>
                     <div class="manager-status" id="auth-status" role="status" aria-live="polite">Access is restricted to the configured Pokémon site repository.</div>
-                    <p class="manager-muted">GitHub grants this browser the <code>public_repo</code> and <code>read:user</code> scopes. The manager only offers the four configured record files, and the token is kept in this browser session.</p>
+                    <p class="manager-muted">GitHub grants this browser the <code>public_repo</code> and <code>read:user</code> scopes. The editor only offers the four configured record files, and the token is kept in this browser session.</p>
                 </section>
 
                 <section class="manager-card manager-hidden" id="editor-panel" aria-labelledby="editor-heading">
-                    <h2 id="editor-heading">02 / JSON editor</h2>
-                    <div class="manager-row">
+                    <div class="editor-toolbar">
                         <div class="manager-field">
                             <label class="manager-label" for="file-select">Record file</label>
                             <select class="manager-select" id="file-select"></select>
                         </div>
-                        <button class="manager-button" id="load-button" type="button">Load file</button>
-                    </div>
-                    <p class="manager-file-meta" id="file-meta">No file loaded</p>
-                    <div class="manager-toolbar">
-                        <div class="manager-toolbar-group">
-                            <button class="manager-button" id="format-button" type="button">Format JSON</button>
-                            <button class="manager-button" id="reload-button" type="button">Discard &amp; reload</button>
-                        </div>
-                        <span class="manager-file-meta" id="dirty-state">No unsaved changes</span>
-                    </div>
-                    <label class="manager-label" for="json-editor">JSON content</label>
-                    <textarea class="manager-textarea" id="json-editor" spellcheck="false" disabled></textarea>
-                    <div class="manager-row" style="margin-top: 14px;">
-                        <div class="manager-field">
-                            <label class="manager-label" for="commit-message">Commit message</label>
-                            <input class="manager-input" id="commit-message" type="text" value="Update Pokémon TCG records" maxlength="120">
-                        </div>
-                        <button class="manager-button primary" id="save-button" type="button" disabled>Commit changes</button>
+                        <button class="manager-button" id="load-button" type="button">Load record</button>
+                        <span class="manager-file-meta" id="file-meta">No record loaded</span>
                     </div>
                     <div class="manager-status manager-hidden" id="editor-status" role="status" aria-live="polite"></div>
-                    <p class="manager-muted">Each update is committed to the default branch. The editor checks for remote changes before saving to help prevent overwriting a newer edit.</p>
+                    <div id="record-editor" class="manager-hidden">
+                        <div class="editor-summary">
+                            <div>
+                                <span class="section-index">02 / VISUAL EDITOR</span>
+                                <h2 id="editor-heading">Record details</h2>
+                                <span class="manager-file-meta" id="dirty-state">No unsaved changes</span>
+                            </div>
+                            <div class="editor-actions">
+                                <button class="manager-button quiet" id="discard-button" type="button">Discard changes</button>
+                                <button class="manager-button primary" id="save-button" type="button" disabled>Commit updates</button>
+                            </div>
+                        </div>
+
+                        <section class="crm-panel" id="profile-panel" aria-labelledby="profile-panel-title">
+                            <div class="crm-panel-head">
+                                <h2 id="profile-panel-title">Player profile</h2>
+                                <button class="manager-button" id="edit-profile-button" type="button">Edit profile</button>
+                            </div>
+                            <div class="profile-summary" id="profile-summary"></div>
+                        </section>
+
+                        <section class="crm-panel manager-hidden" id="event-panel" aria-labelledby="event-panel-title">
+                            <div class="crm-panel-head">
+                                <h2 id="event-panel-title">Championship events</h2>
+                                <button class="manager-button" id="add-event-button" type="button">Add event</button>
+                            </div>
+                            <div class="crm-event-list" id="event-list"></div>
+                        </section>
+
+                        <section class="crm-panel manager-hidden" id="hall-panel" aria-labelledby="hall-panel-title">
+                            <div class="crm-panel-head">
+                                <h2 id="hall-panel-title">Hall of Fame entries</h2>
+                                <button class="manager-button" id="add-hall-button" type="button">Add milestone</button>
+                            </div>
+                            <div class="crm-event-list" id="hall-list"></div>
+                        </section>
+
+                        <section class="crm-panel manager-hidden" id="deck-panel" aria-labelledby="deck-panel-title">
+                            <div class="crm-panel-head">
+                                <div>
+                                    <h2 id="deck-panel-title">Deck lists</h2>
+                                    <span class="manager-muted">Build decks and attach card images from this format's local image library.</span>
+                                </div>
+                                <button class="manager-button primary" id="add-deck-button" type="button">Build a deck</button>
+                            </div>
+                            <div class="crm-deck-list" id="deck-list"></div>
+                        </section>
+                    </div>
                 </section>
             </main>
+
             <footer class="site-footer">
-                <a class="wordmark" href="index.html"><span class="wordmark-ball" aria-hidden="true"></span><span>JH<span class="wordmark-dot">.</span>TCG</span></a>
-                <p>Only configured Pokémon JSON files can be changed here.</p>
-                <a href="index.html">Back to showcase</a>
+                <a class="wordmark" href="index.html#/"><span class="wordmark-ball" aria-hidden="true"></span><span>JH<span class="wordmark-dot">.</span>TCG</span></a>
+                <p>Only configured Pokémon JSON records can be changed here.</p>
+                <a href="index.html#/disclaimer">Disclaimer</a>
             </footer>
         </div>
+
+        <dialog class="modal" id="profile-dialog" aria-labelledby="profile-dialog-title">
+            <form id="profile-form" class="modal-inner">
+                <div class="modal-head">
+                    <div><h2 id="profile-dialog-title">Edit player profile</h2><p>Changes are kept in the record until you commit them.</p></div>
+                    <button class="modal-close" type="button" data-close-dialog="profile-dialog" aria-label="Close">×</button>
+                </div>
+                <div class="modal-fields" id="profile-fields"></div>
+                <div class="modal-actions">
+                    <button class="manager-button quiet" type="button" data-close-dialog="profile-dialog">Cancel</button>
+                    <button class="manager-button primary" type="submit">Save profile</button>
+                </div>
+            </form>
+        </dialog>
+
+        <dialog class="modal" id="event-dialog" aria-labelledby="event-dialog-title">
+            <form id="event-form" class="modal-inner">
+                <div class="modal-head">
+                    <div><h2 id="event-dialog-title">Add event</h2><p>Enter the event or milestone details to show on the site.</p></div>
+                    <button class="modal-close" type="button" data-close-dialog="event-dialog" aria-label="Close">×</button>
+                </div>
+                <div class="modal-fields">
+                    <div class="manager-field wide"><label class="manager-label" for="event-name">Event name</label><input class="manager-input" id="event-name" required></div>
+                    <div class="manager-field"><label class="manager-label" id="event-division-label" for="event-division">Division</label><input class="manager-input" id="event-division"></div>
+                    <div class="manager-field"><label class="manager-label" id="event-period-label" for="event-period">Qualification period / season</label><input class="manager-input" id="event-period"></div>
+                    <div class="manager-field"><label class="manager-label" id="event-points-label" for="event-points">Points / result</label><input class="manager-input" id="event-points"></div>
+                    <div class="manager-field" id="event-ranking-field"><label class="manager-label" id="event-ranking-label" for="event-ranking">Ranking</label><input class="manager-input" id="event-ranking"></div>
+                    <div class="manager-field wide manager-hidden" id="event-description-field"><label class="manager-label" for="event-description">Description</label><textarea class="manager-textarea" id="event-description"></textarea></div>
+                    <div class="manager-field wide"><label class="manager-label" for="event-updated">Last updated</label><input class="manager-input" id="event-updated"></div>
+                </div>
+                <div class="modal-actions">
+                    <button class="manager-button quiet" type="button" data-close-dialog="event-dialog">Cancel</button>
+                    <button class="manager-button primary" type="submit">Save event</button>
+                </div>
+            </form>
+        </dialog>
+
+        <dialog class="modal" id="deck-dialog" aria-labelledby="deck-dialog-title">
+            <form id="deck-form" class="modal-inner">
+                <div class="modal-head">
+                    <div><h2 id="deck-dialog-title">Build a deck</h2><p>Add cards and choose the matching local artwork.</p></div>
+                    <button class="modal-close" type="button" data-close-dialog="deck-dialog" aria-label="Close">×</button>
+                </div>
+                <div class="manager-field">
+                    <label class="manager-label" for="deck-name">Deck name</label>
+                    <input class="manager-input" id="deck-name" required maxlength="100">
+                </div>
+                <div class="modal-section">
+                    <div class="modal-section-head">
+                        <h3>Cards in this deck</h3>
+                        <button class="manager-button" id="add-card-button" type="button">Add card</button>
+                    </div>
+                    <div id="draft-card-list"></div>
+                </div>
+                <div class="modal-actions">
+                    <button class="manager-button quiet" type="button" data-close-dialog="deck-dialog">Cancel</button>
+                    <button class="manager-button primary" type="submit">Save deck</button>
+                </div>
+            </form>
+        </dialog>
+
+        <dialog class="modal" id="card-dialog" aria-labelledby="card-dialog-title">
+            <form id="card-form" class="modal-inner">
+                <div class="modal-head">
+                    <div><h2 id="card-dialog-title">Add card</h2><p>Card details are stored with this deck.</p></div>
+                    <button class="modal-close" type="button" data-close-dialog="card-dialog" aria-label="Close">×</button>
+                </div>
+                <div class="modal-fields">
+                    <div class="manager-field"><label class="manager-label" for="card-kind">Card category</label>
+                        <select class="manager-select" id="card-kind">
+                            <option value="pokemon">Pokémon</option>
+                            <option value="trainer">Trainer</option>
+                            <option value="energy">Energy</option>
+                        </select>
+                    </div>
+                    <div class="manager-field"><label class="manager-label" for="card-quantity">Quantity</label><input class="manager-input" id="card-quantity" type="number" min="1" max="99" value="1" required></div>
+                    <div class="manager-field wide"><label class="manager-label" for="card-name">Card name</label><input class="manager-input" id="card-name" required maxlength="100"></div>
+                    <div class="manager-field"><label class="manager-label" for="card-type">Type / trainer category</label><select class="manager-select" id="card-type"></select></div>
+                    <div class="manager-field pokemon-field"><label class="manager-label" for="card-stage">Stage</label><input class="manager-input" id="card-stage" placeholder="Basic, Stage 1…"></div>
+                    <div class="manager-field pokemon-field"><label class="manager-label" for="card-hp">HP</label><input class="manager-input" id="card-hp" type="number" min="0"></div>
+                    <div class="manager-field pokemon-field wide"><label class="manager-label" for="card-ability">Ability</label><textarea class="manager-textarea" id="card-ability"></textarea></div>
+                    <div class="manager-field effect-field wide"><label class="manager-label" for="card-effect">Effect / rules text</label><textarea class="manager-textarea" id="card-effect"></textarea></div>
+                    <div class="manager-field trainer-field wide"><label class="manager-label" for="card-additional">Additional information</label><input class="manager-input" id="card-additional"></div>
+                    <div class="manager-field pokemon-field wide"><label class="manager-label" for="card-weakness">Weakness (comma-separated)</label><input class="manager-input" id="card-weakness" placeholder="Fire, Psychic"></div>
+                    <div class="manager-field pokemon-field wide"><label class="manager-label" for="card-retreat">Retreat cost (comma-separated)</label><input class="manager-input" id="card-retreat" placeholder="Colorless"></div>
+                </div>
+                <section class="modal-section pokemon-field">
+                    <div class="modal-section-head"><h3>Attacks</h3><button class="manager-button" id="add-attack-button" type="button">Add attack</button></div>
+                    <div class="attack-list" id="attack-list"></div>
+                </section>
+                <section class="modal-section">
+                    <div class="modal-section-head"><h3>Card artwork</h3><span class="manager-muted" id="image-library-label"></span></div>
+                    <div class="image-gallery" id="image-gallery"></div>
+                </section>
+                <div class="modal-actions">
+                    <button class="manager-button quiet" type="button" data-close-dialog="card-dialog">Cancel</button>
+                    <button class="manager-button primary" type="submit">Add card to deck</button>
+                </div>
+            </form>
+        </dialog>
 
         <script>
             (() => {
@@ -124,12 +323,38 @@
                     brokerUrl: "https://ghwe.oakshiftsoftware.workers.dev",
                     sessionKey: "pokemon-record-editor-session",
                     sessionTtlSeconds: 8 * 60 * 60,
+                    energyTypes: ["Grass", "Fire", "Water", "Lightning", "Psychic", "Fighting", "Darkness", "Metal", "Fairy", "Dragon", "Colorless"],
+                    trainerTypes: ["Item", "Supporter", "Pokémon Tool", "Stadium", "Technical Machine"],
                     files: [
-                        { label: "Pokémon TCG Play!", path: "pokemon/source/data/tcg_play.json" },
-                        { label: "Pokémon TCG Live", path: "pokemon/source/data/tcg_live.json" },
-                        { label: "Pokémon TCG Pocket", path: "pokemon/source/data/tcg_pocket.json" },
-                        { label: "Hall of Fame", path: "pokemon/source/data/hall_of_fame.json" }
-                    ]
+                        { key: "play", label: "Pokémon TCG Play!", path: "pokemon/source/data/tcg_play.json" },
+                        { key: "live", label: "Pokémon TCG Live", path: "pokemon/source/data/tcg_live.json" },
+                        { key: "pocket", label: "Pokémon TCG Pocket", path: "pokemon/source/data/tcg_pocket.json" },
+                        { key: "hall", label: "Hall of Fame", path: "pokemon/source/data/hall_of_fame.json" }
+                    ],
+                    images: {
+                        live: [
+                            "0052-meowth-ex.png", "0296-makuhita.png", "0297-hariyama.png", "0337-lunatone.png",
+                            "0338-solrock.png", "0383-groudon.png", "0447-riolu.png", "0448-mega-Lucario-ex.png",
+                            "1014-okidogi.png", "basic-fighting-energy.png", "trainer-item-night-stretcher.png",
+                            "trainer-item-poke-pad.png", "trainer-item-premium-power-pro.png", "trainer-item-switch.png",
+                            "trainer-item-ultra-ball.png", "trainer-pokemon-tool-air-balloon.png",
+                            "trainer-pokemon-tool-maximum-belt.png", "trainer-stadium-gravity-mountain.png",
+                            "trainer-supporter-boss-orders.png", "trainer-supporter-hilda.png",
+                            "trainer-supporter-judge.png", "trainer-supporter-lillies-determination.png",
+                            "trainer-supporter-salvatore.png", "trainer-supporter-tarragon.png",
+                            "trainer-supporter-team-rockets-petrel.png", "training-item-fighting-gong.png"
+                        ],
+                        pocket: [
+                            "deluxe-pack-ex-0491-darkrai-ex.png", "dual-fusion-0092-gastly.png",
+                            "dual-fusion-0093-haunter.png", "dual-fusion-0094-gengar.png",
+                            "dual-fusion-0827-nickit.png", "dual-fusion-0828-thievul.png",
+                            "fantastical-parade-lucky-ice-pop.png", "genetic-apex-0023-ekans.png",
+                            "genetic-apex-0024-arbok.png", "genetic-apex-0109-koffing.png",
+                            "genetic-apex-0109-weezing.png", "mega-rising-copycat.png",
+                            "promo-a-poke-ball.png", "promo-a-potion.png", "promo-a-professors-research.png",
+                            "promo-a-x-speed.png"
+                        ]
+                    }
                 };
                 const els = {
                     login: document.getElementById("login-button"),
@@ -142,24 +367,56 @@
                     editorPanel: document.getElementById("editor-panel"),
                     fileSelect: document.getElementById("file-select"),
                     load: document.getElementById("load-button"),
-                    format: document.getElementById("format-button"),
-                    reload: document.getElementById("reload-button"),
                     fileMeta: document.getElementById("file-meta"),
+                    editor: document.getElementById("record-editor"),
+                    editorTitle: document.getElementById("editor-heading"),
                     dirty: document.getElementById("dirty-state"),
-                    textarea: document.getElementById("json-editor"),
-                    commitMessage: document.getElementById("commit-message"),
                     save: document.getElementById("save-button"),
-                    editorStatus: document.getElementById("editor-status")
+                    discard: document.getElementById("discard-button"),
+                    editorStatus: document.getElementById("editor-status"),
+                    profilePanel: document.getElementById("profile-panel"),
+                    profileSummary: document.getElementById("profile-summary"),
+                    eventPanel: document.getElementById("event-panel"),
+                    eventTitle: document.getElementById("event-panel-title"),
+                    eventList: document.getElementById("event-list"),
+                    hallPanel: document.getElementById("hall-panel"),
+                    hallList: document.getElementById("hall-list"),
+                    deckPanel: document.getElementById("deck-panel"),
+                    deckTitle: document.getElementById("deck-panel-title"),
+                    deckList: document.getElementById("deck-list"),
+                    profileDialog: document.getElementById("profile-dialog"),
+                    profileForm: document.getElementById("profile-form"),
+                    profileFields: document.getElementById("profile-fields"),
+                    eventDialog: document.getElementById("event-dialog"),
+                    eventForm: document.getElementById("event-form"),
+                    deckDialog: document.getElementById("deck-dialog"),
+                    deckForm: document.getElementById("deck-form"),
+                    cardDialog: document.getElementById("card-dialog"),
+                    cardForm: document.getElementById("card-form"),
+                    draftCards: document.getElementById("draft-card-list"),
+                    imageGallery: document.getElementById("image-gallery"),
+                    imageLabel: document.getElementById("image-library-label"),
+                    attackList: document.getElementById("attack-list")
                 };
                 const state = {
                     token: "",
                     expiresAt: 0,
                     branch: "",
-                    currentPath: "",
+                    currentFile: null,
                     currentSha: "",
+                    data: null,
                     originalText: "",
-                    busy: false
+                    busy: false,
+                    eventIndex: -1,
+                    deckIndex: -1,
+                    cardIndex: -1,
+                    draftDeck: null,
+                    selectedImage: ""
                 };
+                const knownCardFields = new Set([
+                    "name", "quantity", "imageUrl", "stage", "type", "hp", "ability",
+                    "attacks", "weakness", "retreat", "effect", "additionalInfo"
+                ]);
 
                 function setStatus(element, message, kind) {
                     element.textContent = message;
@@ -173,10 +430,215 @@
                     els.logout.disabled = busy;
                     els.load.disabled = busy || !state.token;
                     els.fileSelect.disabled = busy;
-                    els.save.disabled = busy || !state.currentSha;
-                    els.format.disabled = busy || !state.currentSha;
-                    els.reload.disabled = busy || !state.currentSha;
-                    els.textarea.disabled = busy || !state.currentSha;
+                    els.save.disabled = busy || !state.currentSha || !isDirty();
+                    els.discard.disabled = busy || !state.currentSha || !isDirty();
+                    document.getElementById("edit-profile-button").disabled = busy;
+                    document.getElementById("add-event-button").disabled = busy;
+                    document.getElementById("add-hall-button").disabled = busy;
+                    document.getElementById("add-deck-button").disabled = busy;
+                }
+
+                function clone(value) {
+                    return JSON.parse(JSON.stringify(value));
+                }
+
+                function formatDateNow() {
+                    return new Intl.DateTimeFormat("en-GB", {
+                        day: "numeric", month: "short", year: "numeric",
+                        hour: "numeric", minute: "2-digit"
+                    }).format(new Date());
+                }
+
+                function serializeData() {
+                    return JSON.stringify(state.data, null, 2) + "\n";
+                }
+
+                function isDirty() {
+                    return state.data !== null && serializeData() !== state.originalText;
+                }
+
+                function updateDirtyState() {
+                    const dirty = isDirty();
+                    els.dirty.textContent = dirty ? "Unsaved changes" : "No unsaved changes";
+                    els.dirty.style.color = dirty ? "var(--yellow)" : "";
+                    els.save.disabled = state.busy || !state.currentSha || !dirty;
+                    els.discard.disabled = state.busy || !state.currentSha || !dirty;
+                }
+
+                function safeLocalImage(imageUrl, formatKey) {
+                    const normalized = String(imageUrl || "").replace(/\\/g, "/");
+                    if (!["live", "pocket"].includes(formatKey)) return "";
+                    if (!normalized.startsWith("source/images/" + formatKey + "/") || normalized.includes("..")) return "";
+                    const file = normalized.slice(("source/images/" + formatKey + "/").length);
+                    return CONFIG.images[formatKey].includes(file) ? normalized : "";
+                }
+
+                function imageName(file) {
+                    return file.replace(/\.png$/i, "").replace(/^\d{4}-/, "").replace(/-/g, " ")
+                        .replace(/\b[a-z]/g, character => character.toUpperCase());
+                }
+
+                function makeButton(text, className, action, index) {
+                    const button = document.createElement("button");
+                    button.type = "button";
+                    button.className = "manager-button " + (className || "");
+                    button.textContent = text;
+                    button.dataset.action = action;
+                    button.dataset.index = String(index);
+                    return button;
+                }
+
+                function makeEmpty(title, message) {
+                    const empty = document.createElement("div");
+                    empty.className = "crm-empty";
+                    const strong = document.createElement("strong");
+                    strong.textContent = title;
+                    const text = document.createElement("span");
+                    text.textContent = message;
+                    empty.append(strong, text);
+                    return empty;
+                }
+
+                function fileIsHall() {
+                    return state.currentFile && state.currentFile.key === "hall";
+                }
+
+                function currentDecks() {
+                    return Array.isArray(state.data && state.data.decks) ? state.data.decks : [];
+                }
+
+                function currentEvents() {
+                    if (!state.data) return [];
+                    if (fileIsHall()) return Array.isArray(state.data) ? state.data : [];
+                    return state.currentFile.key === "play" &&
+                        state.data.metadata && Array.isArray(state.data.metadata.events)
+                        ? state.data.metadata.events
+                        : [];
+                }
+
+                function renderProfile() {
+                    const metadata = state.data.metadata || {};
+                    const ranked = metadata.ranked || {};
+                    const level = metadata.level || {};
+                    const details = [
+                        ["Username", metadata.username || "Not set"],
+                        ["Player ID", metadata.id || "Not listed"],
+                        ["Level", level.level === undefined || level.level === null ? "Not tracked" : level.level],
+                        ["Rank", [ranked.league, ranked.stage].filter(Boolean).join(" · ") || "Not tracked"],
+                        ["Season / ladder", ranked.ladder || "Not tracked"],
+                        ["Rank points", ranked.points === undefined || ranked.points === null ? "Not tracked" : ranked.points]
+                    ];
+                    els.profileSummary.replaceChildren();
+                    details.forEach(([label, value]) => {
+                        const item = document.createElement("div");
+                        item.className = "summary-item";
+                        const caption = document.createElement("span");
+                        caption.textContent = label;
+                        const content = document.createElement("strong");
+                        content.textContent = String(value);
+                        item.append(caption, content);
+                        els.profileSummary.append(item);
+                    });
+                }
+
+                function renderEvents(container, emptyTitle, emptyText) {
+                    container.replaceChildren();
+                    const events = currentEvents();
+                    if (!events.length) {
+                        container.append(makeEmpty(emptyTitle, emptyText));
+                        return;
+                    }
+                    events.forEach((event, index) => {
+                        const row = document.createElement("article");
+                        row.className = "crm-event";
+                        const content = document.createElement("div");
+                        const title = document.createElement("h3");
+                        title.textContent = event.name || "Untitled event";
+                        const summary = document.createElement("p");
+                        const summaryParts = fileIsHall()
+                            ? [event.format, event.date, event.result, event.description]
+                            : [event.division, event.qualification_period, event.points ? "Points: " + event.points : "", event.ranking ? "Ranking: " + event.ranking : ""];
+                        summary.textContent = summaryParts
+                            .filter(Boolean).join(" · ");
+                        content.append(title, summary);
+                        const actions = document.createElement("div");
+                        actions.className = "crm-item-actions";
+                        actions.append(
+                            makeButton("Edit", "", "edit-event", index),
+                            makeButton("Remove", "danger", "delete-event", index)
+                        );
+                        row.append(content, actions);
+                        container.append(row);
+                    });
+                }
+
+                function cardQuantity(card) {
+                    const quantity = Number(card && card.quantity);
+                    return Number.isInteger(quantity) && quantity > 0 ? quantity : 1;
+                }
+
+                function renderDecks() {
+                    const decks = currentDecks();
+                    els.deckList.replaceChildren();
+                    if (!decks.length) {
+                        els.deckList.append(makeEmpty("No decks yet.", "Start a deck and add cards from this format's local image library."));
+                        return;
+                    }
+                    decks.forEach((deck, index) => {
+                        const row = document.createElement("article");
+                        row.className = "crm-deck";
+                        const firstWithImage = (Array.isArray(deck.cards) ? deck.cards : [])
+                            .find(card => safeLocalImage(card.imageUrl, state.currentFile.key));
+                        let artwork;
+                        if (firstWithImage) {
+                            artwork = document.createElement("img");
+                            artwork.className = "crm-deck-art";
+                            artwork.src = safeLocalImage(firstWithImage.imageUrl, state.currentFile.key);
+                            artwork.alt = firstWithImage.name || "Deck card";
+                        } else {
+                            artwork = document.createElement("span");
+                            artwork.className = "crm-deck-art crm-deck-placeholder";
+                            artwork.textContent = state.currentFile.key.toUpperCase();
+                            artwork.setAttribute("aria-hidden", "true");
+                        }
+                        const content = document.createElement("div");
+                        const title = document.createElement("h3");
+                        title.textContent = deck.name || "Untitled deck";
+                        const cards = Array.isArray(deck.cards) ? deck.cards : [];
+                        const total = cards.reduce((sum, card) => sum + cardQuantity(card), 0);
+                        const details = document.createElement("p");
+                        details.textContent = total + " cards · " + cards.length + " card types";
+                        content.append(title, details);
+                        const actions = document.createElement("div");
+                        actions.className = "crm-item-actions";
+                        actions.append(
+                            makeButton("Edit", "", "edit-deck", index),
+                            makeButton("Remove", "danger", "delete-deck", index)
+                        );
+                        row.append(artwork, content, actions);
+                        els.deckList.append(row);
+                    });
+                }
+
+                function renderEditor() {
+                    const hall = fileIsHall();
+                    els.editorTitle.textContent = state.currentFile.label;
+                    els.profilePanel.classList.toggle("manager-hidden", hall);
+                    els.eventPanel.classList.toggle("manager-hidden", hall || state.currentFile.key !== "play");
+                    els.deckPanel.classList.toggle("manager-hidden", hall);
+                    els.hallPanel.classList.toggle("manager-hidden", !hall);
+                    if (hall) {
+                        renderEvents(els.hallList, "No Hall of Fame entries.", "Add a milestone when there is one to celebrate.");
+                    } else {
+                        renderProfile();
+                        renderDecks();
+                        if (state.currentFile.key === "play") {
+                            renderEvents(els.eventList, "No championship events.", "Add a Play! event or qualification record.");
+                        }
+                        els.deckTitle.textContent = "Deck lists · " + state.currentFile.label;
+                    }
+                    els.editor.classList.remove("manager-hidden");
+                    updateDirtyState();
                 }
 
                 function encodeBase64(value) {
@@ -229,17 +691,14 @@
                 }
 
                 function clearEditor() {
-                    state.currentPath = "";
+                    state.currentFile = null;
                     state.currentSha = "";
+                    state.data = null;
                     state.originalText = "";
-                    els.textarea.value = "";
-                    els.textarea.disabled = true;
-                    els.fileMeta.textContent = "No file loaded";
-                    els.dirty.textContent = "No unsaved changes";
-                    els.save.disabled = true;
-                    els.format.disabled = true;
-                    els.reload.disabled = true;
+                    els.editor.classList.add("manager-hidden");
+                    els.fileMeta.textContent = "No record loaded";
                     els.editorStatus.classList.add("manager-hidden");
+                    updateDirtyState();
                 }
 
                 function signOut(message) {
@@ -343,12 +802,23 @@
                     throw new Error("GitHub sign-in timed out. Start again to request a new device code.");
                 }
 
-                async function loadFile() {
+                function validateFileShape(data, file) {
+                    if (file.key === "hall") {
+                        if (!Array.isArray(data)) throw new Error("The Hall of Fame file must contain a JSON array.");
+                        return;
+                    }
+                    if (!data || Array.isArray(data) || typeof data !== "object" ||
+                        !data.metadata || typeof data.metadata !== "object" || !Array.isArray(data.decks)) {
+                        throw new Error("This file does not match the expected profile format (metadata and decks).");
+                    }
+                }
+
+                async function loadFile(forceDiscard) {
                     if (!state.token || state.busy) return;
+                    if (isDirty() && !forceDiscard &&
+                        !window.confirm("Discard your unsaved changes and load another record?")) return;
                     const selected = CONFIG.files.find(file => file.path === els.fileSelect.value);
                     if (!selected) throw new Error("Choose a configured record file.");
-                    if (state.currentSha && els.textarea.value !== state.originalText &&
-                        !window.confirm("Discard your unsaved edits and load this file from GitHub?")) return;
                     setBusy(true);
                     setStatus(els.authStatus, "Loading " + selected.label + "…", "info");
                     try {
@@ -358,46 +828,431 @@
                             throw new Error("GitHub returned an unsupported file response.");
                         }
                         const content = decodeBase64(file.content);
-                        JSON.parse(content);
-                        state.currentPath = selected.path;
+                        const data = JSON.parse(content);
+                        validateFileShape(data, selected);
+                        state.currentFile = selected;
                         state.currentSha = file.sha;
-                        state.originalText = content;
-                        els.textarea.value = content;
-                        els.textarea.disabled = false;
-                        els.fileMeta.textContent = selected.label + " · " + selected.path + " · " + state.branch;
-                        updateDirtyState();
-                        els.editorPanel.classList.remove("manager-hidden");
-                        setStatus(els.editorStatus, "File loaded and valid JSON.", "success");
+                        state.data = data;
+                        state.originalText = serializeData();
+                        els.fileMeta.textContent = selected.path + " · " + state.branch;
+                        renderEditor();
+                        setStatus(els.editorStatus, selected.label + " loaded. Use the forms below to make changes.", "success");
                     } finally {
                         setBusy(false);
+                        updateDirtyState();
                     }
                 }
 
-                function updateDirtyState() {
-                    const dirty = els.textarea.value !== state.originalText;
-                    els.dirty.textContent = dirty ? "Unsaved changes" : "No unsaved changes";
-                    els.dirty.style.color = dirty ? "var(--yellow)" : "";
-                    els.save.disabled = state.busy || !state.currentSha || !dirty;
+                function addFormField(container, labelText, id, value, type, wide) {
+                    const wrapper = document.createElement("div");
+                    wrapper.className = "manager-field" + (wide ? " wide" : "");
+                    const label = document.createElement("label");
+                    label.className = "manager-label";
+                    label.htmlFor = id;
+                    label.textContent = labelText;
+                    const input = document.createElement("input");
+                    input.className = "manager-input";
+                    input.id = id;
+                    input.type = type || "text";
+                    input.value = value === null || value === undefined ? "" : String(value);
+                    wrapper.append(label, input);
+                    container.append(wrapper);
+                    return input;
                 }
 
-                function validateJson() {
-                    try {
-                        return JSON.parse(els.textarea.value);
-                    } catch (error) {
-                        throw new Error("Invalid JSON: " + error.message);
+                function openProfileDialog() {
+                    const metadata = state.data.metadata || {};
+                    const level = metadata.level || {};
+                    const ranked = metadata.ranked || {};
+                    els.profileFields.replaceChildren();
+                    addFormField(els.profileFields, "Username", "profile-username", metadata.username, "text");
+                    addFormField(els.profileFields, "Player ID", "profile-id", metadata.id, "text");
+                    if (metadata.level && typeof metadata.level === "object") {
+                        addFormField(els.profileFields, "Level", "profile-level", level.level, "number");
+                        addFormField(els.profileFields, "Experience", "profile-experience", level.experience, "number");
+                    }
+                    if (metadata.ranked && typeof metadata.ranked === "object") {
+                        addFormField(els.profileFields, "Ladder / season", "profile-ladder", ranked.ladder, "text");
+                        addFormField(els.profileFields, "League", "profile-league", ranked.league, "text");
+                        addFormField(els.profileFields, "Stage / rank", "profile-stage", ranked.stage, "text");
+                        addFormField(els.profileFields, "Rank points", "profile-points", ranked.points, "number");
+                    }
+                    els.profileDialog.showModal();
+                }
+
+                function numberOrNull(value) {
+                    if (value === "") return null;
+                    const number = Number(value);
+                    if (!Number.isFinite(number)) throw new Error("Enter a valid number.");
+                    return number;
+                }
+
+                function saveProfile(event) {
+                    event.preventDefault();
+                    const metadata = state.data.metadata;
+                    metadata.username = document.getElementById("profile-username").value.trim();
+                    const id = document.getElementById("profile-id").value.trim();
+                    metadata.id = id || null;
+                    if (metadata.level && typeof metadata.level === "object") {
+                        metadata.level.level = numberOrNull(document.getElementById("profile-level").value);
+                        metadata.level.experience = numberOrNull(document.getElementById("profile-experience").value);
+                    }
+                    if (metadata.ranked && typeof metadata.ranked === "object") {
+                        metadata.ranked.ladder = document.getElementById("profile-ladder").value.trim();
+                        metadata.ranked.league = document.getElementById("profile-league").value.trim();
+                        metadata.ranked.stage = document.getElementById("profile-stage").value.trim();
+                        metadata.ranked.points = numberOrNull(document.getElementById("profile-points").value);
+                    }
+                    els.profileDialog.close();
+                    renderEditor();
+                }
+
+                function eventCollection() {
+                    if (fileIsHall()) return state.data;
+                    if (!state.data.metadata) state.data.metadata = {};
+                    if (!Array.isArray(state.data.metadata.events)) state.data.metadata.events = [];
+                    return state.data.metadata.events;
+                }
+
+                function openEventDialog(index) {
+                    state.eventIndex = index;
+                    const existing = index >= 0 ? currentEvents()[index] : {};
+                    const isHall = fileIsHall();
+                    document.getElementById("event-dialog-title").textContent = index >= 0
+                        ? (isHall ? "Edit Hall of Fame milestone" : "Edit event")
+                        : (isHall ? "Add Hall of Fame milestone" : "Add championship event");
+                    document.getElementById("event-division-label").textContent = isHall ? "Related format" : "Division";
+                    document.getElementById("event-period-label").textContent = isHall ? "Date / season" : "Qualification period / season";
+                    document.getElementById("event-points-label").textContent = isHall ? "Recognition / result" : "Points / result";
+                    document.getElementById("event-ranking-label").textContent = isHall ? "Description" : "Ranking";
+                    document.getElementById("event-ranking-field").classList.toggle("manager-hidden", isHall);
+                    document.getElementById("event-description-field").classList.toggle("manager-hidden", !isHall);
+                    document.getElementById("event-name").value = existing.name || "";
+                    document.getElementById("event-division").value = isHall ? existing.format || "" : existing.division || "";
+                    document.getElementById("event-period").value = isHall ? existing.date || "" : existing.qualification_period || "";
+                    document.getElementById("event-points").value = isHall ? existing.result || "" : existing.points === undefined ? "" : existing.points;
+                    document.getElementById("event-ranking").value = existing.ranking === undefined ? "" : existing.ranking;
+                    document.getElementById("event-description").value = existing.description || "";
+                    document.getElementById("event-updated").value = existing.last_updated || formatDateNow();
+                    els.eventDialog.showModal();
+                }
+
+                function saveEvent(event) {
+                    event.preventDefault();
+                    const events = eventCollection();
+                    const oldEvent = state.eventIndex >= 0 ? events[state.eventIndex] : {};
+                    const isHall = fileIsHall();
+                    const next = isHall
+                        ? {
+                            ...oldEvent,
+                            name: document.getElementById("event-name").value.trim(),
+                            format: document.getElementById("event-division").value.trim(),
+                            date: document.getElementById("event-period").value.trim(),
+                            result: document.getElementById("event-points").value.trim(),
+                            description: document.getElementById("event-description").value.trim(),
+                            last_updated: document.getElementById("event-updated").value.trim()
+                        }
+                        : {
+                            ...oldEvent,
+                            name: document.getElementById("event-name").value.trim(),
+                            division: document.getElementById("event-division").value.trim(),
+                            qualification_period: document.getElementById("event-period").value.trim(),
+                            points: document.getElementById("event-points").value.trim() || "N/A",
+                            ranking: document.getElementById("event-ranking").value.trim() || "N/A",
+                            last_updated: document.getElementById("event-updated").value.trim()
+                        };
+                    if (state.eventIndex >= 0) events[state.eventIndex] = next;
+                    else events.push(next);
+                    els.eventDialog.close();
+                    renderEditor();
+                }
+
+                function openDeckDialog(index) {
+                    state.deckIndex = index;
+                    const existing = index >= 0 ? currentDecks()[index] : { name: "", cards: [] };
+                    state.draftDeck = clone(existing);
+                    if (!Array.isArray(state.draftDeck.cards)) state.draftDeck.cards = [];
+                    document.getElementById("deck-dialog-title").textContent = index >= 0 ? "Edit deck" : "Build a deck";
+                    document.getElementById("deck-name").value = state.draftDeck.name || "";
+                    renderDraftCards();
+                    els.deckDialog.showModal();
+                }
+
+                function renderDraftCards() {
+                    els.draftCards.replaceChildren();
+                    if (!state.draftDeck.cards.length) {
+                        els.draftCards.append(makeEmpty("No cards added.", "Use Add card to build the list and choose artwork."));
+                        return;
+                    }
+                    state.draftDeck.cards.forEach((card, index) => {
+                        const row = document.createElement("div");
+                        row.className = "draft-card";
+                        const imageUrl = safeLocalImage(card.imageUrl, state.currentFile.key);
+                        let image;
+                        if (imageUrl) {
+                            image = document.createElement("img");
+                            image.src = imageUrl;
+                            image.alt = card.name || "Card artwork";
+                        } else {
+                            image = document.createElement("span");
+                            image.className = "draft-card-placeholder";
+                            image.textContent = "NO ART";
+                            image.setAttribute("aria-hidden", "true");
+                        }
+                        const text = document.createElement("span");
+                        const title = document.createElement("strong");
+                        title.textContent = card.name || "Untitled card";
+                        const info = document.createElement("small");
+                        info.textContent = "×" + cardQuantity(card) + " · " + (card.type || inferCardKind(card));
+                        text.append(title, info);
+                        const actions = document.createElement("span");
+                        actions.className = "crm-item-actions";
+                        actions.append(
+                            makeButton("Edit", "", "edit-card", index),
+                            makeButton("×", "danger", "delete-card", index)
+                        );
+                        row.append(image, text, actions);
+                        els.draftCards.append(row);
+                    });
+                }
+
+                function inferCardKind(card) {
+                    if ("stage" in card || "hp" in card || Array.isArray(card.attacks)) return "pokemon";
+                    if ("additionalInfo" in card || CONFIG.trainerTypes.includes(card.type)) return "trainer";
+                    return "energy";
+                }
+
+                function typeOptions(kind) {
+                    if (kind === "trainer") return CONFIG.trainerTypes;
+                    return CONFIG.energyTypes;
+                }
+
+                function updateCardKindFields() {
+                    const kind = document.getElementById("card-kind").value;
+                    document.querySelectorAll(".pokemon-field").forEach(field => field.classList.toggle("manager-hidden", kind !== "pokemon"));
+                    document.querySelectorAll(".trainer-field").forEach(field => field.classList.toggle("manager-hidden", kind !== "trainer"));
+                    document.querySelectorAll(".effect-field").forEach(field => field.classList.toggle("manager-hidden", kind === "pokemon"));
+                    const select = document.getElementById("card-type");
+                    const oldValue = select.value;
+                    select.replaceChildren();
+                    typeOptions(kind).forEach(type => {
+                        const option = document.createElement("option");
+                        option.value = type;
+                        option.textContent = type;
+                        select.append(option);
+                    });
+                    if (oldValue && typeOptions(kind).includes(oldValue)) select.value = oldValue;
+                    renderImageGallery();
+                }
+
+                function openCardDialog(index) {
+                    state.cardIndex = index;
+                    const existing = index >= 0 ? state.draftDeck.cards[index] : {};
+                    const kind = existing && Object.keys(existing).length ? inferCardKind(existing) : "pokemon";
+                    state.selectedImage = safeLocalImage(existing.imageUrl, state.currentFile.key);
+                    document.getElementById("card-dialog-title").textContent = index >= 0 ? "Edit card" : "Add card";
+                    document.getElementById("card-name").value = existing.name || "";
+                    document.getElementById("card-quantity").value = cardQuantity(existing);
+                    document.getElementById("card-kind").value = kind;
+                    document.getElementById("card-stage").value = existing.stage || "";
+                    document.getElementById("card-hp").value = existing.hp === undefined ? "" : existing.hp;
+                    document.getElementById("card-ability").value = existing.ability || "";
+                    document.getElementById("card-effect").value = existing.effect || "";
+                    document.getElementById("card-additional").value = existing.additionalInfo || "";
+                    document.getElementById("card-weakness").value = Array.isArray(existing.weakness) ? existing.weakness.join(", ") : "";
+                    document.getElementById("card-retreat").value = Array.isArray(existing.retreat) ? existing.retreat.join(", ") : "";
+                    document.getElementById("attack-list").replaceChildren();
+                    (Array.isArray(existing.attacks) ? existing.attacks : []).forEach(attack => addAttackRow(attack));
+                    updateCardKindFields();
+                    if (existing.type && typeOptions(kind).includes(existing.type)) document.getElementById("card-type").value = existing.type;
+                    renderImageGallery();
+                    els.cardForm.querySelector('[type="submit"]').textContent = index >= 0 ? "Save card" : "Add card to deck";
+                    els.cardDialog.showModal();
+                }
+
+                function addAttackRow(attack) {
+                    const row = document.createElement("div");
+                    row.className = "attack-row";
+                    row.dataset.attackRow = "true";
+                    const name = document.createElement("input");
+                    name.className = "manager-input";
+                    name.placeholder = "Attack name";
+                    name.value = attack.name || "";
+                    name.setAttribute("aria-label", "Attack name");
+                    const damage = document.createElement("input");
+                    damage.className = "manager-input";
+                    damage.type = "number";
+                    damage.min = "0";
+                    damage.placeholder = "Damage";
+                    damage.value = attack.damage === undefined ? "" : attack.damage;
+                    damage.setAttribute("aria-label", "Attack damage");
+                    const effect = document.createElement("input");
+                    effect.className = "manager-input";
+                    effect.placeholder = "Attack effect";
+                    effect.value = attack.effect || "";
+                    effect.setAttribute("aria-label", "Attack effect");
+                    const remove = document.createElement("button");
+                    remove.type = "button";
+                    remove.className = "manager-button danger";
+                    remove.textContent = "×";
+                    remove.setAttribute("aria-label", "Remove attack");
+                    remove.addEventListener("click", () => row.remove());
+                    row.append(name, damage, effect, remove);
+                    els.attackList.append(row);
+                }
+
+                function renderImageGallery() {
+                    const formatKey = state.currentFile && state.currentFile.key;
+                    const files = CONFIG.images[formatKey] || [];
+                    els.imageGallery.replaceChildren();
+                    els.imageLabel.textContent = files.length
+                        ? files.length + " local images · " + formatKey
+                        : "No local card images are available for this format yet.";
+                    const noImage = document.createElement("button");
+                    noImage.type = "button";
+                    noImage.className = "image-choice no-image" + (!state.selectedImage ? " selected" : "");
+                    noImage.textContent = "No image";
+                    noImage.dataset.image = "";
+                    els.imageGallery.append(noImage);
+                    files.forEach(file => {
+                        const path = "source/images/" + formatKey + "/" + file;
+                        const button = document.createElement("button");
+                        button.type = "button";
+                        button.className = "image-choice" + (state.selectedImage === path ? " selected" : "");
+                        button.dataset.image = path;
+                        const image = document.createElement("img");
+                        image.src = path;
+                        image.alt = "";
+                        image.loading = "lazy";
+                        const caption = document.createElement("span");
+                        caption.textContent = imageName(file);
+                        button.append(image, caption);
+                        els.imageGallery.append(button);
+                    });
+                }
+
+                function splitList(value) {
+                    return value.split(",").map(item => item.trim()).filter(Boolean);
+                }
+
+                function buildCardFromForm() {
+                    const kind = document.getElementById("card-kind").value;
+                    const name = document.getElementById("card-name").value.trim();
+                    const quantity = Number(document.getElementById("card-quantity").value);
+                    if (!name) throw new Error("Enter a card name.");
+                    if (!Number.isInteger(quantity) || quantity < 1 || quantity > 99) throw new Error("Quantity must be a whole number between 1 and 99.");
+                    const type = document.getElementById("card-type").value;
+                    const common = {
+                        name,
+                        quantity,
+                        imageUrl: state.selectedImage
+                    };
+                    if (kind === "pokemon") {
+                        const hpInput = document.getElementById("card-hp").value;
+                        const hp = hpInput === "" ? 0 : Number(hpInput);
+                        if (!Number.isFinite(hp) || hp < 0) throw new Error("Enter a valid HP value.");
+                        return {
+                            ...common,
+                            stage: document.getElementById("card-stage").value.trim(),
+                            type,
+                            hp,
+                            ability: document.getElementById("card-ability").value.trim(),
+                            attacks: Array.from(els.attackList.querySelectorAll("[data-attack-row]")).map(row => {
+                                const inputs = row.querySelectorAll("input");
+                                return {
+                                    name: inputs[0].value.trim(),
+                                    damage: inputs[1].value === "" ? 0 : Number(inputs[1].value),
+                                    effect: inputs[2].value.trim()
+                                };
+                            }).filter(attack => attack.name || attack.effect || attack.damage),
+                            weakness: splitList(document.getElementById("card-weakness").value),
+                            retreat: splitList(document.getElementById("card-retreat").value)
+                        };
+                    }
+                    if (kind === "trainer") {
+                        return {
+                            ...common,
+                            type,
+                            effect: document.getElementById("card-effect").value.trim(),
+                            additionalInfo: document.getElementById("card-additional").value.trim()
+                        };
+                    }
+                    return {
+                        ...common,
+                        type,
+                        effect: document.getElementById("card-effect").value.trim()
+                    };
+                }
+
+                function saveCard(event) {
+                    event.preventDefault();
+                    const card = buildCardFromForm();
+                    const oldCard = state.cardIndex >= 0 ? state.draftDeck.cards[state.cardIndex] : {};
+                    const preserved = Object.fromEntries(Object.entries(oldCard).filter(([key]) => !knownCardFields.has(key)));
+                    const next = { ...preserved, ...card };
+                    if (state.cardIndex >= 0) state.draftDeck.cards[state.cardIndex] = next;
+                    else state.draftDeck.cards.push(next);
+                    els.cardDialog.close();
+                    renderDraftCards();
+                }
+
+                function saveDeck(event) {
+                    event.preventDefault();
+                    const name = document.getElementById("deck-name").value.trim();
+                    if (!name) {
+                        document.getElementById("deck-name").focus();
+                        return;
+                    }
+                    const decks = currentDecks();
+                    const oldDeck = state.deckIndex >= 0 ? decks[state.deckIndex] : {};
+                    const next = { ...oldDeck, name, cards: state.draftDeck.cards };
+                    if (state.deckIndex >= 0) decks[state.deckIndex] = next;
+                    else decks.push(next);
+                    els.deckDialog.close();
+                    renderEditor();
+                }
+
+                function handleDeckListClick(event) {
+                    const button = event.target.closest("button[data-action]");
+                    if (!button) return;
+                    const index = Number(button.dataset.index);
+                    if (button.dataset.action === "edit-deck") openDeckDialog(index);
+                    if (button.dataset.action === "delete-deck" && window.confirm("Remove this deck from the record?")) {
+                        currentDecks().splice(index, 1);
+                        renderEditor();
+                    }
+                }
+
+                function handleEventListClick(event) {
+                    const button = event.target.closest("button[data-action]");
+                    if (!button) return;
+                    const index = Number(button.dataset.index);
+                    if (button.dataset.action === "edit-event") openEventDialog(index);
+                    if (button.dataset.action === "delete-event" && window.confirm("Remove this event from the record?")) {
+                        currentEvents().splice(index, 1);
+                        renderEditor();
+                    }
+                }
+
+                function handleDraftCardClick(event) {
+                    const button = event.target.closest("button[data-action]");
+                    if (!button) return;
+                    const index = Number(button.dataset.index);
+                    if (button.dataset.action === "edit-card") openCardDialog(index);
+                    if (button.dataset.action === "delete-card") {
+                        state.draftDeck.cards.splice(index, 1);
+                        renderDraftCards();
                     }
                 }
 
                 async function saveFile() {
-                    if (!state.currentPath || !state.currentSha || state.busy) throw new Error("Load a JSON file before committing.");
-                    const parsed = validateJson();
-                    if (!parsed || typeof parsed !== "object") throw new Error("The JSON root must be an object or array.");
-                    const message = els.commitMessage.value.trim();
-                    if (!message) throw new Error("Enter a commit message.");
+                    if (!state.currentFile || !state.currentSha || state.busy) throw new Error("Load a record before committing.");
+                    if (!isDirty()) return;
+                    const content = serializeData();
                     setBusy(true);
                     setStatus(els.editorStatus, "Checking the latest file version before publishing…", "info");
                     try {
-                        const filePath = "/repos/" + CONFIG.repo + "/contents/" + state.currentPath;
+                        const filePath = "/repos/" + CONFIG.repo + "/contents/" + state.currentFile.path;
                         const latestResponse = await api(filePath + "?ref=" + encodeURIComponent(state.branch));
                         const latest = await latestResponse.json();
                         if (latest.sha !== state.currentSha) {
@@ -407,38 +1262,28 @@
                             method: "PUT",
                             headers: { "Content-Type": "application/json" },
                             body: JSON.stringify({
-                                message,
-                                content: encodeBase64(JSON.stringify(parsed, null, 2) + "\n"),
+                                message: "Update " + state.currentFile.label + " via Pokémon Record Studio",
+                                content: encodeBase64(content),
                                 sha: latest.sha,
                                 branch: state.branch
                             })
                         });
                         const result = await response.json();
                         state.currentSha = result.content.sha;
-                        state.originalText = JSON.stringify(parsed, null, 2) + "\n";
-                        els.textarea.value = state.originalText;
+                        state.originalText = content;
+                        setStatus(els.editorStatus, "Record committed successfully.", "success");
                         updateDirtyState();
-                        setStatus(els.editorStatus, "Changes committed successfully.", "success");
-                        const commitUrl = result.commit && result.commit.html_url;
-                        if (typeof commitUrl === "string" && /^https:\/\/github\.com\/[A-Za-z0-9._/-]+$/.test(commitUrl)) {
-                            const link = document.createElement("a");
-                            link.href = commitUrl;
-                            link.target = "_blank";
-                            link.rel = "noopener noreferrer";
-                            link.textContent = " View commit";
-                            els.editorStatus.append(link);
-                        }
                     } finally {
                         setBusy(false);
                         updateDirtyState();
                     }
                 }
 
-                function formatJson() {
-                    const value = validateJson();
-                    els.textarea.value = JSON.stringify(value, null, 2) + "\n";
-                    updateDirtyState();
-                    setStatus(els.editorStatus, "JSON formatted and valid.", "success");
+                function discardChanges() {
+                    if (!isDirty() || !window.confirm("Discard all unsaved changes in this record?")) return;
+                    state.data = JSON.parse(state.originalText);
+                    renderEditor();
+                    setStatus(els.editorStatus, "Unsaved changes discarded.", "info");
                 }
 
                 async function restoreSession() {
@@ -465,41 +1310,56 @@
                 CONFIG.files.forEach(file => {
                     const option = document.createElement("option");
                     option.value = file.path;
-                    option.textContent = file.label + " — " + file.path.split("/").pop();
+                    option.textContent = file.label;
                     els.fileSelect.append(option);
                 });
 
                 els.login.addEventListener("click", startDeviceFlow);
                 els.logout.addEventListener("click", () => {
-                    if (els.textarea.value !== state.originalText &&
-                        !window.confirm("Sign out and discard your unsaved edits?")) return;
+                    if (isDirty() && !window.confirm("Sign out and discard your unsaved changes?")) return;
                     signOut("Signed out. Your GitHub token was removed from this browser session.");
                 });
                 els.load.addEventListener("click", async () => {
                     try {
-                        await loadFile();
+                        await loadFile(false);
                     } catch (error) {
-                        setStatus(els.authStatus, error.message, "error");
+                        setStatus(els.editorStatus.classList.contains("manager-hidden") ? els.authStatus : els.editorStatus, error.message, "error");
                         setBusy(false);
                     }
                 });
-                els.format.addEventListener("click", () => {
+                document.getElementById("edit-profile-button").addEventListener("click", openProfileDialog);
+                document.getElementById("add-event-button").addEventListener("click", () => openEventDialog(-1));
+                document.getElementById("add-hall-button").addEventListener("click", () => openEventDialog(-1));
+                document.getElementById("add-deck-button").addEventListener("click", () => openDeckDialog(-1));
+                document.getElementById("profile-form").addEventListener("submit", saveProfile);
+                document.getElementById("event-form").addEventListener("submit", saveEvent);
+                document.getElementById("deck-form").addEventListener("submit", saveDeck);
+                document.getElementById("card-form").addEventListener("submit", event => {
                     try {
-                        formatJson();
+                        saveCard(event);
                     } catch (error) {
                         setStatus(els.editorStatus, error.message, "error");
                     }
                 });
-                els.reload.addEventListener("click", async () => {
-                    if (els.textarea.value !== state.originalText && !window.confirm("Discard your unsaved edits and reload this file from GitHub?")) return;
-                    try {
-                        await loadFile();
-                    } catch (error) {
-                        setStatus(els.editorStatus, error.message, "error");
-                        setBusy(false);
+                document.getElementById("add-card-button").addEventListener("click", () => openCardDialog(-1));
+                document.getElementById("add-attack-button").addEventListener("click", () => addAttackRow({}));
+                document.getElementById("card-kind").addEventListener("change", updateCardKindFields);
+                document.getElementById("image-gallery").addEventListener("click", event => {
+                    const button = event.target.closest("button[data-image]");
+                    if (!button) return;
+                    state.selectedImage = button.dataset.image;
+                    const selectedAsset = (CONFIG.images[state.currentFile.key] || []).find(file =>
+                        "source/images/" + state.currentFile.key + "/" + file === state.selectedImage);
+                    if (selectedAsset && !document.getElementById("card-name").value.trim()) {
+                        document.getElementById("card-name").value = imageName(selectedAsset);
                     }
+                    renderImageGallery();
                 });
-                els.save.addEventListener("click", async () => {
+                document.getElementById("draft-card-list").addEventListener("click", handleDraftCardClick);
+                document.getElementById("deck-list").addEventListener("click", handleDeckListClick);
+                document.getElementById("event-list").addEventListener("click", handleEventListClick);
+                document.getElementById("hall-list").addEventListener("click", handleEventListClick);
+                document.getElementById("save-button").addEventListener("click", async () => {
                     try {
                         await saveFile();
                     } catch (error) {
@@ -507,17 +1367,20 @@
                         setBusy(false);
                     }
                 });
-                els.textarea.addEventListener("input", updateDirtyState);
+                document.getElementById("discard-button").addEventListener("click", discardChanges);
+                document.querySelectorAll("[data-close-dialog]").forEach(button => {
+                    button.addEventListener("click", () => document.getElementById(button.dataset.closeDialog).close());
+                });
                 els.fileSelect.addEventListener("change", () => {
-                    if (!state.currentPath || els.fileSelect.value === state.currentPath) return;
-                    if (els.textarea.value !== state.originalText && !window.confirm("Discard your unsaved edits?")) {
-                        els.fileSelect.value = state.currentPath;
-                    } else {
-                        clearEditor();
+                    if (!state.currentFile || els.fileSelect.value === state.currentFile.path) return;
+                    if (isDirty() && !window.confirm("Discard your unsaved changes and switch records?")) {
+                        els.fileSelect.value = state.currentFile.path;
+                        return;
                     }
+                    clearEditor();
                 });
                 window.addEventListener("beforeunload", event => {
-                    if (state.currentSha && els.textarea.value !== state.originalText) {
+                    if (isDirty()) {
                         event.preventDefault();
                         event.returnValue = "";
                     }
