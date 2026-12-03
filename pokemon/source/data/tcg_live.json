@@ -186,6 +186,89 @@
           "retreat": [
             "Colourless x4"
           ]
+        },
+        {
+          "name": "Lunatone",
+          "quantity": 2,
+          "imageUrl": "source/images/live/0337-lunatone.png",
+          "stage": "Basic",
+          "type": "Fighting",
+          "hp": 110,
+          "ability": "Lunar Cycle - Once during your turn, if you have Solrock in play, you may discard a Basic Fighting Energy card from you hand in order to use this ability. Draw 3 cards. You can't use more than 1 Lunar Cycle Ability each turn.",
+          "attacks": [
+            {
+              "name": "Power Gem",
+              "energyCost": [
+                "Fighting x2"
+              ],
+              "damage": 50,
+              "effect": ""
+            }
+          ],
+          "weakness": [
+            "Leaf x2"
+          ],
+          "retreat": [
+            "Colourless x1"
+          ]
+        },
+        {
+          "name": "Makuhita",
+          "quantity": 2,
+          "imageUrl": "source/images/live/0296-makuhita.png",
+          "stage": "Basic",
+          "type": "Fighting",
+          "hp": 80,
+          "ability": "",
+          "attacks": [
+            {
+              "name": "Corkscrew Punch",
+              "energyCost": [
+                "Fighting x1"
+              ],
+              "damage": 10,
+              "effect": ""
+            },
+            {
+              "name": "Confront",
+              "energyCost": [
+                "Fighting x2"
+              ],
+              "damage": 30,
+              "effect": ""
+            }
+          ],
+          "weakness": [
+            "Psychic x2"
+          ],
+          "retreat": [
+            "Colourless x2"
+          ]
+        },
+        {
+          "name": "Hariyama",
+          "quantity": 2,
+          "imageUrl": "source/images/live/0297-hariyama.png",
+          "stage": "Stage 1",
+          "type": "Fighting",
+          "hp": 150,
+          "ability": "Heave-Ho Catcher - Once during your turn, when you play this Pokémon from your hand to evolve 1 of your Pokémon, you may use this Ability. Switch in 1 of your opponent's Benched Pokémon to the Active Spot.",
+          "attacks": [
+            {
+              "name": "Wild Press",
+              "energyCost": [
+                "Fighting x3"
+              ],
+              "damage": 210,
+              "effect": "This Pokémon also does 70 damage to itself."
+            }
+          ],
+          "weakness": [
+            "Psychic x2"
+          ],
+          "retreat": [
+            "Colourless x3"
+          ]
         }
       ]
     }
