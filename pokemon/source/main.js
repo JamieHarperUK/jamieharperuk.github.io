@@ -5,6 +5,15 @@ const records = [
 ];
 
 const dataPath = "source/data/";
+const routeTitles = {
+    "/": "Pokémon TCG — Jamie Harper",
+    "/formats/play": "Pokémon TCG Play! — Jamie Harper",
+    "/formats/live": "Pokémon TCG Live — Jamie Harper",
+    "/formats/pocket": "Pokémon TCG Pocket — Jamie Harper",
+    "/hall-of-fame": "Hall of Fame — Jamie Harper",
+    "/decks": "Deck archive — Jamie Harper",
+    "/disclaimer": "Disclaimer — Pokémon TCG"
+};
 
 function makeElement(tag, className, text) {
     const element = document.createElement(tag);
@@ -17,7 +26,7 @@ function displayValue(value, fallback = "—") {
     return value === null || value === undefined || value === "" ? fallback : String(value);
 }
 
-function makeFormatCard(record, data) {
+function makeFormatCard(record, data, showFormatLink = true) {
     const metadata = data.metadata || {};
     const ranked = metadata.ranked || {};
     const level = metadata.level || {};
@@ -53,6 +62,11 @@ function makeFormatCard(record, data) {
         makeElement("span", "", "Player ID"),
         makeElement("span", "mono", displayValue(metadata.id, "Not listed"))
     );
+    if (showFormatLink) {
+        const link = makeElement("a", "format-card-link", "View format ↗");
+        link.href = "#/formats/" + record.key;
+        footer.append(link);
+    }
 
     card.append(top, username, rank, stats, footer);
     return card;
@@ -72,10 +86,8 @@ function makeHallEvent(event) {
         makeElement("span", "event-points", displayValue(event.points, "—")),
         makeElement("span", "event-result-label", "Championship points")
     );
+    if (event.ranking) result.append(makeElement("span", "event-ranking", "Ranking: " + event.ranking));
     item.append(marker, detail, result);
-    if (event.ranking) {
-        result.append(makeElement("span", "event-ranking", "Ranking: " + event.ranking));
-    }
     return item;
 }
 
@@ -94,6 +106,16 @@ function makeDeckCard(deck, format) {
     return card;
 }
 
+function makeEmptyState(title, message) {
+    const empty = makeElement("div", "empty-state");
+    empty.append(
+        makeElement("span", "empty-state-icon", "✳"),
+        makeElement("h2", "", title),
+        makeElement("p", "", message)
+    );
+    return empty;
+}
+
 async function loadRecords() {
     const data = await Promise.all(records.map(async record => {
         const response = await fetch(dataPath + record.file);
@@ -103,54 +125,138 @@ async function loadRecords() {
     return Object.fromEntries(data);
 }
 
-function render(recordsByKey, hallOfFame) {
-    const formatGrid = document.getElementById("format-grid");
-    const deckGrid = document.getElementById("deck-grid");
-    const eventList = document.getElementById("hall-events");
-    const allDecks = [];
+function renderDeckList(container, decks, format, emptyTitle, emptyMessage) {
+    container.replaceChildren();
+    if (decks.length) {
+        decks.forEach(deck => container.append(makeDeckCard(deck, format)));
+    } else {
+        container.append(makeEmptyState(emptyTitle, emptyMessage));
+    }
+}
 
-    formatGrid.replaceChildren();
+function render(recordsByKey, hallOfFame) {
+    const allDecks = [];
+    const homeFormatGrid = document.getElementById("format-grid");
+
+    homeFormatGrid.replaceChildren();
     records.forEach(record => {
         const data = recordsByKey[record.key] || {};
-        formatGrid.append(makeFormatCard(record, data));
-        (Array.isArray(data.decks) ? data.decks : []).forEach(deck => allDecks.push({ deck, record }));
+        const decks = Array.isArray(data.decks) ? data.decks : [];
+        homeFormatGrid.append(makeFormatCard(record, data));
+        decks.forEach(deck => allDecks.push({ deck, record }));
+
+        const profile = document.getElementById("profile-" + record.key);
+        profile.replaceChildren(makeFormatCard(record, data, false));
+
+        const deckContainer = document.getElementById("decks-" + record.key);
+        renderDeckList(
+            deckContainer,
+            decks,
+            record,
+            "No deck lists yet.",
+            "Decks for this format will appear here when they are added to the record."
+        );
     });
 
-    deckGrid.replaceChildren();
-    document.getElementById("format-count").textContent = String(records.length);
     document.getElementById("deck-count").textContent = String(allDecks.length);
+    const allDeckGrid = document.getElementById("deck-grid");
+    allDeckGrid.replaceChildren();
     if (allDecks.length) {
-        allDecks.forEach(({ deck, record }) => deckGrid.append(makeDeckCard(deck, record)));
+        allDecks.forEach(({ deck, record }) => allDeckGrid.append(makeDeckCard(deck, record)));
     } else {
-        const empty = makeElement("div", "empty-state");
-        empty.append(
-            makeElement("span", "empty-state-icon", "✳"),
-            makeElement("h3", "", "The next list is still in the works."),
-            makeElement("p", "", "Deck lists will appear here as they are added to the record.")
-        );
-        deckGrid.append(empty);
+        allDeckGrid.append(makeEmptyState(
+            "The next list is still in the works.",
+            "Deck lists will appear here as they are added to the record."
+        ));
     }
 
-    eventList.replaceChildren();
     const playMetadata = recordsByKey.play && recordsByKey.play.metadata || {};
     const playEvents = Array.isArray(playMetadata.events) ? playMetadata.events : [];
-    const events = playEvents.concat(Array.isArray(hallOfFame) ? hallOfFame : []);
-    if (events.length) {
-        events.forEach(event => eventList.append(makeHallEvent(event)));
+    const playEventList = document.getElementById("play-events");
+    playEventList.replaceChildren();
+    if (playEvents.length) {
+        playEvents.forEach(event => playEventList.append(makeHallEvent(event)));
     } else {
-        eventList.append(makeElement("p", "empty-event", "No milestones have been added just yet."));
+        playEventList.append(makeEmptyState(
+            "No championship events listed.",
+            "Play! event details will appear here when they are added to the record."
+        ));
     }
 
+    const hallEventList = document.getElementById("hall-events");
+    hallEventList.replaceChildren();
+    const hallEntries = Array.isArray(hallOfFame) ? hallOfFame : [];
+    if (hallEntries.length) {
+        hallEntries.forEach(event => hallEventList.append(makeHallEvent(event)));
+    } else {
+        hallEventList.append(makeEmptyState(
+            "No entries yet.",
+            "This Hall of Fame is waiting for its first milestone."
+        ));
+    }
+
+    document.getElementById("format-count").textContent = String(records.length);
     document.getElementById("player-name").textContent = playMetadata.username
         ? playMetadata.username.toUpperCase() + " / PLAYER RECORD"
         : "PLAYER RECORD";
-    const updateDates = events.map(event => event.last_updated).filter(Boolean);
+    const updateDates = playEvents.concat(hallEntries).map(event => event.last_updated).filter(Boolean);
     document.getElementById("last-updated").textContent = updateDates.length
         ? "LAST UPDATED " + updateDates[0].toUpperCase()
         : "A RECORD IN PROGRESS";
 }
 
+function normalizeRoute(hash) {
+    const route = hash.slice(1).replace(/\/+$/, "");
+    return route || "/";
+}
+
+function route() {
+    const requestedRoute = normalizeRoute(window.location.hash || "#/");
+    const knownRoute = Object.prototype.hasOwnProperty.call(routeTitles, requestedRoute);
+    const activeRoute = knownRoute ? requestedRoute : "/not-found";
+
+    document.querySelectorAll(".route-page").forEach(page => {
+        page.hidden = page.dataset.route !== activeRoute;
+    });
+    document.querySelectorAll("[data-route-link]").forEach(link => {
+        if (link.dataset.routeLink === activeRoute) {
+            link.setAttribute("aria-current", "page");
+        } else {
+            link.removeAttribute("aria-current");
+        }
+    });
+
+    document.title = routeTitles[activeRoute] || "Page not found — Pokémon TCG";
+    const toggle = document.getElementById("nav-toggle");
+    const nav = document.getElementById("main-nav");
+    toggle.setAttribute("aria-expanded", "false");
+    nav.classList.remove("is-open");
+    window.scrollTo(0, 0);
+}
+
+function initNavigation() {
+    if (!window.location.hash) {
+        window.history.replaceState(null, "", window.location.pathname + window.location.search + "#/");
+    }
+    document.getElementById("nav-toggle").addEventListener("click", event => {
+        const toggle = event.currentTarget;
+        const nav = document.getElementById("main-nav");
+        const expanded = toggle.getAttribute("aria-expanded") === "true";
+        toggle.setAttribute("aria-expanded", String(!expanded));
+        nav.classList.toggle("is-open", !expanded);
+    });
+    document.getElementById("main-nav").addEventListener("click", event => {
+        if (event.target.closest("a")) {
+            document.getElementById("nav-toggle").setAttribute("aria-expanded", "false");
+            document.getElementById("main-nav").classList.remove("is-open");
+        }
+    });
+    window.addEventListener("hashchange", route);
+    route();
+}
+
 async function init() {
+    initNavigation();
     try {
         const [recordData, hallResponse] = await Promise.all([
             loadRecords(),
@@ -159,14 +265,12 @@ async function init() {
         if (!hallResponse.ok) throw new Error("Could not load hall_of_fame.json (HTTP " + hallResponse.status + ").");
         render(recordData, await hallResponse.json());
     } catch (error) {
-        document.getElementById("format-grid").replaceChildren(
-            makeElement("p", "load-error", "The records could not be loaded. " + error.message)
-        );
-        document.getElementById("hall-events").replaceChildren();
-        document.getElementById("deck-grid").replaceChildren();
         const pageError = document.getElementById("page-error");
-        pageError.textContent = "Please refresh the page or try again later.";
+        pageError.textContent = "The records could not be loaded. " + error.message;
         pageError.hidden = false;
+        document.querySelectorAll(".loading-message").forEach(message => {
+            message.textContent = "Records are temporarily unavailable.";
+        });
     }
 }
 

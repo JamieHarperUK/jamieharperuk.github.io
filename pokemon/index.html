@@ -4,7 +4,7 @@
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <meta name="theme-color" content="#111622">
-        <meta name="description" content="Jamie Harper's Pokémon TCG records across Play!, Live and Pocket.">
+        <meta name="description" content="Jamie Harper's fan-made Pokémon TCG records across Play!, Live and Pocket.">
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
         <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -14,96 +14,188 @@
     <body>
         <div class="page-shell">
             <header class="site-header">
-                <a class="wordmark" href="#top" aria-label="Pokémon TCG record home">
+                <a class="wordmark" href="#/" aria-label="Pokémon TCG record home">
                     <span class="wordmark-ball" aria-hidden="true"></span>
                     <span>JH<span class="wordmark-dot">.</span>TCG</span>
                 </a>
-                <nav aria-label="Main navigation">
-                    <a href="#formats">Formats</a>
-                    <a href="#hall-of-fame">Hall of Fame</a>
-                    <a href="#decks">Decks</a>
+                <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav">Menu</button>
+                <nav id="main-nav" aria-label="Main navigation">
+                    <a href="#/" data-route-link="/">Home</a>
+                    <a href="#/formats/play" data-route-link="/formats/play">Play!</a>
+                    <a href="#/formats/live" data-route-link="/formats/live">Live</a>
+                    <a href="#/formats/pocket" data-route-link="/formats/pocket">Pocket</a>
+                    <a href="#/hall-of-fame" data-route-link="/hall-of-fame">Hall of Fame</a>
+                    <a href="#/decks" data-route-link="/decks">Decks</a>
+                    <a href="#/disclaimer" data-route-link="/disclaimer">Disclaimer</a>
                 </nav>
-                <a class="manage-link" href="manager.html">Manage records <span aria-hidden="true">↗</span></a>
             </header>
 
             <main id="top">
-                <section class="hero" aria-labelledby="hero-title">
-                    <div class="hero-copy">
-                        <p class="eyebrow"><span class="eyebrow-line"></span> The player portfolio</p>
-                        <h1 id="hero-title">A little more<br><span>than a game.</span></h1>
-                        <p class="hero-description">A home for my Pokémon Trading Card Game journey: the ladders, the milestones, and the decks built along the way.</p>
-                        <a class="text-link" href="#formats">Explore the record <span aria-hidden="true">↓</span></a>
-                    </div>
-                    <div class="hero-art" aria-hidden="true">
-                        <div class="orbit orbit-one"></div>
-                        <div class="orbit orbit-two"></div>
-                        <div class="hero-orb"><span class="orb-shine"></span><span class="orb-core"></span></div>
-                        <span class="spark spark-one">✦</span>
-                        <span class="spark spark-two">✧</span>
-                        <span class="spark spark-three">✦</span>
-                        <span class="hero-art-caption">TRAIN • ADAPT • REPEAT</span>
-                    </div>
-                    <div class="hero-footer">
-                        <span id="player-name">PLAYER RECORD</span>
-                        <span id="last-updated">LOADING RECORDS</span>
-                    </div>
-                </section>
-
-                <section class="overview" aria-label="Record overview">
-                    <div class="overview-intro">
-                        <span class="section-index">01 / SNAPSHOT</span>
-                        <h2>Three formats.<br><span>One ongoing journey.</span></h2>
-                    </div>
-                    <div class="overview-stat">
-                        <span class="stat-number" id="format-count">—</span>
-                        <span class="stat-label">TCG formats</span>
-                    </div>
-                    <div class="overview-stat">
-                        <span class="stat-number" id="deck-count">—</span>
-                        <span class="stat-label">Deck lists shared</span>
-                    </div>
-                    <div class="overview-note"><span class="note-mark">✳</span><p>Records are updated as each new season unfolds.</p></div>
-                </section>
-
-                <section class="formats-section section-wrap" id="formats" aria-labelledby="formats-title">
-                    <div class="section-heading">
-                        <div><span class="section-index">02 / ON THE LADDER</span><h2 id="formats-title">Choose your format.</h2></div>
-                        <p>Current profile details and ranked progress, straight from the source.</p>
-                    </div>
-                    <div class="format-grid" id="format-grid" aria-live="polite">
-                        <p class="loading-message">Gathering the latest records…</p>
-                    </div>
-                </section>
-
-                <section class="hall-section section-wrap" id="hall-of-fame" aria-labelledby="hall-title">
-                    <div class="hall-emblem" aria-hidden="true"><span>✦</span><i></i></div>
-                    <div class="hall-content">
-                        <span class="section-index">03 / MILESTONES &amp; EVENTS</span>
-                        <h2 id="hall-title">Hall of Fame</h2>
-                        <p class="hall-lead">The moments, qualifications, and championship records worth remembering.</p>
-                        <div id="hall-events" class="hall-events" aria-live="polite">
-                            <p class="loading-message">Loading milestones…</p>
+                <section class="route-page home-page" data-route="/" aria-labelledby="hero-title" hidden>
+                    <div class="hero">
+                        <div class="hero-copy">
+                            <p class="eyebrow"><span class="eyebrow-line"></span> The player portfolio</p>
+                            <h1 id="hero-title">A little more<br><span>than a game.</span></h1>
+                            <p class="hero-description">A home for my Pokémon Trading Card Game journey: the ladders, the milestones, and the decks built along the way.</p>
+                            <a class="text-link" href="#/formats/play">Explore the record <span aria-hidden="true">↗</span></a>
+                        </div>
+                        <div class="hero-art" aria-hidden="true">
+                            <div class="orbit orbit-one"></div>
+                            <div class="orbit orbit-two"></div>
+                            <div class="hero-orb"><span class="orb-shine"></span><span class="orb-core"></span></div>
+                            <span class="spark spark-one">✦</span>
+                            <span class="spark spark-two">✧</span>
+                            <span class="spark spark-three">✦</span>
+                            <span class="hero-art-caption">TRAIN • ADAPT • REPEAT</span>
+                        </div>
+                        <div class="hero-footer">
+                            <span id="player-name">PLAYER RECORD</span>
+                            <span id="last-updated">LOADING RECORDS</span>
                         </div>
                     </div>
-                    <span class="hall-watermark" aria-hidden="true">HOF</span>
+
+                    <section class="overview" aria-label="Record overview">
+                        <div class="overview-intro">
+                            <span class="section-index">01 / SNAPSHOT</span>
+                            <h2>Three formats.<br><span>One ongoing journey.</span></h2>
+                        </div>
+                        <div class="overview-stat">
+                            <span class="stat-number" id="format-count">—</span>
+                            <span class="stat-label">TCG formats</span>
+                        </div>
+                        <div class="overview-stat">
+                            <span class="stat-number" id="deck-count">—</span>
+                            <span class="stat-label">Deck lists shared</span>
+                        </div>
+                        <div class="overview-note"><span class="note-mark">✳</span><p>Records are updated as each new season unfolds.</p></div>
+                    </section>
+
+                    <section class="formats-section section-wrap" aria-labelledby="formats-title">
+                        <div class="section-heading">
+                            <div><span class="section-index">02 / ON THE LADDER</span><h2 id="formats-title">Choose your format.</h2></div>
+                            <p>Open a format to see its profile, ranked progress, and published decks.</p>
+                        </div>
+                        <div class="format-grid" id="format-grid" aria-live="polite">
+                            <p class="loading-message">Gathering the latest records…</p>
+                        </div>
+                    </section>
                 </section>
 
-                <section class="decks-section section-wrap" id="decks" aria-labelledby="decks-title">
-                    <div class="section-heading">
-                        <div><span class="section-index">04 / DECK BUILDING</span><h2 id="decks-title">Tested at the table.</h2></div>
-                        <p>Deck lists and card choices from across my TCG formats.</p>
+                <section class="route-page format-page" data-route="/formats/play" aria-labelledby="play-title" hidden>
+                    <div class="route-heading">
+                        <span class="section-index">PLAYER RECORD / FORMAT 01</span>
+                        <h1 id="play-title">Pokémon TCG Play!</h1>
+                        <p>Championship points and event records for the Play! Pokémon Trading Card Game.</p>
                     </div>
-                    <div id="deck-grid" class="deck-grid" aria-live="polite">
-                        <p class="loading-message">Loading deck lists…</p>
+                    <div class="format-detail" id="profile-play"></div>
+                    <section class="detail-section" aria-labelledby="play-events-title">
+                        <div class="section-heading">
+                            <div><span class="section-index">EVENTS &amp; QUALIFICATION</span><h2 id="play-events-title">Championship record.</h2></div>
+                        </div>
+                        <div class="hall-events" id="play-events" aria-live="polite"></div>
+                    </section>
+                    <section class="detail-section" aria-labelledby="play-decks-title">
+                        <div class="section-heading">
+                            <div><span class="section-index">DECK ARCHIVE</span><h2 id="play-decks-title">Deck lists.</h2></div>
+                        </div>
+                        <div class="deck-grid" id="decks-play" aria-live="polite"></div>
+                    </section>
+                </section>
+
+                <section class="route-page format-page" data-route="/formats/live" aria-labelledby="live-title" hidden>
+                    <div class="route-heading">
+                        <span class="section-index">PLAYER RECORD / FORMAT 02</span>
+                        <h1 id="live-title">Pokémon TCG Live</h1>
+                        <p>Player level, ranked league, and deck lists from Pokémon TCG Live.</p>
+                    </div>
+                    <div class="format-detail" id="profile-live"></div>
+                    <section class="detail-section" aria-labelledby="live-decks-title">
+                        <div class="section-heading">
+                            <div><span class="section-index">DECK ARCHIVE</span><h2 id="live-decks-title">Deck lists.</h2></div>
+                        </div>
+                        <div class="deck-grid" id="decks-live" aria-live="polite"></div>
+                    </section>
+                </section>
+
+                <section class="route-page format-page" data-route="/formats/pocket" aria-labelledby="pocket-title" hidden>
+                    <div class="route-heading">
+                        <span class="section-index">PLAYER RECORD / FORMAT 03</span>
+                        <h1 id="pocket-title">Pokémon TCG Pocket</h1>
+                        <p>Player level, ranked progress, and deck lists from Pokémon TCG Pocket.</p>
+                    </div>
+                    <div class="format-detail" id="profile-pocket"></div>
+                    <section class="detail-section" aria-labelledby="pocket-decks-title">
+                        <div class="section-heading">
+                            <div><span class="section-index">DECK ARCHIVE</span><h2 id="pocket-decks-title">Deck lists.</h2></div>
+                        </div>
+                        <div class="deck-grid" id="decks-pocket" aria-live="polite"></div>
+                    </section>
+                </section>
+
+                <section class="route-page" data-route="/hall-of-fame" aria-labelledby="hall-title" hidden>
+                    <div class="route-heading">
+                        <span class="section-index">MILESTONES / HALL OF FAME</span>
+                        <h1 id="hall-title">Hall of Fame</h1>
+                        <p>A place for standout finishes, qualifications, and other milestones.</p>
+                    </div>
+                    <div class="hall-section hall-route-section">
+                        <div class="hall-emblem" aria-hidden="true"><span>✦</span><i></i></div>
+                        <div class="hall-content">
+                            <span class="section-index">MILESTONE ARCHIVE</span>
+                            <div id="hall-events" class="hall-events" aria-live="polite"></div>
+                        </div>
+                        <span class="hall-watermark" aria-hidden="true">HOF</span>
                     </div>
                 </section>
+
+                <section class="route-page" data-route="/decks" aria-labelledby="decks-title" hidden>
+                    <div class="route-heading">
+                        <span class="section-index">COLLECTION / DECK ARCHIVE</span>
+                        <h1 id="decks-title">Built for the battle.</h1>
+                        <p>Deck lists shared across my Pokémon TCG formats.</p>
+                    </div>
+                    <div id="deck-grid" class="deck-grid" aria-live="polite"></div>
+                </section>
+
+                <section class="route-page" data-route="/disclaimer" aria-labelledby="disclaimer-title" hidden>
+                    <div class="route-heading">
+                        <span class="section-index">SITE INFORMATION</span>
+                        <h1 id="disclaimer-title">Fan-made showcase.</h1>
+                        <p>This page explains the unofficial nature of the site and ownership of Pokémon-related names and materials.</p>
+                    </div>
+                    <article class="disclaimer-card">
+                        <section>
+                            <h2>Unofficial fan project</h2>
+                            <p>This is an entirely fan-made, personal showcase of Pokémon Trading Card Game records. It is an independent project and is not affiliated with, endorsed by, sponsored by, or connected to Nintendo, The Pokémon Company, The Pokémon Company International, Game Freak, Creatures, Inc., or any of their subsidiaries or licensees.</p>
+                        </section>
+                        <section>
+                            <h2>Ownership of Pokémon properties</h2>
+                            <p>All Pokémon names, characters, brands, logos, trademarks, artwork, card images, game content, and other Pokémon-related references shown or mentioned on this website are the property of their respective copyright and trademark holders, including The Pokémon Company, Nintendo, Game Freak, Creatures, Inc., and their respective partners and licensors. All rights remain with those owners.</p>
+                            <p>No ownership of, or claim to, Pokémon intellectual property is made by this website or its creator. Any Pokémon-related material is included only to identify the games and formats being discussed and to present personal play records.</p>
+                        </section>
+                        <section>
+                            <h2>Personal records and accuracy</h2>
+                            <p>Player profiles, rankings, event details, and other records are provided for personal informational purposes. They may be incomplete, out of date, or inaccurate and are not official standings or tournament results. Please consult the relevant official Pokémon sources for authoritative information.</p>
+                        </section>
+                    </article>
+                </section>
+
+                <section class="route-page not-found-page" data-route="/not-found" aria-labelledby="not-found-title" hidden>
+                    <div class="route-heading">
+                        <span class="section-index">404 / NOT FOUND</span>
+                        <h1 id="not-found-title">That route is off the map.</h1>
+                        <p>The page you requested doesn’t exist in this record.</p>
+                        <a class="text-link" href="#/">Return to home <span aria-hidden="true">↗</span></a>
+                    </div>
+                </section>
+
                 <div id="page-error" class="page-error" role="alert" hidden></div>
             </main>
 
             <footer class="site-footer">
-                <a class="wordmark" href="#top"><span class="wordmark-ball" aria-hidden="true"></span><span>JH<span class="wordmark-dot">.</span>TCG</span></a>
-                <p>Made for the love of the game.</p>
-                <a href="manager.html">Update the record <span aria-hidden="true">↗</span></a>
+                <a class="wordmark" href="#/"><span class="wordmark-ball" aria-hidden="true"></span><span>JH<span class="wordmark-dot">.</span>TCG</span></a>
+                <p>Fan-made, unofficial, and made for the love of the game.</p>
+                <a href="#/disclaimer">Disclaimer <span aria-hidden="true">↗</span></a>
             </footer>
         </div>
         <script src="source/main.js"></script>
