@@ -269,6 +269,148 @@
           "retreat": [
             "Colourless x3"
           ]
+        },
+        {
+          "name": "Okidogi",
+          "quantity": 1,
+          "imageUrl": "source/images/live/1014-okidogi.png",
+          "stage": "Basic",
+          "type": "Fighting",
+          "hp": 140,
+          "ability": "",
+          "attacks": [
+            {
+              "name": "Light Punch",
+              "energyCost": [
+                "Fighting x1"
+              ],
+              "damage": 20,
+              "effect": ""
+            },
+            {
+              "name": "Settle the Score",
+              "energyCost": [
+                "Fighting x2",
+                "Colourless x1"
+              ],
+              "damage": 80,
+              "effect": "This attack does 60 more damage for each Prize card you opponent took during their last turn."
+            }
+          ],
+          "weakness": [
+            "Psychic x2"
+          ],
+          "retreat": [
+            "Colourless x3"
+          ]
+        },
+        {
+          "name": "Riolu",
+          "quantity": 4,
+          "imageUrl": "source/images/live/0447-riolu.png",
+          "stage": "Basic",
+          "type": "Fighting",
+          "hp": 80,
+          "ability": "",
+          "attacks": [
+            {
+              "name": "Accelerating Stab",
+              "energyCost": [
+                "Fighting x1"
+              ],
+              "damage": 30,
+              "effect": "During your next turn, this Pokémon can't use Accelerating Stab."
+            }
+          ],
+          "weakness": [
+            "Psychic x2"
+          ],
+          "retreat": [
+            "Colourless x2"
+          ]
+        },
+        {
+          "name": "Mega Lucario Ex",
+          "quantity": 3,
+          "imageUrl": "source/images/live/0448-mega-Lucario-ex.png",
+          "stage": "Stage 1",
+          "type": "Fighting",
+          "hp": 340,
+          "ability": "",
+          "attacks": [
+            {
+              "name": "Aura Jab",
+              "energyCost": [
+                "Fighting x1"
+              ],
+              "damage": 130,
+              "effect": "Attach up to 3 Basic Fighting Energy cards from your discard pile to your Benched Pokémon in any way you like."
+            },
+            {
+              "name": "Mega Brave",
+              "energyCost": [
+                "Fighting x2"
+              ],
+              "damage": 270,
+              "effect": "During your next turn, this Pokémon can't use Mega Brave."
+            }
+          ],
+          "weakness": [
+            "Psychic x2"
+          ],
+          "retreat": [
+            "Colourless x2"
+          ]
+        },
+        {
+          "name": "Solrock",
+          "quantity": 2,
+          "imageUrl": "source/images/live/0338-solrock.png",
+          "stage": "Basic",
+          "type": "Fighting",
+          "hp": 110,
+          "ability": "",
+          "attacks": [
+            {
+              "name": "Cosmic Beam",
+              "energyCost": [
+                "Fighting x1"
+              ],
+              "damage": 70,
+              "effect": "If you don't have a Lunatone on your Bench, this attack does nothing. This attack's damage isn't affected by Weakness or Resistance."
+            }
+          ],
+          "weakness": [
+            "Leaf x2"
+          ],
+          "retreat": [
+            "Colourless x1"
+          ]
+        },
+        {
+          "name": "Meowth Ex",
+          "quantity": 1,
+          "imageUrl": "source/images/live/0052-meowth-ex.png",
+          "stage": "Basic",
+          "type": "Colorless",
+          "hp": 170,
+          "ability": "Last-Ditch Catch - Once during your turn, when you play this Pokémon from your hand onto your Bench, you may use this Ability. Search your deck for a Supporter card, reveal it, and put it into your hand. Then, shuffle your deck. You can't use more than 1 Ability that has 'Last-Ditch' in its name each turn.",
+          "attacks": [
+            {
+              "name": "Tuck Tail",
+              "energyCost": [
+                "Colourless x3"
+              ],
+              "damage": 60,
+              "effect": "Put this Pokémon and all attached cards into your hand."
+            }
+          ],
+          "weakness": [
+            "Fighting x2"
+          ],
+          "retreat": [
+            "Colourless x1"
+          ]
         }
       ]
     }
