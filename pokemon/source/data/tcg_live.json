@@ -4,13 +4,13 @@
     "id": null,
     "level": {
       "level": 8,
-      "experience": 450
+      "experience": 650
     },
     "ranked": {
       "ladder": "November 2026 Ladder",
       "league": "Nest League",
-      "stage": "Togepi",
-      "points": 5
+      "stage": "Chingling",
+      "points": 15
     }
   },
   "decks": [
