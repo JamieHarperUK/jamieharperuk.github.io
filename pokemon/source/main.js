@@ -44,14 +44,18 @@ function makeFormatCard(record, data, showFormatLink = true) {
     );
 
     const stats = makeElement("div", "format-stats");
-    const levelValue = level.level === undefined ? "—" : displayValue(level.level);
-    const xpValue = level.experience === undefined ? "—" : displayValue(level.experience);
-    const pointsValue = ranked.points === undefined ? "—" : displayValue(ranked.points);
-    [
-        ["Level", levelValue],
-        ["Experience", xpValue],
-        ["Rank points", pointsValue]
-    ].forEach(([label, value]) => {
+    const statValues = [];
+    if (metadata.level && typeof metadata.level === "object") {
+        statValues.push(
+            ["Level", level.level === undefined ? "—" : displayValue(level.level)],
+            ["Experience", level.experience === undefined ? "—" : displayValue(level.experience)]
+        );
+    }
+    if (ranked.points !== undefined && ranked.points !== null) {
+        statValues.push(["Rank points", displayValue(ranked.points)]);
+    }
+    if (statValues.length) stats.style.gridTemplateColumns = "repeat(" + statValues.length + ", 1fr)";
+    statValues.forEach(([label, value]) => {
         const stat = makeElement("div", "format-stat");
         stat.append(makeElement("span", "format-stat-value", value), makeElement("span", "format-stat-label", label));
         stats.append(stat);
@@ -68,7 +72,9 @@ function makeFormatCard(record, data, showFormatLink = true) {
         footer.append(link);
     }
 
-    card.append(top, username, rank, stats, footer);
+    card.append(top, username, rank);
+    if (statValues.length) card.append(stats);
+    card.append(footer);
     return card;
 }
 

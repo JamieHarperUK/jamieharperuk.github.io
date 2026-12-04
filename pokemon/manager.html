@@ -222,6 +222,7 @@
                     <button class="modal-close" type="button" data-close-dialog="profile-dialog" aria-label="Close">×</button>
                 </div>
                 <div class="modal-fields" id="profile-fields"></div>
+                <div class="manager-status manager-hidden" id="profile-form-error" role="alert"></div>
                 <div class="modal-actions">
                     <button class="manager-button quiet" type="button" data-close-dialog="profile-dialog">Cancel</button>
                     <button class="manager-button primary" type="submit">Save profile</button>
@@ -525,12 +526,21 @@
                     const level = metadata.level || {};
                     const details = [
                         ["Username", metadata.username || "Not set"],
-                        ["Player ID", metadata.id || "Not listed"],
-                        ["Level", level.level === undefined || level.level === null ? "Not tracked" : level.level],
-                        ["Rank", [ranked.league, ranked.stage].filter(Boolean).join(" · ") || "Not tracked"],
-                        ["Season / ladder", ranked.ladder || "Not tracked"],
-                        ["Rank points", ranked.points === undefined || ranked.points === null ? "Not tracked" : ranked.points]
+                        ["Player ID", metadata.id || "Not listed"]
                     ];
+                    if (metadata.level && typeof metadata.level === "object") {
+                        details.push(
+                            ["Level", level.level === undefined || level.level === null ? "Not tracked" : level.level],
+                            ["Experience", level.experience === undefined || level.experience === null || level.experience === "" ? "Not tracked" : level.experience]
+                        );
+                    }
+                    if (metadata.ranked && typeof metadata.ranked === "object") {
+                        details.push(
+                            ["Rank", [ranked.league, ranked.stage].filter(Boolean).join(" · ") || "Not tracked"],
+                            ["Season / ladder", ranked.ladder || "Not tracked"],
+                            ["Rank points", ranked.points === undefined || ranked.points === null ? "Not tracked" : ranked.points]
+                        );
+                    }
                     els.profileSummary.replaceChildren();
                     details.forEach(([label, value]) => {
                         const item = document.createElement("div");
@@ -868,11 +878,31 @@
                     const level = metadata.level || {};
                     const ranked = metadata.ranked || {};
                     els.profileFields.replaceChildren();
+                    document.getElementById("profile-form-error").classList.add("manager-hidden");
+                    document.getElementById("profile-form-error").textContent = "";
                     addFormField(els.profileFields, "Username", "profile-username", metadata.username, "text");
                     addFormField(els.profileFields, "Player ID", "profile-id", metadata.id, "text");
                     if (metadata.level && typeof metadata.level === "object") {
                         addFormField(els.profileFields, "Level", "profile-level", level.level, "number");
-                        addFormField(els.profileFields, "Experience", "profile-experience", level.experience, "number");
+                        const [currentExperience, nextLevelExperience] = splitExperience(level.experience);
+                        const currentInput = addFormField(
+                            els.profileFields,
+                            "Current experience",
+                            "profile-experience-current",
+                            currentExperience,
+                            "number"
+                        );
+                        const targetInput = addFormField(
+                            els.profileFields,
+                            "Next-level experience target",
+                            "profile-experience-target",
+                            nextLevelExperience,
+                            "number"
+                        );
+                        [currentInput, targetInput].forEach(input => {
+                            input.min = "0";
+                            input.step = "1";
+                        });
                     }
                     if (metadata.ranked && typeof metadata.ranked === "object") {
                         addFormField(els.profileFields, "Ladder / season", "profile-ladder", ranked.ladder, "text");
@@ -890,22 +920,59 @@
                     return number;
                 }
 
+                function splitExperience(value) {
+                    if (value === null || value === undefined || value === "") return ["", ""];
+                    const normalized = String(value).trim();
+                    const progress = normalized.match(/^(\d+)\s*\/\s*(\d+)$/);
+                    if (progress) return [progress[1], progress[2]];
+                    if (/^\d+$/.test(normalized)) return [normalized, ""];
+                    throw new Error("Experience must be a whole number or use the format current / target.");
+                }
+
+                function experienceString(currentValue, targetValue) {
+                    const current = currentValue === "" ? null : Number(currentValue);
+                    const target = targetValue === "" ? null : Number(targetValue);
+                    if (current !== null && (!Number.isSafeInteger(current) || current < 0)) {
+                        throw new Error("Current experience must be a non-negative whole number.");
+                    }
+                    if (target !== null && (!Number.isSafeInteger(target) || target < 0)) {
+                        throw new Error("Next-level experience must be a non-negative whole number.");
+                    }
+                    if (current === null && target !== null) {
+                        throw new Error("Enter current experience before the next-level target.");
+                    }
+                    if (current === null) return "";
+                    return target === null ? String(current) : current + " / " + target;
+                }
+
                 function saveProfile(event) {
                     event.preventDefault();
                     const metadata = state.data.metadata;
-                    metadata.username = document.getElementById("profile-username").value.trim();
-                    const id = document.getElementById("profile-id").value.trim();
-                    metadata.id = id || null;
+                    const username = document.getElementById("profile-username").value.trim();
+                    const id = document.getElementById("profile-id").value.trim() || null;
+                    let updatedLevel = null;
+                    let updatedRanked = null;
                     if (metadata.level && typeof metadata.level === "object") {
-                        metadata.level.level = numberOrNull(document.getElementById("profile-level").value);
-                        metadata.level.experience = numberOrNull(document.getElementById("profile-experience").value);
+                        updatedLevel = {
+                            level: numberOrNull(document.getElementById("profile-level").value),
+                            experience: experienceString(
+                                document.getElementById("profile-experience-current").value,
+                                document.getElementById("profile-experience-target").value
+                            )
+                        };
                     }
                     if (metadata.ranked && typeof metadata.ranked === "object") {
-                        metadata.ranked.ladder = document.getElementById("profile-ladder").value.trim();
-                        metadata.ranked.league = document.getElementById("profile-league").value.trim();
-                        metadata.ranked.stage = document.getElementById("profile-stage").value.trim();
-                        metadata.ranked.points = numberOrNull(document.getElementById("profile-points").value);
+                        updatedRanked = {
+                            ladder: document.getElementById("profile-ladder").value.trim(),
+                            league: document.getElementById("profile-league").value.trim(),
+                            stage: document.getElementById("profile-stage").value.trim(),
+                            points: numberOrNull(document.getElementById("profile-points").value)
+                        };
                     }
+                    metadata.username = username;
+                    metadata.id = id;
+                    if (updatedLevel) Object.assign(metadata.level, updatedLevel);
+                    if (updatedRanked) Object.assign(metadata.ranked, updatedRanked);
                     els.profileDialog.close();
                     renderEditor();
                 }
@@ -1342,7 +1409,15 @@
                 document.getElementById("add-event-button").addEventListener("click", () => openEventDialog(-1));
                 document.getElementById("add-hall-button").addEventListener("click", () => openEventDialog(-1));
                 document.getElementById("add-deck-button").addEventListener("click", () => openDeckDialog(-1));
-                document.getElementById("profile-form").addEventListener("submit", saveProfile);
+                document.getElementById("profile-form").addEventListener("submit", event => {
+                    try {
+                        saveProfile(event);
+                    } catch (error) {
+                        const message = document.getElementById("profile-form-error");
+                        message.textContent = error.message;
+                        message.classList.remove("manager-hidden");
+                    }
+                });
                 document.getElementById("event-form").addEventListener("submit", saveEvent);
                 document.getElementById("deck-form").addEventListener("submit", saveDeck);
                 document.getElementById("card-form").addEventListener("submit", event => {
