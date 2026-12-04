@@ -40,7 +40,7 @@ function makeFormatCard(record, data, showFormatLink = true) {
     const rank = makeElement("div", "rank-summary");
     rank.append(
         makeElement("span", "rank-league", displayValue(ranked.league, "No ranked league published")),
-        makeElement("span", "rank-stage", [ranked.stage, ranked.ladder].filter(Boolean).join(" · ") || "Rank details coming soon")
+        makeElement("span", "rank-stage", [ranked.ladder, ranked.stage].filter(Boolean).join(" · ") || "Rank details coming soon")
     );
 
     const stats = makeElement("div", "format-stats");
