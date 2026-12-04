@@ -4,13 +4,13 @@
     "id": null,
     "level": {
       "level": 8,
-      "experience": 750
+      "experience": 1225
     },
     "ranked": {
       "ladder": "November 2026 Ladder",
-      "league": "Nest League",
-      "stage": "Riolu",
-      "points": 20
+      "league": "Quick League",
+      "stage": "Pikachu",
+      "points": 30
     }
   },
   "decks": [
