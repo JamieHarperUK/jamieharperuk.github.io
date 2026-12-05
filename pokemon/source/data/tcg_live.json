@@ -4,13 +4,13 @@
     "id": null,
     "level": {
       "level": 9,
-      "experience": "0 / 2100"
+      "experience": "1900 / 2100"
     },
     "ranked": {
       "ladder": "November 2026 Ladder",
       "league": "Quick League",
-      "stage": "Pikachu",
-      "points": 40
+      "stage": "Diglett",
+      "points": 50
     }
   },
   "decks": [
