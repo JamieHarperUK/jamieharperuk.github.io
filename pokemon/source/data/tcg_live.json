@@ -66,7 +66,7 @@
         },
         {
           "name": "Ultra Ball",
-          "quantity": 2,
+          "quantity": 1,
           "imageUrl": "source/images/live/trainer-item-ultra-ball.png",
           "type": "Item",
           "effect": "You can use this card only if you discard 2 other cards from your hand.\n\nSearch your deck for a Pokémon, reveal it, and put it into your hand. Then, shuffle your deck.",
@@ -189,7 +189,7 @@
         },
         {
           "name": "Lunatone",
-          "quantity": 2,
+          "quantity": 1,
           "imageUrl": "source/images/live/0337-lunatone.png",
           "stage": "Basic",
           "type": "Fighting",
@@ -306,7 +306,7 @@
         },
         {
           "name": "Riolu",
-          "quantity": 4,
+          "quantity": 3,
           "imageUrl": "source/images/live/0447-riolu.png",
           "stage": "Basic",
           "type": "Fighting",
@@ -411,6 +411,64 @@
           "retreat": [
             "Colourless x1"
           ]
+        },
+        {
+          "name": "Sandshrew",
+          "quantity": 1,
+          "imageUrl": "source/images/live/0049-sandshrew.png",
+          "stage": "Basic",
+          "type": "Fighting",
+          "hp": 60,
+          "ability": "",
+          "attacks": [
+            {
+              "name": "Ascension",
+              "energyCost": [
+                "Fighting x1"
+              ],
+              "damage": 0,
+              "effect": "Search your deck for a card that evolves from this Pokémon and put it onto this Pokémon to evolve it. Then, shuffle your deck."
+            }
+          ],
+          "weakness": [
+            "Leaf x2"
+          ],
+          "retreat": [
+            "Colourless x1"
+          ]
+        },
+        {
+          "name": "Sandslash",
+          "quantity": 1,
+          "imageUrl": "source/images/live/0050-sandslash.png",
+          "stage": "Stage 1",
+          "type": "Fighting",
+          "hp": 110,
+          "ability": "Counterattack Quills - If this Pokémon is in the Active Spot and is damaged by an attack from your opponent's Pokémon (even if this Pokémon is Knocked Out), place 3 damage counters on the Attacking Pokémon.",
+          "attacks": [
+            {
+              "name": "Digging Claw",
+              "energyCost": [
+                "Fighting x1"
+              ],
+              "damage": 60,
+              "effect": "Discard the top card of your opponent's deck."
+            }
+          ],
+          "weakness": [
+            "Leaf x2"
+          ],
+          "retreat": [
+            "Colourless x1"
+          ]
+        },
+        {
+          "name": "Crispin",
+          "quantity": 1,
+          "imageUrl": "source/images/live/trainer-supporter-crispin.png",
+          "type": "Supporter",
+          "effect": "Search your deck for up to 2 Basic Energy cards of different types, reveal them, and put 1 of them into your hand. Attach the other to 1 of your Pokémon. Then, shuffle your deck.",
+          "additionalInfo": "You may play only 1 Supporter card during your turn."
         }
       ]
     }
