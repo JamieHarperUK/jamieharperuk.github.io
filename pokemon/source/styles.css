@@ -8,7 +8,8 @@
     --muted: #9da8b9;
     --paper: #f0f3f8;
     --line: rgba(235, 241, 252, 0.13);
-    --mint: #a7f3d0;
+    --mint: #fab101;
+    --red: #d40000;
     --yellow: #ffd166;
     --pink: #f7a8c4;
     --blue: #8ecbff;
@@ -32,14 +33,14 @@ a { color: inherit; text-decoration: none; }
 button, input, textarea, select { font: inherit; }
 
 .page-shell { max-width: 1440px; padding: 0 7.2%; margin: 0 auto; overflow: hidden; }
-.site-header { height: 92px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--line); }
+.site-header { height: 70px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--line); }
 .wordmark { display: inline-flex; align-items: center; gap: 10px; font: 700 17px "Space Grotesk", sans-serif; letter-spacing: 0.04em; }
 .wordmark-dot { color: var(--mint); }
 .wordmark-ball { position: relative; display: inline-block; width: 23px; height: 23px; border: 1.5px solid var(--mint); border-radius: 50%; overflow: hidden; }
 .wordmark-ball::before { content: ""; position: absolute; top: 10px; left: 0; width: 100%; border-top: 1.5px solid var(--mint); }
 .wordmark-ball::after { content: ""; position: absolute; top: 7px; left: 7px; width: 6px; height: 6px; border: 1.5px solid var(--mint); border-radius: 50%; background: var(--ink); }
 .site-header nav { display: flex; gap: 38px; color: #b7c0cf; font-size: 13px; }
-.site-header nav a:hover, .site-footer a:hover { color: var(--mint); }
+.site-header nav a:hover, .site-footer a:hover { color: var(--red); }
 .manage-link { font-size: 12px; color: var(--mint); border: 1px solid rgba(167, 243, 208, 0.33); padding: 10px 15px; border-radius: 3px; }
 .manage-link span { margin-left: 8px; }
 
@@ -55,9 +56,9 @@ h1, h2, h3, p { margin-top: 0; }
 .text-link { color: var(--paper); font-size: 12px; font-weight: 700; letter-spacing: 0.03em; border-bottom: 1px solid rgba(240, 243, 248, 0.5); padding-bottom: 7px; }
 .text-link span { color: var(--mint); margin-left: 13px; font-size: 17px; }
 .hero-art { position: absolute; right: 3%; top: 50%; width: min(390px, 39vw); aspect-ratio: 1; transform: translateY(-53%); }
-.orbit { position: absolute; inset: 8%; border: 1px solid rgba(167, 243, 208, 0.15); border-radius: 50%; transform: rotate(-24deg) scaleY(0.55); }
-.orbit-two { inset: 18% 0; border-color: rgba(142, 203, 255, 0.19); transform: rotate(38deg) scaleY(0.67); }
-.hero-orb { position: absolute; inset: 21%; border-radius: 50%; background: linear-gradient(145deg, #f8c56d 0%, #f1a74f 32%, #313a4b 33%, #161d2a 100%); box-shadow: 0 16px 70px rgba(245, 180, 95, 0.13), inset -16px -18px 34px rgba(0, 0, 0, 0.25); overflow: hidden; }
+.orbit { position: absolute; inset: 8%; border: 1px solid #d4000059; border-radius: 50%; transform: rotate(-24deg) scaleY(0.55); }
+.orbit-two { inset: 18% 0; border-color: #fab10159; transform: rotate(38deg) scaleY(0.67); }
+.hero-orb { position: absolute; inset: 21%; border-radius: 50%; background: linear-gradient(145deg, #f80401 0%, #ca0000 32%, #2662b7 33%, #03225f 100%); box-shadow: 0 16px 70px rgba(245, 180, 95, 0.13), inset -16px -18px 34px rgba(0, 0, 0, 0.25); overflow: hidden; }
 .hero-orb::after { content: ""; position: absolute; left: 0; right: 0; top: 48%; height: 5%; background: #18202d; border-top: 2px solid rgba(240, 243, 248, 0.27); border-bottom: 1px solid rgba(0, 0, 0, 0.5); }
 .orb-shine { position: absolute; inset: 8% 23% 58% 17%; border-radius: 50%; background: rgba(255, 255, 255, 0.18); filter: blur(7px); transform: rotate(-37deg); }
 .orb-core { position: absolute; z-index: 1; left: 43%; top: 44%; width: 15%; aspect-ratio: 1; border-radius: 50%; border: 4px solid #18202d; background: #e9f2ee; box-shadow: 0 0 15px rgba(167, 243, 208, 0.65); }
