@@ -488,7 +488,7 @@
           "imageUrl": "source/images/live/trainer-item-energy-search.png",
           "type": "Item",
           "effect": "TBC",
-          "additionalInfo": ""
+          "additionalInfo": "You may play any number of Item cards during your turn."
         },
         {
           "name": "Night Stretcher",
@@ -496,7 +496,7 @@
           "imageUrl": "source/images/live/trainer-item-night-stretcher.png",
           "type": "Item",
           "effect": "TBC",
-          "additionalInfo": ""
+          "additionalInfo": "You may play any number of Item cards during your turn."
         },
         {
           "name": "Poké Pad",
@@ -504,7 +504,7 @@
           "imageUrl": "source/images/live/trainer-item-poke-pad.png",
           "type": "Item",
           "effect": "TBC",
-          "additionalInfo": ""
+          "additionalInfo": "You may play any number of Item cards during your turn."
         },
         {
           "name": "Potion",
@@ -512,7 +512,7 @@
           "imageUrl": "source/images/live/trainer-item-potion.png",
           "type": "Item",
           "effect": "TBC",
-          "additionalInfo": ""
+          "additionalInfo": "You may play any number of Item cards during your turn."
         },
         {
           "name": "Super Potion",
@@ -520,7 +520,7 @@
           "imageUrl": "source/images/live/trainer-item-super-potion.png",
           "type": "Item",
           "effect": "TBC",
-          "additionalInfo": ""
+          "additionalInfo": "You may play any number of Item cards during your turn."
         },
         {
           "name": "Boss's Orders",
@@ -528,7 +528,7 @@
           "imageUrl": "source/images/live/trainer-supporter-boss-orders.png",
           "type": "Supporter",
           "effect": "TBC",
-          "additionalInfo": ""
+          "additionalInfo": "You may play only 1 Supporter card during your turn."
         },
         {
           "name": "Crispin",
@@ -536,7 +536,7 @@
           "imageUrl": "source/images/live/trainer-supporter-crispin.png",
           "type": "Supporter",
           "effect": "TBC",
-          "additionalInfo": ""
+          "additionalInfo": "You may play only 1 Supporter card during your turn."
         },
         {
           "name": "Hilda",
@@ -544,7 +544,7 @@
           "imageUrl": "source/images/live/trainer-supporter-hilda.png",
           "type": "Supporter",
           "effect": "TBC",
-          "additionalInfo": ""
+          "additionalInfo": "You may play only 1 Supporter card during your turn."
         },
         {
           "name": "Judge",
@@ -552,7 +552,7 @@
           "imageUrl": "source/images/live/trainer-supporter-judge.png",
           "type": "Supporter",
           "effect": "TBC",
-          "additionalInfo": ""
+          "additionalInfo": "You may play only 1 Supporter card during your turn."
         },
         {
           "name": "Lillie's Determination",
@@ -560,7 +560,7 @@
           "imageUrl": "source/images/live/trainer-supporter-lillies-determination.png",
           "type": "Supporter",
           "effect": "TBC",
-          "additionalInfo": ""
+          "additionalInfo": "You may play only 1 Supporter card during your turn."
         },
         {
           "name": "Salvatore",
@@ -568,7 +568,7 @@
           "imageUrl": "source/images/live/trainer-supporter-salvatore.png",
           "type": "Supporter",
           "effect": "TBC",
-          "additionalInfo": ""
+          "additionalInfo": "You may play only 1 Supporter card during your turn."
         },
         {
           "name": "Air Balloon",
@@ -576,7 +576,7 @@
           "imageUrl": "source/images/live/trainer-pokemon-tool-air-balloon.png",
           "type": "Pokémon Tool",
           "effect": "TBC",
-          "additionalInfo": ""
+          "additionalInfo": "You may attach any number of Pokémon Tools to your Pokémon during this turn. You may attach only 1 Pokémon Tool to each Pokémon, and it stays attached."
         },
         {
           "name": "Maximum Belt",
@@ -584,7 +584,7 @@
           "imageUrl": "source/images/live/trainer-pokemon-tool-maximum-belt.png",
           "type": "Pokémon Tool",
           "effect": "TBC",
-          "additionalInfo": ""
+          "additionalInfo": "You may attach any number of Pokémon Tools to your Pokémon during this turn. You may attach only 1 Pokémon Tool to each Pokémon, and it stays attached."
         },
         {
           "name": "Absol",
