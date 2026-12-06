@@ -487,7 +487,7 @@
           "quantity": 1,
           "imageUrl": "source/images/live/trainer-item-energy-search.png",
           "type": "Item",
-          "effect": "TBC",
+          "effect": "Search your deck for a Basic Energy card, reveal it, and put it into your hand. Then, shuffle your deck.",
           "additionalInfo": "You may play any number of Item cards during your turn."
         },
         {
@@ -495,7 +495,7 @@
           "quantity": 2,
           "imageUrl": "source/images/live/trainer-item-night-stretcher.png",
           "type": "Item",
-          "effect": "TBC",
+          "effect": "Put a Pokémon or Basic Energy card from your discard pile into your hand.",
           "additionalInfo": "You may play any number of Item cards during your turn."
         },
         {
@@ -503,7 +503,7 @@
           "quantity": 1,
           "imageUrl": "source/images/live/trainer-item-poke-pad.png",
           "type": "Item",
-          "effect": "TBC",
+          "effect": "Search your deck for a Pokémon that doesn't have a Rule Box, reveal it, and put it into your hand. Then, shuffle your deck. (Pokémon ex, Pokémon V, etc. have Rule Boxes.)",
           "additionalInfo": "You may play any number of Item cards during your turn."
         },
         {
@@ -511,7 +511,7 @@
           "quantity": 2,
           "imageUrl": "source/images/live/trainer-item-potion.png",
           "type": "Item",
-          "effect": "TBC",
+          "effect": "Heal 30 damage from 1 of your Pokémon.",
           "additionalInfo": "You may play any number of Item cards during your turn."
         },
         {
@@ -519,7 +519,7 @@
           "quantity": 2,
           "imageUrl": "source/images/live/trainer-item-super-potion.png",
           "type": "Item",
-          "effect": "TBC",
+          "effect": "Heal 60 damage from 1 of your Pokémon. If you do, discard an Energy attached to that Pokémon.",
           "additionalInfo": "You may play any number of Item cards during your turn."
         },
         {
@@ -527,7 +527,7 @@
           "quantity": 2,
           "imageUrl": "source/images/live/trainer-supporter-boss-orders.png",
           "type": "Supporter",
-          "effect": "TBC",
+          "effect": "Switch in 1 of your opponent's Benched Pokémon to the Active Spot.",
           "additionalInfo": "You may play only 1 Supporter card during your turn."
         },
         {
@@ -535,7 +535,7 @@
           "quantity": 1,
           "imageUrl": "source/images/live/trainer-supporter-crispin.png",
           "type": "Supporter",
-          "effect": "TBC",
+          "effect": "Search your deck for up to 2 Basic Energy cards of different types, reveal them, and put 1 of them into your hand. Attach the other to 1 of your Pokémon. Then, shuffle your deck.",
           "additionalInfo": "You may play only 1 Supporter card during your turn."
         },
         {
@@ -543,7 +543,7 @@
           "quantity": 1,
           "imageUrl": "source/images/live/trainer-supporter-hilda.png",
           "type": "Supporter",
-          "effect": "TBC",
+          "effect": "Search your deck for an Evolution Pokémon and an Energy card, reveal them, and put them into your hand. Then, shuffle your deck.",
           "additionalInfo": "You may play only 1 Supporter card during your turn."
         },
         {
@@ -551,7 +551,7 @@
           "quantity": 1,
           "imageUrl": "source/images/live/trainer-supporter-judge.png",
           "type": "Supporter",
-          "effect": "TBC",
+          "effect": "Each player shuffles their hand into their deck and draws 4 cards.",
           "additionalInfo": "You may play only 1 Supporter card during your turn."
         },
         {
@@ -559,7 +559,7 @@
           "quantity": 2,
           "imageUrl": "source/images/live/trainer-supporter-lillies-determination.png",
           "type": "Supporter",
-          "effect": "TBC",
+          "effect": "Shuffle your hand into your deck. Then draw 6 cards. If you have exactly 6 Prize cards remaining, draw 8 cards instead.",
           "additionalInfo": "You may play only 1 Supporter card during your turn."
         },
         {
@@ -567,7 +567,7 @@
           "quantity": 1,
           "imageUrl": "source/images/live/trainer-supporter-salvatore.png",
           "type": "Supporter",
-          "effect": "TBC",
+          "effect": "Search your deck for a card that has no Abilities and evolves from 1 of your Pokémon, and put it onto that Pokémon to evolve it. Then, shuffle your deck. You can use this card on a Pokémon you put down when you were setting up to play or on a Pokémon that was put into play this turn.",
           "additionalInfo": "You may play only 1 Supporter card during your turn."
         },
         {
@@ -575,7 +575,7 @@
           "quantity": 2,
           "imageUrl": "source/images/live/trainer-pokemon-tool-air-balloon.png",
           "type": "Pokémon Tool",
-          "effect": "TBC",
+          "effect": "The Retreat Cost of the Pokémon this card is attached to is 2 less.",
           "additionalInfo": "You may attach any number of Pokémon Tools to your Pokémon during this turn. You may attach only 1 Pokémon Tool to each Pokémon, and it stays attached."
         },
         {
@@ -583,7 +583,7 @@
           "quantity": 1,
           "imageUrl": "source/images/live/trainer-pokemon-tool-maximum-belt.png",
           "type": "Pokémon Tool",
-          "effect": "TBC",
+          "effect": "Attacks used by the Pokémon this card is attached to do 50 more damage to your opponent's Active Pokémon ex (before applying Weakness and Resistance).",
           "additionalInfo": "You may attach any number of Pokémon Tools to your Pokémon during this turn. You may attach only 1 Pokémon Tool to each Pokémon, and it stays attached."
         },
         {
