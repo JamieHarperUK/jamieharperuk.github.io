@@ -15,7 +15,7 @@
   },
   "decks": [
     {
-      "name": "Fighting",
+      "name": "Fighting (Live)",
       "cards": [
         {
           "name": "Basic Fighting Energy",
@@ -468,6 +468,602 @@
           ],
           "retreat": [
             "Colourless x1"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Darkness (Live)",
+      "cards": [
+        {
+          "name": "Basic Darkness Energy",
+          "quantity": 24,
+          "imageUrl": "source/images/live/basic-darkness-energy.png",
+          "type": "Darkness",
+          "effect": ""
+        },
+        {
+          "name": "Energy Search",
+          "quantity": 1,
+          "imageUrl": "source/images/live/trainer-item-energy-search.png",
+          "type": "Item",
+          "effect": "TBC",
+          "additionalInfo": ""
+        },
+        {
+          "name": "Night Stretcher",
+          "quantity": 2,
+          "imageUrl": "source/images/live/trainer-item-night-stretcher.png",
+          "type": "Item",
+          "effect": "TBC",
+          "additionalInfo": ""
+        },
+        {
+          "name": "Poké Pad",
+          "quantity": 1,
+          "imageUrl": "source/images/live/trainer-item-poke-pad.png",
+          "type": "Item",
+          "effect": "TBC",
+          "additionalInfo": ""
+        },
+        {
+          "name": "Potion",
+          "quantity": 2,
+          "imageUrl": "source/images/live/trainer-item-potion.png",
+          "type": "Item",
+          "effect": "TBC",
+          "additionalInfo": ""
+        },
+        {
+          "name": "Super Potion",
+          "quantity": 2,
+          "imageUrl": "source/images/live/trainer-item-super-potion.png",
+          "type": "Item",
+          "effect": "TBC",
+          "additionalInfo": ""
+        },
+        {
+          "name": "Boss's Orders",
+          "quantity": 2,
+          "imageUrl": "source/images/live/trainer-supporter-boss-orders.png",
+          "type": "Supporter",
+          "effect": "TBC",
+          "additionalInfo": ""
+        },
+        {
+          "name": "Crispin",
+          "quantity": 1,
+          "imageUrl": "source/images/live/trainer-supporter-crispin.png",
+          "type": "Supporter",
+          "effect": "TBC",
+          "additionalInfo": ""
+        },
+        {
+          "name": "Hilda",
+          "quantity": 1,
+          "imageUrl": "source/images/live/trainer-supporter-hilda.png",
+          "type": "Supporter",
+          "effect": "TBC",
+          "additionalInfo": ""
+        },
+        {
+          "name": "Judge",
+          "quantity": 1,
+          "imageUrl": "source/images/live/trainer-supporter-judge.png",
+          "type": "Supporter",
+          "effect": "TBC",
+          "additionalInfo": ""
+        },
+        {
+          "name": "Lillie's Determination",
+          "quantity": 2,
+          "imageUrl": "source/images/live/trainer-supporter-lillies-determination.png",
+          "type": "Supporter",
+          "effect": "TBC",
+          "additionalInfo": ""
+        },
+        {
+          "name": "Salvatore",
+          "quantity": 1,
+          "imageUrl": "source/images/live/trainer-supporter-salvatore.png",
+          "type": "Supporter",
+          "effect": "TBC",
+          "additionalInfo": ""
+        },
+        {
+          "name": "Air Balloon",
+          "quantity": 2,
+          "imageUrl": "source/images/live/trainer-pokemon-tool-air-balloon.png",
+          "type": "Pokémon Tool",
+          "effect": "TBC",
+          "additionalInfo": ""
+        },
+        {
+          "name": "Maximum Belt",
+          "quantity": 1,
+          "imageUrl": "source/images/live/trainer-pokemon-tool-maximum-belt.png",
+          "type": "Pokémon Tool",
+          "effect": "TBC",
+          "additionalInfo": ""
+        },
+        {
+          "name": "Absol",
+          "quantity": 2,
+          "imageUrl": "source/images/live/0063-absol.png",
+          "stage": "Basic",
+          "type": "Darkness",
+          "hp": 110,
+          "ability": "",
+          "attacks": [
+            {
+              "name": "Allure",
+              "energyCost": [
+                "Colourless x1"
+              ],
+              "damage": 0,
+              "effect": "Draw 2 cards."
+            },
+            {
+              "name": "Dark Cutter",
+              "energyCost": [
+                "Darkness x1",
+                "Colourless x1"
+              ],
+              "damage": 60,
+              "effect": ""
+            }
+          ],
+          "weakness": [
+            "Leaf x2"
+          ],
+          "retreat": [
+            "Colourless x1"
+          ]
+        },
+        {
+          "name": "Carvanha",
+          "quantity": 1,
+          "imageUrl": "source/images/live/0060-carvanha.png",
+          "stage": "Basic",
+          "type": "Darkness",
+          "hp": 70,
+          "ability": "",
+          "attacks": [
+            {
+              "name": "Reckless Charge",
+              "energyCost": [
+                "Darkness x1"
+              ],
+              "damage": 30,
+              "effect": "This Pokémon also does 10 damage to itself."
+            }
+          ],
+          "weakness": [
+            "Leaf x2"
+          ],
+          "retreat": [
+            "Colourless x1"
+          ]
+        },
+        {
+          "name": "Mega Sharpedo Ex",
+          "quantity": 1,
+          "imageUrl": "source/images/live/0061-mega-sharpedo-ex.png",
+          "stage": "Stage 1",
+          "type": "Darkness",
+          "hp": 330,
+          "ability": "",
+          "attacks": [
+            {
+              "name": "Greedy Fang",
+              "energyCost": [
+                "Darkness x1"
+              ],
+              "damage": 70,
+              "effect": "Draw 2 cards."
+            },
+            {
+              "name": "Hungry Jaws",
+              "energyCost": [
+                "Darkness x2"
+              ],
+              "damage": 120,
+              "effect": "If this Pokémon has any damage counters on it, this attack does 150 more damage."
+            }
+          ],
+          "weakness": [
+            "Leaf x2"
+          ],
+          "retreat": []
+        },
+        {
+          "name": "Darkrai",
+          "quantity": 1,
+          "imageUrl": "source/images/live/0063-darkrai.png",
+          "stage": "Basic",
+          "type": "Darkness",
+          "hp": 120,
+          "ability": "",
+          "attacks": [
+            {
+              "name": "Shadow-Clad",
+              "energyCost": [
+                "Darkness x1"
+              ],
+              "damage": 0,
+              "effect": "Search your deck for up to 2 Basic Darkness Energy cards and attach them to this Pokémon. Then, shuffle your deck."
+            },
+            {
+              "name": "Dark Cutter",
+              "energyCost": [
+                "Darkness x2",
+                "Colourless x1"
+              ],
+              "damage": 110,
+              "effect": ""
+            }
+          ],
+          "weakness": [
+            "Leaf x2"
+          ],
+          "retreat": [
+            "Colourless x2"
+          ]
+        },
+        {
+          "name": "Haunter",
+          "quantity": 1,
+          "imageUrl": "source/images/live/0055-haunter.png",
+          "stage": "Stage 1",
+          "type": "Darkness",
+          "hp": 100,
+          "ability": "",
+          "attacks": [
+            {
+              "name": "Spooky Shot",
+              "energyCost": [
+                "Darkness x1"
+              ],
+              "damage": 40,
+              "effect": ""
+            }
+          ],
+          "weakness": [
+            "Fighting x2"
+          ],
+          "retreat": [
+            "Colourless x1"
+          ]
+        },
+        {
+          "name": "Gengar Ex",
+          "quantity": 1,
+          "imageUrl": "source/images/live/0104-gengar-ex.png",
+          "stage": "Stage 2",
+          "type": "Darkness",
+          "hp": 310,
+          "ability": "Gnawing Curse - Whenever your opponent attaches an Energy card from their hand to 1 of their Pokémon, put 2 damage counters on that Pokémon.",
+          "attacks": [
+            {
+              "name": "Tricky Steps",
+              "energyCost": [
+                "Darkness x2"
+              ],
+              "damage": 160,
+              "effect": "You may move an Energy from your opponent's Active Pokémon to 1 of their Benched Pokémon."
+            }
+          ],
+          "weakness": [
+            "Fighting x2"
+          ],
+          "retreat": [
+            "Colourless x2"
+          ]
+        },
+        {
+          "name": "Mega Darkrai Ex",
+          "quantity": 1,
+          "imageUrl": "source/images/live/0048-mega-darkrai-ex.png",
+          "stage": "Basic",
+          "type": "Darkness",
+          "hp": 280,
+          "ability": "",
+          "attacks": [
+            {
+              "name": "Dusk Raid",
+              "energyCost": [
+                "Darkness x2"
+              ],
+              "damage": 110,
+              "effect": "If your Benched Pokémon have any damage counters on them, this attack does 110 more damage."
+            },
+            {
+              "name": "",
+              "energyCost": [
+                "Darkness x3"
+              ],
+              "damage": 0,
+              "effect": "If your opponent's Active Pokémon is affected by a Special Condition, it is Knocked Out."
+            }
+          ],
+          "weakness": [
+            "Leaf x2"
+          ],
+          "retreat": [
+            "Colourless x2"
+          ]
+        },
+        {
+          "name": "N's Zorua",
+          "quantity": 1,
+          "imageUrl": "source/images/live/0097-ns-zorua.png",
+          "stage": "Basic",
+          "type": "Darkness",
+          "hp": 70,
+          "ability": "",
+          "attacks": [
+            {
+              "name": "Scratch",
+              "energyCost": [
+                "Darkness x1"
+              ],
+              "damage": 20,
+              "effect": ""
+            }
+          ],
+          "weakness": [
+            "Leaf x2"
+          ],
+          "retreat": [
+            "Colourless x1"
+          ]
+        },
+        {
+          "name": "Pecharunt Ex",
+          "quantity": 1,
+          "imageUrl": "source/images/live/0039-pecharunt-ex.png",
+          "stage": "Basic",
+          "type": "Darkness",
+          "hp": 190,
+          "ability": "Subjugating Chairs - Once during your turn, you may switch 1 of your Benched Darkness Pokémon, except any Pecharunt ex, with your Active Pokémon. If you do, the new Active Pokémon is now Poisoned. You can't use more that 1 Subjugating Chains Ability each turn.",
+          "attacks": [
+            {
+              "name": "Irritated Outburst",
+              "energyCost": [
+                "Darkness x2"
+              ],
+              "damage": 60,
+              "effect": "This attack does 60 damage for each Prize card your opponent has taken."
+            }
+          ],
+          "weakness": [
+            "Fighting x2"
+          ],
+          "retreat": [
+            "Colourless x1"
+          ]
+        },
+        {
+          "name": "Purrloin",
+          "quantity": 1,
+          "imageUrl": "source/images/live/0064-purrloin.png",
+          "stage": "Basic",
+          "type": "Darkness",
+          "hp": 60,
+          "ability": "",
+          "attacks": [
+            {
+              "name": "Dig Claws",
+              "energyCost": [
+                "Darkness x1"
+              ],
+              "damage": 20,
+              "effect": ""
+            }
+          ],
+          "weakness": [
+            "Leaf x2"
+          ],
+          "retreat": [
+            "Colourless x1"
+          ]
+        },
+        {
+          "name": "Liepard",
+          "quantity": 1,
+          "imageUrl": "source/images/live/0065-liepard.png",
+          "stage": "Stage 1",
+          "type": "Darkness",
+          "hp": 110,
+          "ability": "",
+          "attacks": [
+            {
+              "name": "Follow-Up Claw",
+              "energyCost": [
+                "Darkness x1"
+              ],
+              "damage": 20,
+              "effect": "This attack does 20 damage for each damage counter on your opponent's Active Pokémon."
+            },
+            {
+              "name": "Slash",
+              "energyCost": [
+                "Darkness x1",
+                "Colourless x2"
+              ],
+              "damage": 90,
+              "effect": ""
+            }
+          ],
+          "weakness": [
+            "Leaf x2"
+          ],
+          "retreat": [
+            "Colourless x1"
+          ]
+        },
+        {
+          "name": "Zarude",
+          "quantity": 1,
+          "imageUrl": "source/images/live/0071-zarude.png",
+          "stage": "Basic",
+          "type": "Darkness",
+          "hp": 130,
+          "ability": "",
+          "attacks": [
+            {
+              "name": "Corkscrew Punch",
+              "energyCost": [
+                "Darkness x1"
+              ],
+              "damage": 20,
+              "effect": ""
+            },
+            {
+              "name": "Deadly Whip",
+              "energyCost": [
+                "Darkness x1",
+                "Colourless x1"
+              ],
+              "damage": 50,
+              "effect": "Flip 2 coins. If both of them are heads, this attack does 150 more damage."
+            }
+          ],
+          "weakness": [
+            "Leaf x2"
+          ],
+          "retreat": [
+            "Colourless x2"
+          ]
+        },
+        {
+          "name": "Zweilous",
+          "quantity": 1,
+          "imageUrl": "source/images/live/0098-zweilous.png",
+          "stage": "Stage 1",
+          "type": "Darkness",
+          "hp": 100,
+          "ability": "",
+          "attacks": [
+            {
+              "name": "Bite",
+              "energyCost": [
+                "Darkness x1"
+              ],
+              "damage": 20,
+              "effect": ""
+            },
+            {
+              "name": "Hammer In",
+              "energyCost": [
+                "Darkness x1",
+                "Colourless x1"
+              ],
+              "damage": 50,
+              "effect": ""
+            }
+          ],
+          "weakness": [
+            "Leaf x2"
+          ],
+          "retreat": [
+            "Colourless x2"
+          ]
+        },
+        {
+          "name": "Hydreigon Ex",
+          "quantity": 1,
+          "imageUrl": "source/images/live/0119-hydreigon-ex.png",
+          "stage": "Stage 2",
+          "type": "Darkness",
+          "hp": 330,
+          "ability": "",
+          "attacks": [
+            {
+              "name": "Crashing Headbutt",
+              "energyCost": [
+                "Darkness x1",
+                "Colourless x1"
+              ],
+              "damage": 200,
+              "effect": "Discard the top 3 cards of your opponent's deck."
+            },
+            {
+              "name": "Obsidian",
+              "energyCost": [
+                "Psychic x1",
+                "Darkness x1",
+                "Metal x1",
+                "Colourless x1"
+              ],
+              "damage": 130,
+              "effect": "This attack also does 130 damage to 2 of your opponent's Benched Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.)"
+            }
+          ],
+          "weakness": [
+            "Leaf x2"
+          ],
+          "retreat": [
+            "Colourless x3"
+          ]
+        },
+        {
+          "name": "Eevee",
+          "quantity": 1,
+          "imageUrl": "source/images/live/0114-eevee.png",
+          "stage": "Basic",
+          "type": "Darkness",
+          "hp": 70,
+          "ability": "",
+          "attacks": [
+            {
+              "name": "Nap",
+              "energyCost": [
+                "Colourless x1"
+              ],
+              "damage": 0,
+              "effect": "Heal 20 damage from this Pokémon."
+            },
+            {
+              "name": "Headbutt",
+              "energyCost": [
+                "Colourless x1"
+              ],
+              "damage": 10,
+              "effect": ""
+            }
+          ],
+          "weakness": [
+            "Fighting x2"
+          ],
+          "retreat": [
+            "Colourless x1"
+          ]
+        },
+        {
+          "name": "Umbreon Ex",
+          "quantity": 1,
+          "imageUrl": "source/images/live/0092-umbreon-ex.png",
+          "stage": "Stage 1",
+          "type": "Darkness",
+          "hp": 270,
+          "ability": "",
+          "attacks": [
+            {
+              "name": "Lunatic Claw",
+              "energyCost": [
+                "Darkness x1",
+                "Colourless x1"
+              ],
+              "damage": 100,
+              "effect": "If your opponent's Active Pokémon already has any damage counters on it, this attack does 140 more damage."
+            }
+          ],
+          "weakness": [
+            "Leaf x2"
+          ],
+          "retreat": [
+            "Colourless x2"
           ]
         }
       ]
