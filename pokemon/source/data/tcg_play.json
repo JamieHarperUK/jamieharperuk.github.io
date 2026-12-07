@@ -1,17 +1,17 @@
 {
-    "metadata": {
-        "username": "JamieHarperUK",
-        "id": "6425678",
-        "events": [
-            {
-                "name": "Championship Points Trading Card Game",
-                "division": "Europe Masters Division",
-                "qualification_period": "2027 World Championships",
-                "points": "N/A",
-                "ranking": "N/A",
-                "last_updated": "2 Dec 2026, 5:08 a.m."
-            }
-        ]
-    },
-    "decks": []
+  "metadata": {
+    "username": "JamieHarperUK",
+    "id": "6425678",
+    "events": [
+      {
+        "name": "Championship Points Trading Card Game",
+        "division": "Europe Masters Division",
+        "qualification_period": "2027 World Championships",
+        "points": "N/A",
+        "ranking": "N/A",
+        "last_updated": "7 Dec 2026, 5:09 a.m."
+      }
+    ]
+  },
+  "decks": []
 }
