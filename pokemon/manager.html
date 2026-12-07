@@ -4,11 +4,13 @@
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="theme-color" content="#111622">
-        <title>Record manager — Pokémon TCG</title>
+        
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
         <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
         <link rel="stylesheet" href="source/styles.css">
+        <link rel="shortcut icon" href="source/images/jhtcg.png" type="image/png">
+        <title>Record manager — Pokémon TCG</title>
         <style>
             .manager-main { max-width: 1080px; margin: 0 auto; padding: 48px 0 90px; }
             .manager-intro { max-width: 760px; padding-bottom: 28px; }
@@ -120,9 +122,12 @@
     <body>
         <div class="page-shell">
             <header class="site-header">
+                <img src="source/images/jhtcg.png" alt="JH TCG" style="height: 40px;">
+                <!--
                 <a class="wordmark" href="index.html#/"><span class="wordmark-ball" aria-hidden="true"></span><span>JH<span class="wordmark-dot">.</span>TCG</span></a>
                 <nav aria-label="Manager navigation"><a href="index.html#/">View showcase</a></nav>
                 <a class="manage-link" href="index.html#/">Back to records <span aria-hidden="true">↗</span></a>
+            -->
             </header>
 
             <main class="manager-main">
@@ -337,6 +342,7 @@
                     ],
                     images: {
                         live: [
+                            // Pokémon
                             "0039-pecharunt-ex.png", "0048-mega-darkrai-ex.png",
                             "0049-sandshrew.png", "0050-sandslash.png", "0052-meowth-ex.png", 
                             "0055-haunter.png", "0060-carvanha.png", "0061-mega-sharpedo-ex.png",
@@ -348,19 +354,24 @@
                             "0383-groudon.png", "0447-riolu.png", "0448-mega-Lucario-ex.png", 
                             "1014-okidogi.png",
                             
+                            // Energy
                             "basic-fighting-energy.png", "basic-darkness-energy.png",
                             
+                            // Trainer (Items)
                             "trainer-item-night-stretcher.png", "trainer-item-poke-pad.png", 
                             "trainer-item-premium-power-pro.png", "trainer-item-switch.png", 
                             "trainer-item-ultra-ball.png", "training-item-fighting-gong.png",
                             "trainer-item-energy-search.png", "trainer-item-potion.png",
                             "trainer-item-super-potion.png",
                             
+                            // Trainer (Pokémon Tools)
                             "trainer-pokemon-tool-air-balloon.png", 
                             "trainer-pokemon-tool-maximum-belt.png", 
                             
+                            // Trainer (Stadiums)
                             "trainer-stadium-gravity-mountain.png",
 
+                            // Trainer (Supporters)
                             "trainer-supporter-boss-orders.png", "trainer-supporter-hilda.png",
                             "trainer-supporter-judge.png", 
                             "trainer-supporter-lillies-determination.png",
@@ -369,12 +380,14 @@
                             "trainer-supporter-crispin.png"
                         ],
                         pocket: [
+                            // Pokémon
                             "deluxe-pack-ex-0491-darkrai-ex.png", "dual-fusion-0092-gastly.png",
                             "dual-fusion-0093-haunter.png", "dual-fusion-0094-gengar.png",
                             "dual-fusion-0827-nickit.png", "dual-fusion-0828-thievul.png",
                             "genetic-apex-0023-ekans.png", "genetic-apex-0024-arbok.png", 
                             "genetic-apex-0109-koffing.png", "genetic-apex-0109-weezing.png", 
                             
+                            // Trainers
                             "fantastical-parade-lucky-ice-pop.png", "mega-rising-copycat.png", 
                             "promo-a-poke-ball.png", "promo-a-potion.png", 
                             "promo-a-professors-research.png", "promo-a-x-speed.png"
