@@ -4,15 +4,18 @@ const records = [
     { key: "pocket", label: "Pokémon TCG Pocket", file: "tcg_pocket.json", color: "pocket", mark: "P" }
 ];
 
+const pokemmoFormat = { key: "pokemmo", label: "PokeMMO", color: "pokemmo", mark: "MMO" };
+
 const dataPath = "source/data/";
 const routeTitles = {
-    "/": "Pokémon TCG — Jamie Harper",
+    "/": "Pokémon journey — Jamie Harper",
     "/formats/play": "Pokémon TCG Play! — Jamie Harper",
     "/formats/live": "Pokémon TCG Live — Jamie Harper",
     "/formats/pocket": "Pokémon TCG Pocket — Jamie Harper",
+    "/pokemmo": "PokeMMO — Jamie Harper",
     "/hall-of-fame": "Hall of Fame — Jamie Harper",
     "/decks": "Deck archive — Jamie Harper",
-    "/disclaimer": "Disclaimer — Pokémon TCG"
+    "/disclaimer": "Disclaimer — Pokémon journey"
 };
 
 function makeElement(tag, className, text) {
@@ -76,6 +79,149 @@ function makeFormatCard(record, data, showFormatLink = true) {
     if (statValues.length) card.append(stats);
     card.append(footer);
     return card;
+}
+
+function makePokeMMOFormatCard(data) {
+    const regions = Array.isArray(data.regions) ? data.regions : [];
+    const tournamentCount = regions.reduce((total, region) =>
+        total + (Array.isArray(region.tournaments) ? region.tournaments.length : 0), 0);
+    const card = makeElement("article", "format-card pokemmo-format-card");
+    const top = makeElement("div", "format-card-top");
+    top.append(
+        makeElement("span", "format-mark", pokemmoFormat.mark),
+        makeElement("span", "format-label", "Pokémon MMO adventure")
+    );
+    const title = makeElement("h3", "pokemmo-format-title", "PokeMMO");
+    const description = makeElement("p", "pokemmo-format-description", "Regional teams, gym badges, and tournament records.");
+    const stats = makeElement("div", "format-stats");
+    [
+        ["Regions", regions.length],
+        ["Tournaments", tournamentCount]
+    ].forEach(([label, value]) => {
+        const stat = makeElement("div", "format-stat");
+        stat.append(makeElement("span", "format-stat-value", String(value)), makeElement("span", "format-stat-label", label));
+        stats.append(stat);
+    });
+    stats.style.gridTemplateColumns = "repeat(2, 1fr)";
+    const link = makeElement("a", "format-card-link", "Open journey ↗");
+    link.href = "#/pokemmo";
+    card.append(top, title, description, stats, link);
+    return card;
+}
+
+function makePokeMMOBadge(region, badgeId) {
+    const catalogue = pokemmo_regions[region.regionKey];
+    const badge = catalogue && catalogue.badges.find(item => item.id === badgeId);
+    const item = makeElement("div", "pokemmo-badge");
+    if (badge && badge.image) {
+        const image = makeElement("img", "", "");
+        image.src = badge.image;
+        image.alt = "";
+        item.append(image);
+    } else {
+        item.append(makeElement("span", "pokemmo-badge-mark", "✦"));
+    }
+    item.append(makeElement("span", "pokemmo-badge-name", badge ? badge.name : String(badgeId)));
+    return item;
+}
+
+function makePokeMMORegion(region) {
+    const card = makeElement("article", "pokemmo-region-card");
+    const header = makeElement("div", "pokemmo-region-heading");
+    const regionName = displayValue(region.name, "Unnamed region");
+    const regionConfig = pokemmo_regions[region.regionKey];
+    const knownBadges = regionConfig ? regionConfig.badges.length : 0;
+    const acquiredBadges = Array.isArray(region.badges) ? region.badges : [];
+    const party = Array.isArray(region.party) ? region.party : [];
+    const tournaments = Array.isArray(region.tournaments) ? region.tournaments : [];
+    header.append(
+        makeElement("div", "pokemmo-region-title", regionName),
+        makeElement("p", "pokemmo-region-summary",
+            party.length + " / 6 party Pokémon · " + acquiredBadges.length +
+            (knownBadges ? " / " + knownBadges : "") + " badges · " + tournaments.length +
+            (tournaments.length === 1 ? " tournament" : " tournaments"))
+    );
+    card.append(header);
+
+    const partySection = makeElement("section", "pokemmo-region-section");
+    partySection.append(makeElement("h3", "", "Active party"));
+    const partyGrid = makeElement("div", "pokemmo-party-grid");
+    for (let index = 0; index < 6; index += 1) {
+        const pokemon = party[index];
+        const item = makeElement("article", "pokemmo-party-member" + (pokemon ? "" : " is-empty"));
+        item.append(makeElement("span", "pokemmo-party-slot", "PARTY " + String(index + 1).padStart(2, "0")));
+        if (pokemon) {
+            item.append(makeElement("h4", "", displayValue(pokemon.nickname || pokemon.species, "Unnamed Pokémon")));
+            if (pokemon.nickname && pokemon.species && pokemon.nickname !== pokemon.species) {
+                item.append(makeElement("p", "pokemmo-species", pokemon.species));
+            }
+            if (pokemon.level !== null && pokemon.level !== undefined && pokemon.level !== "") {
+                item.append(makeElement("p", "pokemmo-level", "Level " + pokemon.level));
+            }
+            const moves = Array.isArray(pokemon.moves) ? pokemon.moves.filter(Boolean) : [];
+            if (moves.length) {
+                const moveList = makeElement("ul", "pokemmo-moves");
+                moves.forEach(move => moveList.append(makeElement("li", "", move)));
+                item.append(moveList);
+            }
+        } else {
+            item.append(makeElement("p", "", "Open party slot"));
+        }
+        partyGrid.append(item);
+    }
+    partySection.append(partyGrid);
+    card.append(partySection);
+
+    const badgeSection = makeElement("section", "pokemmo-region-section");
+    const badgeHeading = makeElement("div", "pokemmo-section-heading");
+    badgeHeading.append(
+        makeElement("h3", "", "Acquired badges"),
+        makeElement("span", "pokemmo-count", String(acquiredBadges.length) + (knownBadges ? " / " + knownBadges : ""))
+    );
+    badgeSection.append(badgeHeading);
+    if (acquiredBadges.length) {
+        const badgeGrid = makeElement("div", "pokemmo-badge-grid");
+        acquiredBadges.forEach(badgeId => badgeGrid.append(makePokeMMOBadge(region, badgeId)));
+        badgeSection.append(badgeGrid);
+    } else {
+        badgeSection.append(makeElement("p", "pokemmo-empty-copy", "No badges recorded yet."));
+    }
+    card.append(badgeSection);
+
+    const tournamentSection = makeElement("section", "pokemmo-region-section");
+    tournamentSection.append(makeElement("h3", "", "Tournament record"));
+    if (tournaments.length) {
+        const tournamentList = makeElement("div", "pokemmo-tournament-list");
+        tournaments.forEach(tournament => {
+            const item = makeElement("article", "pokemmo-tournament");
+            item.append(
+                makeElement("div", "pokemmo-tournament-title", displayValue(tournament.name, "Untitled tournament")),
+                makeElement("p", "pokemmo-tournament-meta",
+                    [tournament.date, tournament.format, tournament.result].filter(Boolean).join(" · "))
+            );
+            if (tournament.notes) item.append(makeElement("p", "pokemmo-tournament-notes", tournament.notes));
+            tournamentList.append(item);
+        });
+        tournamentSection.append(tournamentList);
+    } else {
+        tournamentSection.append(makeElement("p", "pokemmo-empty-copy", "No tournament results recorded yet."));
+    }
+    card.append(tournamentSection);
+    return card;
+}
+
+function renderPokeMMO(data) {
+    const container = document.getElementById("pokemmo-region-list");
+    const regions = data && Array.isArray(data.regions) ? data.regions : [];
+    container.replaceChildren();
+    if (!regions.length) {
+        container.append(makeEmptyState(
+            "Your regional journey starts here.",
+            "Create a region in the manager to add its party, badges, and tournament record."
+        ));
+        return;
+    }
+    regions.forEach(region => container.append(makePokeMMORegion(region)));
 }
 
 function makeHallEvent(event, isMilestone = false) {
@@ -296,7 +442,7 @@ function renderDeckList(container, decks, format, emptyTitle, emptyMessage) {
     }
 }
 
-function render(recordsByKey, hallOfFame) {
+function render(recordsByKey, hallOfFame, pokemmoData) {
     const allDecks = [];
     const homeFormatGrid = document.getElementById("format-grid");
 
@@ -319,6 +465,7 @@ function render(recordsByKey, hallOfFame) {
             "Decks for this format will appear here when they are added to the record."
         );
     });
+    homeFormatGrid.append(makePokeMMOFormatCard(pokemmoData));
 
     document.getElementById("deck-count").textContent = String(allDecks.length);
     const allDeckGrid = document.getElementById("deck-grid");
@@ -357,7 +504,8 @@ function render(recordsByKey, hallOfFame) {
         ));
     }
 
-    document.getElementById("format-count").textContent = String(records.length);
+    document.getElementById("format-count").textContent = String(records.length + 1);
+    renderPokeMMO(pokemmoData);
     document.getElementById("player-name").textContent = playMetadata.username
         ? playMetadata.username.toUpperCase() + " / PLAYER RECORD"
         : "PLAYER RECORD";
@@ -387,8 +535,16 @@ function route() {
             link.removeAttribute("aria-current");
         }
     });
+    const formatsMenu = document.getElementById("formats-menu");
+    const onFormatRoute = activeRoute.startsWith("/formats/") || activeRoute === "/pokemmo";
+    formatsMenu.open = false;
+    if (onFormatRoute) {
+        document.getElementById("formats-menu-toggle").setAttribute("aria-current", "page");
+    } else {
+        document.getElementById("formats-menu-toggle").removeAttribute("aria-current");
+    }
 
-    document.title = routeTitles[activeRoute] || "Page not found — Pokémon TCG";
+    document.title = routeTitles[activeRoute] || "Page not found — Pokémon journey";
     const toggle = document.getElementById("nav-toggle");
     const nav = document.getElementById("main-nav");
     toggle.setAttribute("aria-expanded", "false");
@@ -420,12 +576,26 @@ function initNavigation() {
 async function init() {
     initNavigation();
     try {
-        const [recordData, hallResponse] = await Promise.all([
+        const [recordData, hallResponse, pokemmoResponse] = await Promise.all([
             loadRecords(),
-            fetch(dataPath + "hall_of_fame.json")
+            fetch(dataPath + "hall_of_fame.json"),
+            fetch(dataPath + "pokemmo.json")
         ]);
         if (!hallResponse.ok) throw new Error("Could not load hall_of_fame.json (HTTP " + hallResponse.status + ").");
-        render(recordData, await hallResponse.json());
+        if (!pokemmoResponse.ok) throw new Error("Could not load pokemmo.json (HTTP " + pokemmoResponse.status + ").");
+        const pokemmoData = await pokemmoResponse.json();
+        if (!pokemmoData || !Array.isArray(pokemmoData.regions) ||
+            !pokemmoData.regions.every(region =>
+                region && typeof region === "object" && !Array.isArray(region) &&
+                typeof region.regionKey === "string" && typeof region.name === "string" &&
+                Array.isArray(region.badges) && Array.isArray(region.party) &&
+                Array.isArray(region.tournaments) &&
+                region.party.every(pokemon => pokemon && typeof pokemon === "object" && !Array.isArray(pokemon)) &&
+                region.tournaments.every(tournament =>
+                    tournament && typeof tournament === "object" && !Array.isArray(tournament)))) {
+            throw new Error("pokemmo.json must contain a regions array of valid region records.");
+        }
+        render(recordData, await hallResponse.json(), pokemmoData);
     } catch (error) {
         const pageError = document.getElementById("page-error");
         pageError.textContent = "The records could not be loaded. " + error.message;

@@ -6,29 +6,29 @@
         <meta name="theme-color" content="#111622">
         <meta name="apple-mobile-web-app-capable" content="yes">
         <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-        <meta name="apple-mobile-web-app-title" content="JH.TCG">
+        <meta name="apple-mobile-web-app-title" content="JH Pokémon Journey">
 
-        <meta property="og:title" content="JH.TCG" />
-        <meta property="og:description" content="Jamie Harper's fan-made Pokémon TCG records across Play!, Live and Pocket." />
+        <meta property="og:title" content="JH Pokémon Journey" />
+        <meta property="og:description" content="Jamie Harper's fan-made Pokémon journey, from Pokémon TCG to PokeMMO." />
         <meta property="og:image" content="https://jhuk.co.uk/pokemon/source/images/jhtcg-banner-2.png" />
 
-        <meta property="twitter:title" content="JH.TCG" />
-        <meta property="twitter:description" content="Jamie Harper's fan-made Pokémon TCG records across Play!, Live and Pocket." />
+        <meta property="twitter:title" content="JH Pokémon Journey" />
+        <meta property="twitter:description" content="Jamie Harper's fan-made Pokémon journey, from Pokémon TCG to PokeMMO." />
         <meta property="twitter:image" content="https://jhuk.co.uk/pokemon/source/images/jhtcg-banner-2.png" />
 
-        <meta name="description" content="Jamie Harper's fan-made Pokémon TCG records across Play!, Live and Pocket.">
+        <meta name="description" content="Jamie Harper's fan-made Pokémon journey, featuring TCG play, PokeMMO regions, teams, badges, and tournaments.">
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
         <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
         <link rel="stylesheet" href="source/styles.css">
         <link rel="shortcut icon" href="source/images/jhtcg.png" type="image/png">
-        <title>Pokémon TCG — Jamie Harper</title>
+        <title>Pokémon journey — Jamie Harper</title>
     </head>
     <body>
         <div class="page-shell">
             <header class="site-header">
-                <a class="wordmark" href="#/" aria-label="Pokémon TCG record home">
-                    <img src="source/images/jhtcg.png" alt="JH TCG" style="height: 40px;">
+                <a class="wordmark" href="#/" aria-label="JH Pokémon journey">
+                    <img src="source/images/jhtcg.png" alt="JH Pokémon journey" style="height: 40px;">
                     <!--
                     <span class="wordmark-ball" aria-hidden="true"></span>
                     <span>JH<span class="wordmark-dot">.</span>TCG</span>
@@ -37,9 +37,15 @@
                 <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav">Menu</button>
                 <nav id="main-nav" aria-label="Main navigation">
                     <a href="#/" data-route-link="/">Home</a>
-                    <a href="#/formats/play" data-route-link="/formats/play">Play!</a>
-                    <a href="#/formats/live" data-route-link="/formats/live">Live</a>
-                    <a href="#/formats/pocket" data-route-link="/formats/pocket">Pocket</a>
+                    <details class="nav-dropdown" id="formats-menu">
+                        <summary id="formats-menu-toggle">Formats <span aria-hidden="true">⌄</span></summary>
+                        <div class="nav-dropdown-menu">
+                            <a href="#/formats/play" data-route-link="/formats/play">TCG Play!</a>
+                            <a href="#/formats/live" data-route-link="/formats/live">TCG Live</a>
+                            <a href="#/formats/pocket" data-route-link="/formats/pocket">TCG Pocket</a>
+                            <a href="#/pokemmo" data-route-link="/pokemmo">PokeMMO</a>
+                        </div>
+                    </details>
                     <a href="#/hall-of-fame" data-route-link="/hall-of-fame">Hall of Fame</a>
                     <a href="#/decks" data-route-link="/decks">Decks</a>
                     <a href="#/disclaimer" data-route-link="/disclaimer">Disclaimer</a>
@@ -52,8 +58,8 @@
                         <div class="hero-copy">
                             <p class="eyebrow"><span class="eyebrow-line"></span> The player portfolio</p>
                             <h1 id="hero-title">A little more<br><span>than a game.</span></h1>
-                            <p class="hero-description">A home for my Pokémon Trading Card Game journey: the ladders, the milestones, and the decks built along the way.</p>
-                            <a class="text-link" href="#/formats/play">Explore the record <span aria-hidden="true">↗</span></a>
+                            <p class="hero-description">A home for my Pokémon journey, from competitive TCG records to regional adventures in PokeMMO.</p>
+                            <a class="text-link" href="#/pokemmo">Explore the journey <span aria-hidden="true">↗</span></a>
                         </div>
                         <div class="hero-art" aria-hidden="true">
                             <div class="orbit orbit-one"></div>
@@ -73,11 +79,11 @@
                     <section class="overview" aria-label="Record overview">
                         <div class="overview-intro">
                             <span class="section-index">01 / SNAPSHOT</span>
-                            <h2>Three formats.<br><span>One ongoing journey.</span></h2>
+                            <h2>Four ways to play.<br><span>One ongoing journey.</span></h2>
                         </div>
                         <div class="overview-stat">
                             <span class="stat-number" id="format-count">—</span>
-                            <span class="stat-label">TCG formats</span>
+                            <span class="stat-label">Formats &amp; adventures</span>
                         </div>
                         <div class="overview-stat">
                             <span class="stat-number" id="deck-count">—</span>
@@ -88,8 +94,8 @@
 
                     <section class="formats-section section-wrap" aria-labelledby="formats-title">
                         <div class="section-heading">
-                            <div><span class="section-index">02 / ON THE LADDER</span><h2 id="formats-title">Choose your format.</h2></div>
-                            <p>Open a format to see its profile, ranked progress, and published decks.</p>
+                            <div><span class="section-index">02 / PICK YOUR PATH</span><h2 id="formats-title">Choose your Pokémon journey.</h2></div>
+                            <p>Explore competitive records, regional progress, and tournament results.</p>
                         </div>
                         <div class="format-grid" id="format-grid" aria-live="polite">
                             <p class="loading-message">Gathering the latest records…</p>
@@ -148,6 +154,17 @@
                     </section>
                 </section>
 
+                <section class="route-page pokemmo-page" data-route="/pokemmo" aria-labelledby="pokemmo-title" hidden>
+                    <div class="route-heading">
+                        <span class="section-index">POKÉMON MMO / REGIONAL RECORD</span>
+                        <h1 id="pokemmo-title">PokeMMO journey.</h1>
+                        <p>Regional teams, collected Gym Badges, and tournament results from my PokeMMO adventure.</p>
+                    </div>
+                    <div class="pokemmo-region-list" id="pokemmo-region-list" aria-live="polite">
+                        <p class="loading-message">Gathering regional records…</p>
+                    </div>
+                </section>
+
                 <section class="route-page" data-route="/hall-of-fame" aria-labelledby="hall-title" hidden>
                     <div class="route-heading">
                         <span class="section-index">MILESTONES / HALL OF FAME</span>
@@ -182,16 +199,16 @@
                     <article class="disclaimer-card">
                         <section>
                             <h2>Unofficial fan project</h2>
-                            <p>This is an entirely fan-made, personal showcase of Pokémon Trading Card Game records. It is an independent project and is not affiliated with, endorsed by, sponsored by, or connected to Nintendo, The Pokémon Company, The Pokémon Company International, Game Freak, Creatures, Inc., or any of their subsidiaries or licensees.</p>
+                            <p>This is an entirely fan-made, personal showcase of a Pokémon gaming journey, including Pokémon Trading Card Game records and PokeMMO progress. It is an independent project and is not affiliated with, endorsed by, sponsored by, or connected to Nintendo, The Pokémon Company, The Pokémon Company International, Game Freak, Creatures, Inc., PokeMMO, or any of their subsidiaries or licensees.</p>
                         </section>
                         <section>
                             <h2>Ownership of Pokémon properties</h2>
-                            <p>All Pokémon names, characters, brands, logos, trademarks, artwork, card images, game content, and other Pokémon-related references shown or mentioned on this website are the property of their respective copyright and trademark holders, including The Pokémon Company, Nintendo, Game Freak, Creatures, Inc., and their respective partners and licensors. All rights remain with those owners.</p>
-                            <p>No ownership of, or claim to, Pokémon intellectual property is made by this website or its creator. Any Pokémon-related material is included only to identify the games and formats being discussed and to present personal play records.</p>
+                            <p>All Pokémon names, characters, brands, logos, trademarks, artwork, card images, game content, and other Pokémon-related references shown or mentioned on this website are the property of their respective copyright and trademark holders, including The Pokémon Company, Nintendo, Game Freak, Creatures, Inc., PokeMMO, and their respective partners and licensors. All rights remain with those owners.</p>
+                            <p>No ownership of, or claim to, Pokémon intellectual property is made by this website or its creator. Pokémon-related material is included only to identify the games and to present personal play records.</p>
                         </section>
                         <section>
                             <h2>Personal records and accuracy</h2>
-                            <p>Player profiles, rankings, event details, and other records are provided for personal informational purposes. They may be incomplete, out of date, or inaccurate and are not official standings or tournament results. Please consult the relevant official Pokémon sources for authoritative information.</p>
+                            <p>Player profiles, regional progress, teams, tournament details, and other records are provided for personal informational purposes. They may be incomplete, out of date, or inaccurate and are not official standings or tournament results. Please consult the relevant game and tournament sources for authoritative information.</p>
                         </section>
                     </article>
                 </section>
@@ -209,7 +226,7 @@
             </main>
 
             <footer class="site-footer">
-                <a class="wordmark" href="#/"><span class="wordmark-ball" aria-hidden="true"></span><span>JH<span class="wordmark-dot">.</span>TCG</span></a>
+                <a class="wordmark" href="#/"><span class="wordmark-ball" aria-hidden="true"></span><span>JH<span class="wordmark-dot">.</span>POKÉMON</span></a>
                 <p>Fan-made, unofficial, and made for the love of the game.</p>
                 <a href="#/disclaimer">Disclaimer <span aria-hidden="true">↗</span></a>
             </footer>
@@ -242,6 +259,7 @@
                 if (button) document.getElementById(button.dataset.closePublishedDialog).close();
             });
         </script>
+        <script src="source/pokemmo-regions.js"></script>
         <script src="source/main.js"></script>
     </body>
 </html>

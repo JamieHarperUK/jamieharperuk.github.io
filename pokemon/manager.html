@@ -10,7 +10,7 @@
         <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
         <link rel="stylesheet" href="source/styles.css">
         <link rel="shortcut icon" href="source/images/jhtcg.png" type="image/png">
-        <title>Record manager — Pokémon TCG</title>
+        <title>Journey manager — Pokémon</title>
         <style>
             .manager-main { max-width: 1080px; margin: 0 auto; padding: 48px 0 90px; }
             .manager-intro { max-width: 760px; padding-bottom: 28px; }
@@ -64,6 +64,26 @@
             .crm-item-actions .manager-button { padding: 7px 9px; }
             .crm-empty { padding: 22px; text-align: center; border: 1px dashed rgba(235, 241, 252, 0.17); color: #929eaf; font-size: 11px; }
             .crm-empty strong { display: block; color: var(--paper); font: 500 15px "Space Grotesk", sans-serif; margin-bottom: 5px; }
+            .crm-region-list, .pokemmo-tournament-editor-list { display: grid; gap: 9px; }
+            .crm-region-card, .pokemmo-tournament-editor-item { padding: 13px; border: 1px solid var(--line); border-radius: 3px; background: rgba(255,255,255,0.025); }
+            .crm-region-card { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 12px; }
+            .crm-region-card h3, .pokemmo-tournament-editor-item h4 { margin: 0 0 4px; font: 600 13px "Space Grotesk", sans-serif; }
+            .crm-region-card p, .pokemmo-tournament-editor-item p { margin: 0; color: #929eaf; font-size: 10px; line-height: 1.5; }
+            .pokemmo-badge-editor { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 7px; }
+            .pokemmo-badge-choice { display: flex; min-width: 0; align-items: center; gap: 7px; padding: 8px; border: 1px solid var(--line); border-radius: 3px; color: #cbd4e0; font-size: 10px; cursor: pointer; }
+            .pokemmo-badge-choice.is-selected { border-color: var(--mint); color: var(--paper); background: rgba(250,177,1,0.08); }
+            .pokemmo-badge-choice input { accent-color: var(--mint); }
+            .pokemmo-badge-choice img { width: 25px; height: 25px; object-fit: contain; }
+            .pokemmo-pokemon-editor { display: grid; gap: 9px; }
+            .pokemmo-pokemon-row { padding: 11px; border: 1px solid var(--line); border-radius: 3px; background: rgba(255,255,255,0.025); }
+            .pokemmo-pokemon-row-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
+            .pokemmo-pokemon-row-head strong { color: var(--mint); font-size: 10px; }
+            .pokemmo-pokemon-fields { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; }
+            .pokemmo-pokemon-fields .manager-field { min-width: 0; }
+            .pokemmo-pokemon-moves { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 7px; }
+            .pokemmo-pokemon-moves .manager-input { min-width: 0; }
+            .pokemmo-tournament-editor-item { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+            .pokemmo-region-modal .modal-inner { max-height: 85vh; overflow-y: auto; }
             .modal { width: min(760px, calc(100vw - 28px)); max-width: none; max-height: min(88vh, 900px); padding: 0; color: var(--paper); border: 1px solid rgba(235, 241, 252, 0.2); border-radius: 6px; background: #171d29; box-shadow: 0 25px 100px rgba(0,0,0,0.5); }
             .modal::backdrop { background: rgba(5, 8, 14, 0.78); backdrop-filter: blur(4px); }
             .modal-inner { padding: 22px; }
@@ -109,11 +129,15 @@
                 .attack-row input:nth-child(3) { grid-column: 2; grid-row: 1; }
                 .attack-row input:nth-child(4) { grid-column: 1 / -1; grid-row: 3; }
                 .attack-row button { grid-column: 3; grid-row: 1; }
+                .pokemmo-badge-editor { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+                .pokemmo-pokemon-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+                .pokemmo-pokemon-moves { grid-template-columns: repeat(2, minmax(0, 1fr)); }
                 .modal-inner { padding: 17px; }
             }
             @media (max-width: 430px) {
                 .modal-fields { grid-template-columns: 1fr; }
                 .modal-fields .manager-field.wide { grid-column: auto; }
+                .pokemmo-pokemon-fields { grid-template-columns: 1fr; }
                 .image-gallery { grid-template-columns: repeat(3, minmax(0, 1fr)); }
                 .image-choice img { height: 95px; }
             }
@@ -122,19 +146,18 @@
     <body>
         <div class="page-shell">
             <header class="site-header">
-                <img src="source/images/jhtcg.png" alt="JH TCG" style="height: 40px;">
-                <!--
-                <a class="wordmark" href="index.html#/"><span class="wordmark-ball" aria-hidden="true"></span><span>JH<span class="wordmark-dot">.</span>TCG</span></a>
-                <nav aria-label="Manager navigation"><a href="index.html#/">View showcase</a></nav>
-                <a class="manage-link" href="index.html#/">Back to records <span aria-hidden="true">↗</span></a>
-            -->
+                <a class="wordmark" href="index.html#/" aria-label="JH Pokémon journey">
+                    <img src="source/images/jhtcg.png" alt="JH Pokémon journey" style="height: 40px;">
+                </a>
+                <nav aria-label="Manager navigation"><a href="index.html#/">View journey</a></nav>
+                <a class="manage-link" href="index.html#/">Back to showcase <span aria-hidden="true">↗</span></a>
             </header>
 
             <main class="manager-main">
                 <section class="manager-intro">
                     <p class="eyebrow"><span class="eyebrow-line"></span> Private publishing tool</p>
-                    <h1>Record studio.</h1>
-                    <p>Manage player profiles, events, Hall of Fame entries, and deck lists with visual forms. Card art is selected from the images already in this site.</p>
+                    <h1>Journey studio.</h1>
+                    <p>Manage Pokémon TCG records and PokeMMO regional teams, badges, and tournament results with visual forms.</p>
                 </section>
 
                 <section class="manager-card" aria-labelledby="auth-heading">
@@ -149,7 +172,7 @@
                         <br><span class="manager-code" id="device-code"></span>
                     </div>
                     <div class="manager-status" id="auth-status" role="status" aria-live="polite">Access is restricted to the configured Pokémon site repository.</div>
-                    <p class="manager-muted">GitHub grants this browser the <code>public_repo</code> and <code>read:user</code> scopes. The editor only offers the four configured record files, and the token is kept in this browser session.</p>
+                    <p class="manager-muted">GitHub grants this browser the <code>public_repo</code> and <code>read:user</code> scopes. The editor only offers configured record files, and the token is kept in this browser session.</p>
                 </section>
 
                 <section class="manager-card manager-hidden" id="editor-panel" aria-labelledby="editor-heading">
@@ -209,13 +232,24 @@
                             </div>
                             <div class="crm-deck-list" id="deck-list"></div>
                         </section>
+
+                        <section class="crm-panel manager-hidden" id="pokemmo-panel" aria-labelledby="pokemmo-panel-title">
+                            <div class="crm-panel-head">
+                                <div>
+                                    <h2 id="pokemmo-panel-title">PokeMMO regions</h2>
+                                    <span class="manager-muted">Create regional records with up to six active Pokémon, acquired badges, and tournament results.</span>
+                                </div>
+                                <button class="manager-button primary" id="add-pokemmo-region-button" type="button">Add region</button>
+                            </div>
+                            <div class="crm-region-list" id="pokemmo-region-list"></div>
+                        </section>
                     </div>
                 </section>
             </main>
 
             <footer class="site-footer">
-                <a class="wordmark" href="index.html#/"><span class="wordmark-ball" aria-hidden="true"></span><span>JH<span class="wordmark-dot">.</span>TCG</span></a>
-                <p>Only configured Pokémon JSON records can be changed here.</p>
+                <a class="wordmark" href="index.html#/"><span class="wordmark-ball" aria-hidden="true"></span><span>JH<span class="wordmark-dot">.</span>POKÉMON</span></a>
+                <p>Only configured Pokémon journey records can be changed here.</p>
                 <a href="index.html#/disclaimer">Disclaimer</a>
             </footer>
         </div>
@@ -321,6 +355,74 @@
             </form>
         </dialog>
 
+        <dialog class="modal pokemmo-region-modal" id="pokemmo-region-dialog" aria-labelledby="pokemmo-region-dialog-title">
+            <form id="pokemmo-region-form" class="modal-inner">
+                <div class="modal-head">
+                    <div><h2 id="pokemmo-region-dialog-title">Create region</h2><p>Keep this region's party, badges, and tournaments together.</p></div>
+                    <button class="modal-close" type="button" data-close-dialog="pokemmo-region-dialog" aria-label="Close">×</button>
+                </div>
+                <div class="modal-fields">
+                    <div class="manager-field">
+                        <label class="manager-label" for="pokemmo-region-template">Region</label>
+                        <select class="manager-select" id="pokemmo-region-template" required></select>
+                    </div>
+                    <div class="manager-field manager-hidden" id="pokemmo-custom-region-field">
+                        <label class="manager-label" for="pokemmo-custom-region-name">Custom region name</label>
+                        <input class="manager-input" id="pokemmo-custom-region-name" maxlength="60">
+                    </div>
+                    <div class="manager-field wide" id="pokemmo-official-badges-field">
+                        <span class="manager-label">Acquired Gym Badges</span>
+                        <div class="pokemmo-badge-editor" id="pokemmo-badge-editor"></div>
+                    </div>
+                    <div class="manager-field wide manager-hidden" id="pokemmo-custom-badges-field">
+                        <label class="manager-label" for="pokemmo-custom-badges">Acquired badges (comma-separated)</label>
+                        <input class="manager-input" id="pokemmo-custom-badges" placeholder="Badge name, another badge">
+                    </div>
+                </div>
+                <section class="modal-section">
+                    <div class="modal-section-head">
+                        <div><h3>Active party</h3><span class="manager-muted">Add up to six Pokémon. Each can have four moves.</span></div>
+                        <button class="manager-button" id="add-pokemmo-pokemon-button" type="button">Add Pokémon</button>
+                    </div>
+                    <div class="pokemmo-pokemon-editor" id="pokemmo-pokemon-editor"></div>
+                </section>
+                <section class="modal-section">
+                    <div class="modal-section-head">
+                        <div><h3>Tournaments</h3><span class="manager-muted">Add results associated with this region.</span></div>
+                        <button class="manager-button" id="add-pokemmo-tournament-button" type="button">Add tournament</button>
+                    </div>
+                    <div class="pokemmo-tournament-editor-list" id="pokemmo-tournament-editor-list"></div>
+                </section>
+                <div class="manager-status manager-hidden" id="pokemmo-region-error" role="alert"></div>
+                <div class="modal-actions">
+                    <button class="manager-button quiet" type="button" data-close-dialog="pokemmo-region-dialog">Cancel</button>
+                    <button class="manager-button primary" type="submit">Save region</button>
+                </div>
+            </form>
+        </dialog>
+
+        <dialog class="modal" id="pokemmo-tournament-dialog" aria-labelledby="pokemmo-tournament-dialog-title">
+            <form id="pokemmo-tournament-form" class="modal-inner">
+                <div class="modal-head">
+                    <div><h2 id="pokemmo-tournament-dialog-title">Add tournament</h2><p>Record the event and your result.</p></div>
+                    <button class="modal-close" type="button" data-close-dialog="pokemmo-tournament-dialog" aria-label="Close">×</button>
+                </div>
+                <div class="modal-fields">
+                    <div class="manager-field wide"><label class="manager-label" for="pokemmo-tournament-name">Tournament name</label><input class="manager-input" id="pokemmo-tournament-name" required maxlength="100"></div>
+                    <div class="manager-field"><label class="manager-label" for="pokemmo-tournament-date">Date</label><input class="manager-input" id="pokemmo-tournament-date" type="date"></div>
+                    <div class="manager-field"><label class="manager-label" for="pokemmo-tournament-format">Format</label><input class="manager-input" id="pokemmo-tournament-format" placeholder="Singles, doubles…"></div>
+                    <div class="manager-field wide"><label class="manager-label" for="pokemmo-tournament-result">Placement / result</label><input class="manager-input" id="pokemmo-tournament-result" placeholder="Winner, Top 8, 3rd place…"></div>
+                    <div class="manager-field wide"><label class="manager-label" for="pokemmo-tournament-notes">Notes</label><textarea class="manager-textarea" id="pokemmo-tournament-notes"></textarea></div>
+                </div>
+                <div class="manager-status manager-hidden" id="pokemmo-tournament-error" role="alert"></div>
+                <div class="modal-actions">
+                    <button class="manager-button quiet" type="button" data-close-dialog="pokemmo-tournament-dialog">Cancel</button>
+                    <button class="manager-button primary" type="submit">Save tournament</button>
+                </div>
+            </form>
+        </dialog>
+
+        <script src="source/pokemmo-regions.js"></script>
         <script>
             (() => {
                 "use strict";
@@ -334,10 +436,12 @@
                     sessionTtlSeconds: 8 * 60 * 60,
                     energyTypes: ["Grass", "Fire", "Water", "Lightning", "Psychic", "Fighting", "Darkness", "Metal", "Fairy", "Dragon", "Colorless"],
                     trainerTypes: ["Item", "Supporter", "Pokémon Tool", "Stadium", "Technical Machine"],
+                    regions: pokemmo_regions,
                     files: [
                         { key: "play", label: "Pokémon TCG Play!", path: "pokemon/source/data/tcg_play.json" },
                         { key: "live", label: "Pokémon TCG Live", path: "pokemon/source/data/tcg_live.json" },
                         { key: "pocket", label: "Pokémon TCG Pocket", path: "pokemon/source/data/tcg_pocket.json" },
+                        { key: "pokemmo", label: "PokeMMO Journey", path: "pokemon/source/data/pokemmo.json" },
                         { key: "hall", label: "Hall of Fame", path: "pokemon/source/data/hall_of_fame.json" }
                     ],
                     images: {
@@ -422,6 +526,16 @@
                     deckPanel: document.getElementById("deck-panel"),
                     deckTitle: document.getElementById("deck-panel-title"),
                     deckList: document.getElementById("deck-list"),
+                    pokemmoPanel: document.getElementById("pokemmo-panel"),
+                    pokemmoRegionList: document.getElementById("pokemmo-region-list"),
+                    pokemmoRegionDialog: document.getElementById("pokemmo-region-dialog"),
+                    pokemmoRegionForm: document.getElementById("pokemmo-region-form"),
+                    pokemmoRegionTemplate: document.getElementById("pokemmo-region-template"),
+                    pokemmoBadgeEditor: document.getElementById("pokemmo-badge-editor"),
+                    pokemmoPokemonEditor: document.getElementById("pokemmo-pokemon-editor"),
+                    pokemmoTournamentList: document.getElementById("pokemmo-tournament-editor-list"),
+                    pokemmoTournamentDialog: document.getElementById("pokemmo-tournament-dialog"),
+                    pokemmoTournamentForm: document.getElementById("pokemmo-tournament-form"),
                     profileDialog: document.getElementById("profile-dialog"),
                     profileForm: document.getElementById("profile-form"),
                     profileFields: document.getElementById("profile-fields"),
@@ -448,6 +562,9 @@
                     eventIndex: -1,
                     deckIndex: -1,
                     cardIndex: -1,
+                    pokemmoRegionIndex: -1,
+                    pokemmoDraft: null,
+                    tournamentIndex: -1,
                     draftDeck: null,
                     selectedImage: ""
                 };
@@ -474,6 +591,7 @@
                     document.getElementById("add-event-button").disabled = busy;
                     document.getElementById("add-hall-button").disabled = busy;
                     document.getElementById("add-deck-button").disabled = busy;
+                    document.getElementById("add-pokemmo-region-button").disabled = busy;
                 }
 
                 function clone(value) {
@@ -667,14 +785,351 @@
                     });
                 }
 
+                function renderPokeMMORegions() {
+                    const regions = Array.isArray(state.data.regions) ? state.data.regions : [];
+                    els.pokemmoRegionList.replaceChildren();
+                    if (!regions.length) {
+                        els.pokemmoRegionList.append(makeEmpty(
+                            "No regional records yet.",
+                            "Add a PokeMMO region to start recording its party, badges, and tournament results."
+                        ));
+                        return;
+                    }
+                    regions.forEach((region, index) => {
+                        const row = document.createElement("article");
+                        row.className = "crm-region-card";
+                        const details = document.createElement("div");
+                        const title = document.createElement("h3");
+                        title.textContent = region.name || "Unnamed region";
+                        const badges = Array.isArray(region.badges) ? region.badges.length : 0;
+                        const party = Array.isArray(region.party) ? region.party.length : 0;
+                        const tournaments = Array.isArray(region.tournaments) ? region.tournaments.length : 0;
+                        const summary = document.createElement("p");
+                        summary.textContent = party + " / 6 Pokémon · " + badges + " badges · " +
+                            tournaments + (tournaments === 1 ? " tournament" : " tournaments");
+                        details.append(title, summary);
+                        const actions = document.createElement("div");
+                        actions.className = "crm-item-actions";
+                        actions.append(
+                            makeButton("Edit", "", "edit-pokemmo-region", index),
+                            makeButton("Remove", "danger", "delete-pokemmo-region", index)
+                        );
+                        row.append(details, actions);
+                        els.pokemmoRegionList.append(row);
+                    });
+                }
+
+                function makePokemonField(labelText, fieldName, value, type, rowIndex) {
+                    const wrapper = document.createElement("div");
+                    wrapper.className = "manager-field";
+                    const label = document.createElement("label");
+                    label.className = "manager-label";
+                    label.textContent = labelText;
+                    const input = document.createElement("input");
+                    input.className = "manager-input";
+                    input.type = type || "text";
+                    input.value = value === null || value === undefined ? "" : String(value);
+                    input.dataset.pokemonField = fieldName;
+                    label.htmlFor = "pokemmo-party-" + rowIndex + "-" + fieldName;
+                    input.id = label.htmlFor;
+                    wrapper.append(label, input);
+                    return wrapper;
+                }
+
+                function readPokeMMOPartyRows() {
+                    return Array.from(els.pokemmoPokemonEditor.querySelectorAll("[data-pokemon-row]"))
+                        .map((row, index) => {
+                            const original = state.pokemmoDraft.party[index] || {};
+                            const field = name => row.querySelector('[data-pokemon-field="' + name + '"]').value.trim();
+                            const moves = Array.from(row.querySelectorAll("[data-pokemon-move]"))
+                                .map(input => input.value.trim()).filter(Boolean);
+                            return {
+                                ...original,
+                                species: field("species"),
+                                nickname: field("nickname"),
+                                level: field("level"),
+                                moves
+                            };
+                        });
+                }
+
+                function renderPokeMMOParty() {
+                    els.pokemmoPokemonEditor.replaceChildren();
+                    const party = state.pokemmoDraft.party || [];
+                    if (!party.length) {
+                        els.pokemmoPokemonEditor.append(makeEmpty("Party is empty.", "Add up to six Pokémon for this region."));
+                    }
+                    party.forEach((pokemon, index) => {
+                        const row = document.createElement("article");
+                        row.className = "pokemmo-pokemon-row";
+                        row.dataset.pokemonRow = "true";
+                        const header = document.createElement("div");
+                        header.className = "pokemmo-pokemon-row-head";
+                        const title = document.createElement("strong");
+                        title.textContent = "Pokémon " + (index + 1);
+                        header.append(title, makeButton("Remove", "danger", "remove-pokemmo-pokemon", index));
+                        const fields = document.createElement("div");
+                        fields.className = "pokemmo-pokemon-fields";
+                        fields.append(
+                            makePokemonField("Species / Pokémon", "species", pokemon.species, "text", index),
+                            makePokemonField("Nickname", "nickname", pokemon.nickname, "text", index),
+                            makePokemonField("Level", "level", pokemon.level, "number", index)
+                        );
+                        const level = fields.querySelector('[data-pokemon-field="level"]');
+                        level.min = "1";
+                        level.max = "100";
+                        level.step = "1";
+                        const moves = document.createElement("div");
+                        moves.className = "pokemmo-pokemon-moves";
+                        const moveValues = Array.isArray(pokemon.moves) ? pokemon.moves : [];
+                        for (let moveIndex = 0; moveIndex < 4; moveIndex += 1) {
+                            moves.append(makePokemonField("Move " + (moveIndex + 1), "move-" + moveIndex, moveValues[moveIndex], "text", index));
+                        }
+                        moves.querySelectorAll("input").forEach((input, moveIndex) => {
+                            input.dataset.pokemonMove = String(moveIndex);
+                        });
+                        fields.append(moves);
+                        row.append(header, fields);
+                        els.pokemmoPokemonEditor.append(row);
+                    });
+                    document.getElementById("add-pokemmo-pokemon-button").disabled = party.length >= 6;
+                }
+
+                function renderPokeMMOBadges() {
+                    const regionKey = els.pokemmoRegionTemplate.value;
+                    const isCustom = regionKey === "custom";
+                    document.getElementById("pokemmo-official-badges-field").classList.toggle("manager-hidden", isCustom);
+                    document.getElementById("pokemmo-custom-badges-field").classList.toggle("manager-hidden", !isCustom);
+                    const customBadges = document.getElementById("pokemmo-custom-badges");
+                    customBadges.value = isCustom ? (state.pokemmoDraft.badges || []).join(", ") : "";
+                    els.pokemmoBadgeEditor.replaceChildren();
+                    const region = CONFIG.regions[regionKey];
+                    if (!region) return;
+                    const selected = new Set(state.pokemmoDraft.badges || []);
+                    region.badges.forEach(badge => {
+                        const label = document.createElement("label");
+                        label.className = "pokemmo-badge-choice" + (selected.has(badge.id) ? " is-selected" : "");
+                        const checkbox = document.createElement("input");
+                        checkbox.type = "checkbox";
+                        checkbox.value = badge.id;
+                        checkbox.checked = selected.has(badge.id);
+                        const badgeName = document.createElement("span");
+                        badgeName.textContent = badge.name;
+                        label.append(checkbox);
+                        if (badge.image) {
+                            const image = document.createElement("img");
+                            image.src = badge.image;
+                            image.alt = "";
+                            label.append(image);
+                        }
+                        label.append(badgeName);
+                        els.pokemmoBadgeEditor.append(label);
+                    });
+                }
+
+                function renderPokeMMOTournaments() {
+                    const tournaments = state.pokemmoDraft.tournaments || [];
+                    els.pokemmoTournamentList.replaceChildren();
+                    if (!tournaments.length) {
+                        els.pokemmoTournamentList.append(makeEmpty("No tournaments added.", "Tournament results for this region can be recorded here."));
+                        return;
+                    }
+                    tournaments.forEach((tournament, index) => {
+                        const row = document.createElement("article");
+                        row.className = "pokemmo-tournament-editor-item";
+                        const details = document.createElement("div");
+                        const title = document.createElement("h4");
+                        title.textContent = tournament.name || "Untitled tournament";
+                        const summary = document.createElement("p");
+                        summary.textContent = [tournament.date, tournament.format, tournament.result].filter(Boolean).join(" · ");
+                        details.append(title, summary);
+                        const actions = document.createElement("div");
+                        actions.className = "crm-item-actions";
+                        actions.append(
+                            makeButton("Edit", "", "edit-pokemmo-tournament", index),
+                            makeButton("Remove", "danger", "delete-pokemmo-tournament", index)
+                        );
+                        row.append(details, actions);
+                        els.pokemmoTournamentList.append(row);
+                    });
+                }
+
+                function openPokeMMORegionDialog(index) {
+                    state.pokemmoRegionIndex = index;
+                    const editing = index >= 0;
+                    const existing = editing ? state.data.regions[index] : null;
+                    state.pokemmoDraft = existing
+                        ? clone(existing)
+                        : { regionKey: "", name: "", badges: [], party: [], tournaments: [] };
+                    const select = els.pokemmoRegionTemplate;
+                    select.replaceChildren();
+                    const placeholder = document.createElement("option");
+                    placeholder.value = "";
+                    placeholder.textContent = "Choose a region";
+                    select.append(placeholder);
+                    Object.entries(CONFIG.regions).forEach(([key, region]) => {
+                        const option = document.createElement("option");
+                        option.value = key;
+                        option.textContent = region.name;
+                        const alreadyCreated = state.data.regions.some((item, itemIndex) =>
+                            itemIndex !== index && item.regionKey === key);
+                        option.disabled = alreadyCreated;
+                        select.append(option);
+                    });
+                    const customOption = document.createElement("option");
+                    customOption.value = "custom";
+                    customOption.textContent = "Custom region…";
+                    select.append(customOption);
+                    const knownRegion = CONFIG.regions[state.pokemmoDraft.regionKey];
+                    select.value = editing ? (knownRegion ? state.pokemmoDraft.regionKey : "custom") : "";
+                    select.disabled = editing;
+                    document.getElementById("pokemmo-region-dialog-title").textContent = editing ? "Edit " + (existing.name || "region") : "Create region";
+                    document.getElementById("pokemmo-custom-region-name").value = knownRegion ? "" : state.pokemmoDraft.name || "";
+                    document.getElementById("pokemmo-custom-region-field").classList.toggle("manager-hidden", select.value !== "custom");
+                    document.getElementById("pokemmo-region-error").classList.add("manager-hidden");
+                    document.getElementById("pokemmo-region-error").textContent = "";
+                    renderPokeMMOBadges();
+                    renderPokeMMOParty();
+                    renderPokeMMOTournaments();
+                    els.pokemmoRegionDialog.showModal();
+                }
+
+                function openPokeMMOTournamentDialog(index) {
+                    state.tournamentIndex = index;
+                    const tournament = index >= 0 ? state.pokemmoDraft.tournaments[index] : {};
+                    document.getElementById("pokemmo-tournament-dialog-title").textContent = index >= 0 ? "Edit tournament" : "Add tournament";
+                    document.getElementById("pokemmo-tournament-name").value = tournament.name || "";
+                    document.getElementById("pokemmo-tournament-date").value = tournament.date || "";
+                    document.getElementById("pokemmo-tournament-format").value = tournament.format || "";
+                    document.getElementById("pokemmo-tournament-result").value = tournament.result || "";
+                    document.getElementById("pokemmo-tournament-notes").value = tournament.notes || "";
+                    document.getElementById("pokemmo-tournament-error").classList.add("manager-hidden");
+                    document.getElementById("pokemmo-tournament-error").textContent = "";
+                    els.pokemmoTournamentDialog.showModal();
+                }
+
+                function savePokeMMOTournament(event) {
+                    event.preventDefault();
+                    const name = document.getElementById("pokemmo-tournament-name").value.trim();
+                    if (!name) throw new Error("Enter a tournament name.");
+                    const existing = state.tournamentIndex >= 0
+                        ? state.pokemmoDraft.tournaments[state.tournamentIndex]
+                        : {};
+                    const tournament = {
+                        ...existing,
+                        name,
+                        date: document.getElementById("pokemmo-tournament-date").value,
+                        format: document.getElementById("pokemmo-tournament-format").value.trim(),
+                        result: document.getElementById("pokemmo-tournament-result").value.trim(),
+                        notes: document.getElementById("pokemmo-tournament-notes").value.trim()
+                    };
+                    if (state.tournamentIndex >= 0) state.pokemmoDraft.tournaments[state.tournamentIndex] = tournament;
+                    else state.pokemmoDraft.tournaments.push(tournament);
+                    els.pokemmoTournamentDialog.close();
+                    renderPokeMMOTournaments();
+                }
+
+                function savePokeMMORegion(event) {
+                    event.preventDefault();
+                    const regionKey = els.pokemmoRegionTemplate.value;
+                    if (!regionKey) throw new Error("Choose a region.");
+                    const custom = regionKey === "custom";
+                    const name = custom
+                        ? document.getElementById("pokemmo-custom-region-name").value.trim()
+                        : CONFIG.regions[regionKey].name;
+                    if (!name) throw new Error("Enter a custom region name.");
+                    const duplicate = state.data.regions.some((region, index) => {
+                        if (index === state.pokemmoRegionIndex) return false;
+                        if (!custom && region.regionKey === regionKey) return true;
+                        return custom && region.regionKey === "custom" &&
+                            String(region.name).toLowerCase() === name.toLowerCase();
+                    });
+                    if (duplicate) throw new Error("A record for this region already exists.");
+                    const partyRows = readPokeMMOPartyRows();
+                    if (partyRows.length > 6) throw new Error("A region can have up to six active Pokémon.");
+                    const party = partyRows.map((pokemon, index) => {
+                        if (!pokemon.species) throw new Error("Enter a species or Pokémon name for party member " + (index + 1) + ".");
+                        let level = null;
+                        if (pokemon.level !== "") {
+                            level = Number(pokemon.level);
+                            if (!Number.isInteger(level) || level < 1 || level > 100) {
+                                throw new Error("Pokémon levels must be whole numbers from 1 to 100.");
+                            }
+                        }
+                        return { ...pokemon, level };
+                    });
+                    let badges;
+                    if (custom) {
+                        badges = Array.from(new Set(splitList(document.getElementById("pokemmo-custom-badges").value)));
+                    } else {
+                        const known = CONFIG.regions[regionKey].badges;
+                        const knownIds = new Set(known.map(badge => badge.id));
+                        const selected = Array.from(els.pokemmoBadgeEditor.querySelectorAll("input:checked"))
+                            .map(input => input.value);
+                        const preserved = (state.pokemmoDraft.badges || []).filter(id => !knownIds.has(id));
+                        badges = Array.from(new Set(selected.concat(preserved)));
+                    }
+                    const existing = state.pokemmoRegionIndex >= 0
+                        ? state.data.regions[state.pokemmoRegionIndex]
+                        : {};
+                    const region = {
+                        ...existing,
+                        regionKey: custom ? "custom" : regionKey,
+                        name,
+                        badges,
+                        party,
+                        tournaments: state.pokemmoDraft.tournaments || []
+                    };
+                    if (state.pokemmoRegionIndex >= 0) state.data.regions[state.pokemmoRegionIndex] = region;
+                    else state.data.regions.push(region);
+                    els.pokemmoRegionDialog.close();
+                    state.pokemmoDraft = null;
+                    renderEditor();
+                }
+
+                function handlePokeMMORegionListClick(event) {
+                    const button = event.target.closest("button[data-action]");
+                    if (!button) return;
+                    const index = Number(button.dataset.index);
+                    if (button.dataset.action === "edit-pokemmo-region") openPokeMMORegionDialog(index);
+                    if (button.dataset.action === "delete-pokemmo-region" &&
+                        window.confirm("Remove this regional PokeMMO record?")) {
+                        state.data.regions.splice(index, 1);
+                        renderEditor();
+                    }
+                }
+
+                function handlePokeMMOPokemonClick(event) {
+                    const button = event.target.closest("button[data-action='remove-pokemmo-pokemon']");
+                    if (!button) return;
+                    state.pokemmoDraft.party = readPokeMMOPartyRows();
+                    state.pokemmoDraft.party.splice(Number(button.dataset.index), 1);
+                    renderPokeMMOParty();
+                }
+
+                function handlePokeMMOTournamentClick(event) {
+                    const button = event.target.closest("button[data-action]");
+                    if (!button) return;
+                    const index = Number(button.dataset.index);
+                    if (button.dataset.action === "edit-pokemmo-tournament") openPokeMMOTournamentDialog(index);
+                    if (button.dataset.action === "delete-pokemmo-tournament") {
+                        state.pokemmoDraft.tournaments.splice(index, 1);
+                        renderPokeMMOTournaments();
+                    }
+                }
+
                 function renderEditor() {
                     const hall = fileIsHall();
+                    const pokemmo = state.currentFile.key === "pokemmo";
                     els.editorTitle.textContent = state.currentFile.label;
-                    els.profilePanel.classList.toggle("manager-hidden", hall);
-                    els.eventPanel.classList.toggle("manager-hidden", hall || state.currentFile.key !== "play");
-                    els.deckPanel.classList.toggle("manager-hidden", hall);
+                    els.profilePanel.classList.toggle("manager-hidden", hall || pokemmo);
+                    els.eventPanel.classList.toggle("manager-hidden", hall || pokemmo || state.currentFile.key !== "play");
+                    els.deckPanel.classList.toggle("manager-hidden", hall || pokemmo);
                     els.hallPanel.classList.toggle("manager-hidden", !hall);
-                    if (hall) {
+                    els.pokemmoPanel.classList.toggle("manager-hidden", !pokemmo);
+                    if (pokemmo) {
+                        renderPokeMMORegions();
+                    } else if (hall) {
                         renderEvents(els.hallList, "No Hall of Fame entries.", "Add a milestone when there is one to celebrate.");
                     } else {
                         renderProfile();
@@ -852,6 +1307,26 @@
                 function validateFileShape(data, file) {
                     if (file.key === "hall") {
                         if (!Array.isArray(data)) throw new Error("The Hall of Fame file must contain a JSON array.");
+                        return;
+                    }
+                    if (file.key === "pokemmo") {
+                        if (!data || Array.isArray(data) || typeof data !== "object" || !Array.isArray(data.regions)) {
+                            throw new Error("The PokeMMO file must contain a regions array.");
+                        }
+                        data.regions.forEach((region, index) => {
+                            if (!region || typeof region !== "object" || Array.isArray(region) ||
+                                typeof region.regionKey !== "string" || typeof region.name !== "string" ||
+                                !Array.isArray(region.party) || !Array.isArray(region.badges) ||
+                                !Array.isArray(region.tournaments) ||
+                                region.party.some(pokemon => !pokemon || typeof pokemon !== "object" || Array.isArray(pokemon)) ||
+                                region.tournaments.some(tournament =>
+                                    !tournament || typeof tournament !== "object" || Array.isArray(tournament))) {
+                                throw new Error("PokeMMO region " + (index + 1) + " has an invalid record shape.");
+                            }
+                            if (region.party.length > 6) {
+                                throw new Error("PokeMMO region " + (index + 1) + " contains more than six party Pokémon.");
+                            }
+                        });
                         return;
                     }
                     if (!data || Array.isArray(data) || typeof data !== "object" ||
@@ -1374,7 +1849,7 @@
                             method: "PUT",
                             headers: { "Content-Type": "application/json" },
                             body: JSON.stringify({
-                                message: "Update " + state.currentFile.label + " via Pokémon Record Studio",
+                                message: "Update " + state.currentFile.label + " via Pokémon Journey Studio",
                                 content: encodeBase64(content),
                                 sha: latest.sha,
                                 branch: state.branch
@@ -1443,6 +1918,50 @@
                 document.getElementById("add-event-button").addEventListener("click", () => openEventDialog(-1));
                 document.getElementById("add-hall-button").addEventListener("click", () => openEventDialog(-1));
                 document.getElementById("add-deck-button").addEventListener("click", () => openDeckDialog(-1));
+                document.getElementById("add-pokemmo-region-button").addEventListener("click", () => openPokeMMORegionDialog(-1));
+                document.getElementById("add-pokemmo-pokemon-button").addEventListener("click", () => {
+                    if (!state.pokemmoDraft || state.pokemmoDraft.party.length >= 6) return;
+                    state.pokemmoDraft.party = readPokeMMOPartyRows();
+                    state.pokemmoDraft.party.push({ species: "", nickname: "", level: "", moves: [] });
+                    renderPokeMMOParty();
+                });
+                document.getElementById("add-pokemmo-tournament-button").addEventListener("click", () => openPokeMMOTournamentDialog(-1));
+                els.pokemmoRegionTemplate.addEventListener("change", () => {
+                    if (state.pokemmoRegionIndex >= 0 || !state.pokemmoDraft) return;
+                    const regionKey = els.pokemmoRegionTemplate.value;
+                    state.pokemmoDraft.regionKey = regionKey;
+                    state.pokemmoDraft.name = regionKey === "custom" ? "" : (CONFIG.regions[regionKey] || {}).name || "";
+                    state.pokemmoDraft.badges = [];
+                    if (regionKey === "custom") document.getElementById("pokemmo-custom-region-name").value = "";
+                    document.getElementById("pokemmo-custom-region-field")
+                        .classList.toggle("manager-hidden", regionKey !== "custom");
+                    renderPokeMMOBadges();
+                });
+                els.pokemmoBadgeEditor.addEventListener("change", event => {
+                    const label = event.target.closest(".pokemmo-badge-choice");
+                    if (label) label.classList.toggle("is-selected", event.target.checked);
+                });
+                els.pokemmoPokemonEditor.addEventListener("click", handlePokeMMOPokemonClick);
+                els.pokemmoRegionList.addEventListener("click", handlePokeMMORegionListClick);
+                els.pokemmoTournamentList.addEventListener("click", handlePokeMMOTournamentClick);
+                els.pokemmoRegionForm.addEventListener("submit", event => {
+                    try {
+                        savePokeMMORegion(event);
+                    } catch (error) {
+                        const message = document.getElementById("pokemmo-region-error");
+                        message.textContent = error.message;
+                        message.classList.remove("manager-hidden");
+                    }
+                });
+                els.pokemmoTournamentForm.addEventListener("submit", event => {
+                    try {
+                        savePokeMMOTournament(event);
+                    } catch (error) {
+                        const message = document.getElementById("pokemmo-tournament-error");
+                        message.textContent = error.message;
+                        message.classList.remove("manager-hidden");
+                    }
+                });
                 document.getElementById("profile-form").addEventListener("submit", event => {
                     try {
                         saveProfile(event);
