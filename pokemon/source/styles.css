@@ -189,6 +189,8 @@ h1, h2, h3, p { margin-top: 0; }
     @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-9px); } }
 }
 
+#formats-menu-toggle span { margin-top: -8px; }
+
 .route-page[hidden] { display: none; }
 .site-header { position: relative; z-index: 5; }
 .site-header nav { gap: clamp(12px, 1.8vw, 25px); }
@@ -197,7 +199,7 @@ h1, h2, h3, p { margin-top: 0; }
 .nav-dropdown { position: relative; }
 .nav-dropdown summary { display: flex; align-items: center; gap: 7px; color: inherit; white-space: nowrap; cursor: pointer; list-style: none; }
 .nav-dropdown summary::-webkit-details-marker { display: none; }
-.nav-dropdown summary::after { content: "⌄"; color: var(--mint); font-size: 13px; }
+.nav-dropdown summary::after { display: none; content: "⌄"; color: var(--mint); font-size: 13px; }
 .nav-dropdown summary[aria-current="page"] { color: var(--mint); }
 .nav-dropdown-menu { position: absolute; z-index: 8; top: calc(100% + 13px); left: -12px; display: none; min-width: 175px; padding: 5px; background: #171d29; border: 1px solid var(--line); box-shadow: 0 14px 28px rgba(0, 0, 0, 0.3); }
 .nav-dropdown[open] .nav-dropdown-menu { display: grid; }
