@@ -1067,6 +1067,533 @@
           ]
         }
       ]
+    },
+    {
+      "name": "Fire (Live)",
+      "cards": [
+        {
+          "name": "Basic Fire Energy",
+          "quantity": 24,
+          "imageUrl": "source/images/live/basic-fire-energy.png",
+          "type": "Fire",
+          "effect": ""
+        },
+        {
+          "name": "Adventure Lantern",
+          "quantity": 1,
+          "imageUrl": "source/images/live/trainer-item-adventure-lantern.png",
+          "type": "Item",
+          "effect": "TBC",
+          "additionalInfo": "You may play any number of Item cards during your turn."
+        },
+        {
+          "name": "Blowtorch",
+          "quantity": 1,
+          "imageUrl": "source/images/live/trainer-item-blowtorch.png",
+          "type": "Item",
+          "effect": "TBC",
+          "additionalInfo": "You may play any number of Item cards during your turn."
+        },
+        {
+          "name": "Buddy-Buddy Poffin",
+          "quantity": 1,
+          "imageUrl": "source/images/live/trainer-item-buddy-buddy-poffin.png",
+          "type": "Item",
+          "effect": "TBC",
+          "additionalInfo": "You may play any number of Item cards during your turn."
+        },
+        {
+          "name": "Energy Search",
+          "quantity": 1,
+          "imageUrl": "source/images/live/trainer-item-energy-search.png",
+          "type": "Item",
+          "effect": "Search your deck for a Basic Energy card, reveal it, and put it into your hand. Then, shuffle your deck.",
+          "additionalInfo": "You may play any number of Item cards during your turn."
+        },
+        {
+          "name": "Poké Pad",
+          "quantity": 1,
+          "imageUrl": "source/images/live/trainer-item-poke-pad.png",
+          "type": "Item",
+          "effect": "Search your deck for a Pokémon that doesn't have a Rule Box, reveal it, and put it into your hand. Then, shuffle your deck. (Pokémon ex, Pokémon V, etc. have Rule Boxes.)",
+          "additionalInfo": "You may play any number of Item cards during your turn."
+        },
+        {
+          "name": "Potion",
+          "quantity": 2,
+          "imageUrl": "source/images/live/trainer-item-potion.png",
+          "type": "Item",
+          "effect": "Heal 30 damage from 1 of your Pokémon.",
+          "additionalInfo": "You may play any number of Item cards during your turn."
+        },
+        {
+          "name": "Super Potion",
+          "quantity": 2,
+          "imageUrl": "source/images/live/trainer-item-super-potion.png",
+          "type": "Item",
+          "effect": "Heal 60 damage from 1 of your Pokémon. If you do, discard an Energy attached to that Pokémon.",
+          "additionalInfo": "You may play any number of Item cards during your turn."
+        },
+        {
+          "name": "Boss's Orders",
+          "quantity": 2,
+          "imageUrl": "source/images/live/trainer-supporter-boss-orders.png",
+          "type": "Supporter",
+          "effect": "Switch in 1 of your opponent's Benched Pokémon to the Active Spot.",
+          "additionalInfo": "You may play only 1 Supporter card during your turn."
+        },
+        {
+          "name": "Brock's Scouting",
+          "quantity": 1,
+          "imageUrl": "source/images/live/trainer-supporter-brocks-scouting.png",
+          "type": "Supporter",
+          "effect": "TBC",
+          "additionalInfo": "You may play only 1 Supporter card during your turn."
+        },
+        {
+          "name": "Judge",
+          "quantity": 2,
+          "imageUrl": "source/images/live/trainer-supporter-judge.png",
+          "type": "Supporter",
+          "effect": "Each player shuffles their hand into their deck and draws 4 cards.",
+          "additionalInfo": "You may play only 1 Supporter card during your turn."
+        },
+        {
+          "name": "Lillie's Determination",
+          "quantity": 2,
+          "imageUrl": "source/images/live/trainer-supporter-lillies-determination.png",
+          "type": "Supporter",
+          "effect": "Shuffle your hand into your deck. Then draw 6 cards. If you have exactly 6 Prize cards remaining, draw 8 cards instead.",
+          "additionalInfo": "You may play only 1 Supporter card during your turn."
+        },
+        {
+          "name": "Salvatore",
+          "quantity": 1,
+          "imageUrl": "source/images/live/trainer-supporter-salvatore.png",
+          "type": "Supporter",
+          "effect": "Search your deck for a card that has no Abilities and evolves from 1 of your Pokémon, and put it onto that Pokémon to evolve it. Then, shuffle your deck. You can use this card on a Pokémon you put down when you were setting up to play or on a Pokémon that was put into play this turn.",
+          "additionalInfo": "You may play only 1 Supporter card during your turn."
+        },
+        {
+          "name": "Team Rocket's Petrel",
+          "quantity": 1,
+          "imageUrl": "source/images/live/trainer-supporter-team-rockets-petrel.png",
+          "type": "Supporter",
+          "effect": "Search your deck for a Trainer card, reveal it, and put it into your hand. Then, shuffle your deck.",
+          "additionalInfo": "You may play only 1 Supporter card during your turn."
+        },
+        {
+          "name": "Wally's Compassion",
+          "quantity": 1,
+          "imageUrl": "source/images/live/trainer-supporter-wallys-compassion.png",
+          "type": "Supporter",
+          "effect": "TBC",
+          "additionalInfo": "You may play only 1 Supporter card during your turn."
+        },
+        {
+          "name": "Brave Bangle",
+          "quantity": 1,
+          "imageUrl": "source/images/live/trainer-pokemon-tool-brave-bangle.png",
+          "type": "Pokémon Tool",
+          "effect": "TBC",
+          "additionalInfo": "You may attach any number of Pokémon Tools to your Pokémon during this turn. You may attach only 1 Pokémon Tool to each Pokémon, and it stays attached."
+        },
+        {
+          "name": "Maximum Belt",
+          "quantity": 1,
+          "imageUrl": "source/images/live/trainer-pokemon-tool-maximum-belt.png",
+          "type": "Pokémon Tool",
+          "effect": "Attacks used by the Pokémon this card is attached to do 50 more damage to your opponent's Active Pokémon ex (before applying Weakness and Resistance).",
+          "additionalInfo": "You may attach any number of Pokémon Tools to your Pokémon during this turn. You may attach only 1 Pokémon Tool to each Pokémon, and it stays attached."
+        },
+        {
+          "name": "Powerglass",
+          "quantity": 1,
+          "imageUrl": "source/images/live/trainer-pokemon-tool-powerglass.png",
+          "type": "Pokémon Tool",
+          "effect": "TBC",
+          "additionalInfo": "You may attach any number of Pokémon Tools to your Pokémon during this turn. You may attach only 1 Pokémon Tool to each Pokémon, and it stays attached."
+        },
+        {
+          "name": "Chimchar",
+          "quantity": 1,
+          "imageUrl": "source/images/live/0031-chimchar.png",
+          "stage": "Basic",
+          "type": "Fire",
+          "hp": 60,
+          "ability": "",
+          "attacks": [
+            {
+              "name": "Firebreathing",
+              "energyCost": [
+                "Fire x1",
+                "Colourless x1"
+              ],
+              "damage": 20,
+              "effect": "Flip a coin. If heads. this attack does 20 more damage."
+            }
+          ],
+          "weakness": [
+            "Water x2"
+          ],
+          "retreat": [
+            "Colourless x1"
+          ]
+        },
+        {
+          "name": "Monferno",
+          "quantity": 1,
+          "imageUrl": "source/images/live/0032-monferno.png",
+          "stage": "Stage 1",
+          "type": "Fire",
+          "hp": 90,
+          "ability": "",
+          "attacks": [
+            {
+              "name": "Chop",
+              "energyCost": [
+                "Fire x1",
+                "Colourless x1"
+              ],
+              "damage": 40,
+              "effect": ""
+            },
+            {
+              "name": "Heat Blow",
+              "energyCost": [
+                "Fire x2",
+                "Colourless x1"
+              ],
+              "damage": 80,
+              "effect": "Discard an Energy from this Pokémon."
+            }
+          ],
+          "weakness": [
+            "Water x2"
+          ],
+          "retreat": [
+            "Colourless x1"
+          ]
+        },
+        {
+          "name": "Growlithe",
+          "quantity": 1,
+          "imageUrl": "source/images/live/0027-growlithe.png",
+          "stage": "Basic",
+          "type": "Fire",
+          "hp": 80,
+          "ability": "",
+          "attacks": [
+            {
+              "name": "Live Coal",
+              "energyCost": [
+                "Fire x1"
+              ],
+              "damage": 10,
+              "effect": ""
+            },
+            {
+              "name": "Dig Claws",
+              "energyCost": [
+                "Colourless x2"
+              ],
+              "damage": 20,
+              "effect": ""
+            }
+          ],
+          "weakness": [
+            "Water x2"
+          ],
+          "retreat": [
+            "Colourless x2"
+          ]
+        },
+        {
+          "name": "Arcanine",
+          "quantity": 1,
+          "imageUrl": "source/images/live/0019-arcanine.png",
+          "stage": "Stage 1",
+          "type": "Fire",
+          "hp": 150,
+          "ability": "",
+          "attacks": [
+            {
+              "name": "Fervent Fang",
+              "energyCost": [
+                "Fire x1",
+                "Colourless x2"
+              ],
+              "damage": 90,
+              "effect": "If your opponent has 4 or fewer Prize cards remaining, this attack does 90 more damage."
+            },
+            {
+              "name": "Heat Tackle",
+              "energyCost": [
+                "Fire x2",
+                "Colourless x2"
+              ],
+              "damage": 200,
+              "effect": "This Pokémon also does 50 damage to itself."
+            }
+          ],
+          "weakness": [
+            "Water x2"
+          ],
+          "retreat": [
+            "Colourless x4"
+          ]
+        },
+        {
+          "name": "Magmar",
+          "quantity": 1,
+          "imageUrl": "source/images/live/0020-magmar.png",
+          "stage": "Basic",
+          "type": "Fire",
+          "hp": 80,
+          "ability": "",
+          "attacks": [
+            {
+              "name": "Searing Flame",
+              "energyCost": [
+                "Fire x1",
+                "Colourless x1"
+              ],
+              "damage": 30,
+              "effect": "Flip a coin. If heads, your opponent's Active Pokémon is now burned."
+            }
+          ],
+          "weakness": [
+            "Water x2"
+          ],
+          "retreat": [
+            "Colourless x2"
+          ]
+        },
+        {
+          "name": "Magmortar",
+          "quantity": 1,
+          "imageUrl": "source/images/live/0107-magmortar.png",
+          "stage": "Stage 1",
+          "type": "Fire",
+          "hp": 140,
+          "ability": "Buddy Boost - Once during your turn, you may use this Ability. Attach a Basic Fire Energy card, a Basic Lightning Energy card, or 1 of each from your hand to your Electivire and Magmortar in any way you like.",
+          "attacks": [
+            {
+              "name": "Heat Crash",
+              "energyCost": [
+                "Fire x2",
+                "Colourless x1"
+              ],
+              "damage": 80,
+              "effect": ""
+            }
+          ],
+          "weakness": [
+            "Water x2"
+          ],
+          "retreat": [
+            "Colourless x3"
+          ]
+        },
+        {
+          "name": "Moltres",
+          "quantity": 1,
+          "imageUrl": "source/images/live/0130-moltres.png",
+          "stage": "Basic",
+          "type": "Fire",
+          "hp": 120,
+          "ability": "Fiery Flapping - Once during your turn, If you have Articuno and Zapdos in play, you may use this Ability. Attach a Basic Fire Energy card from your hand to this Pokémon.",
+          "attacks": [
+            {
+              "name": "Fire Spin",
+              "energyCost": [
+                "Fire x2",
+                "Colourless x1"
+              ],
+              "damage": 130,
+              "effect": "Discard 2 Energy from this Pokémon."
+            }
+          ],
+          "weakness": [
+            "Water x2"
+          ],
+          "retreat": [
+            "Colourless x1"
+          ]
+        },
+        {
+          "name": "Reshiram",
+          "quantity": 1,
+          "imageUrl": "source/images/live/0014-reshiram.png",
+          "stage": "Basic",
+          "type": "Fire",
+          "hp": 130,
+          "ability": "",
+          "attacks": [
+            {
+              "name": "Slash",
+              "energyCost": [
+                "Fire x1",
+                "Colourless x1"
+              ],
+              "damage": 50,
+              "effect": ""
+            },
+            {
+              "name": "Laser Flame",
+              "energyCost": [
+                "Fire x1",
+                "Colourless x2"
+              ],
+              "damage": 80,
+              "effect": "If this Pokémon has any Lightning Energy attached, this attack does 80 more damage."
+            }
+          ],
+          "weakness": [
+            "Water x2"
+          ],
+          "retreat": [
+            "Colourless x2"
+          ]
+        },
+        {
+          "name": "Team Rocket's Houndour",
+          "quantity": 1,
+          "imageUrl": "source/images/live/0037-team-rockets-houndour.png",
+          "stage": "Basic",
+          "type": "Fire",
+          "hp": 70,
+          "ability": "",
+          "attacks": [
+            {
+              "name": "Steady Firebreathing",
+              "energyCost": [
+                "Fire x1"
+              ],
+              "damage": 20,
+              "effect": ""
+            }
+          ],
+          "weakness": [
+            "Water x2"
+          ],
+          "retreat": [
+            "Colourless x1"
+          ]
+        },
+        {
+          "name": "Team Rocket's Houndoom",
+          "quantity": 1,
+          "imageUrl": "source/images/live/0038-team-rockets-houndoom.png",
+          "stage": "Stage 1",
+          "type": "Fire",
+          "hp": 130,
+          "ability": "",
+          "attacks": [
+            {
+              "name": "Cruel Coal",
+              "energyCost": [
+                "Fire x1"
+              ],
+              "damage": 0,
+              "effect": "Your opponent's Active Pokémon is now Burned and Confused."
+            },
+            {
+              "name": "Scorching Fire",
+              "energyCost": [
+                "Fire x1",
+                "Colourless x1"
+              ],
+              "damage": 120,
+              "effect": "Discard an Energy from this Pokémon."
+            }
+          ],
+          "weakness": [
+            "Water x2"
+          ],
+          "retreat": [
+            "Colourless x2"
+          ]
+        },
+        {
+          "name": "Torchic",
+          "quantity": 2,
+          "imageUrl": "source/images/live/0022-torchic.png",
+          "stage": "Basic",
+          "type": "Fire",
+          "hp": 60,
+          "ability": "",
+          "attacks": [
+            {
+              "name": "Scratch",
+              "energyCost": [
+                "Fire x1",
+                "Colourless x1"
+              ],
+              "damage": 30,
+              "effect": ""
+            }
+          ],
+          "weakness": [
+            "Water x2"
+          ],
+          "retreat": [
+            "Colourless x1"
+          ]
+        },
+        {
+          "name": "Combusken",
+          "quantity": 1,
+          "imageUrl": "source/images/live/0023-combusken.png",
+          "stage": "Stage 1",
+          "type": "Fire",
+          "hp": 90,
+          "ability": "",
+          "attacks": [
+            {
+              "name": "Slash",
+              "energyCost": [
+                "Fire x1",
+                "Colourless x1"
+              ],
+              "damage": 50,
+              "effect": ""
+            }
+          ],
+          "weakness": [
+            "Water x2"
+          ],
+          "retreat": [
+            "Colourless x2"
+          ]
+        },
+        {
+          "name": "Blaziken Ex",
+          "quantity": 1,
+          "imageUrl": "source/images/live/0024-blaziken-ex.png",
+          "stage": "Stage 2",
+          "type": "Fire",
+          "hp": 320,
+          "ability": "Seething Spirit - Once during your turn, you may attach a Basic Energy card from your discard pile to 1 of your Pokémon.",
+          "attacks": [
+            {
+              "name": "Smolder-sault",
+              "energyCost": [
+                "Fire x1",
+                "Colourless x1"
+              ],
+              "damage": 200,
+              "effect": "During your next turn, this Pokémon can't attack."
+            }
+          ],
+          "weakness": [
+            "Water x2"
+          ],
+          "retreat": [
+            "Colourless x2"
+          ]
+        }
+      ]
     }
   ]
 }
