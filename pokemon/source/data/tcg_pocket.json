@@ -318,6 +318,196 @@
           "additionalInfo": "You may play only 1 Supporter card during your turn."
         }
       ]
+    },
+    {
+      "name": "Fire (Pocket)",
+      "cards": [
+        {
+          "name": "Moltres ex",
+          "quantity": 1,
+          "imageUrl": "source/images/pocket/deluxe-pack-ex-0146-moltres-ex.png",
+          "stage": "Basic",
+          "type": "Fire",
+          "hp": 140,
+          "ability": "",
+          "attacks": [
+            {
+              "name": "Inferno Dance",
+              "energyCost": [
+                "Fire x1"
+              ],
+              "damage": 0,
+              "effect": "Flip 3 coins. Take an amount of Fire Energy from your Energy Zone equal to the number of heads and attach it to your Benched Fire Pokémon in any way you like."
+            },
+            {
+              "name": "Heat Blast",
+              "energyCost": [
+                "Fire x1",
+                "Colourless x2"
+              ],
+              "damage": 70,
+              "effect": ""
+            }
+          ],
+          "weakness": [
+            "Lightning +20"
+          ],
+          "retreat": [
+            "Colourless x2"
+          ]
+        },
+        {
+          "name": "Charmander",
+          "quantity": 1,
+          "imageUrl": "source/images/pocket/deluxe-pack-ex-0004-charmander.png",
+          "stage": "Basic",
+          "type": "Fire",
+          "hp": 60,
+          "ability": "",
+          "attacks": [
+            {
+              "name": "Ember",
+              "energyCost": [
+                "Fire x1"
+              ],
+              "damage": 30,
+              "effect": "Discard a Fire Energy from this Pokémon."
+            }
+          ],
+          "weakness": [
+            "Water +20"
+          ],
+          "retreat": [
+            "Colourless x1"
+          ]
+        },
+        {
+          "name": "Charmander",
+          "quantity": 1,
+          "imageUrl": "source/images/pocket/genetic-apex-0004-charmander.png",
+          "stage": "Basic",
+          "type": "Fire",
+          "hp": 60,
+          "ability": "",
+          "attacks": [
+            {
+              "name": "Ember",
+              "energyCost": [
+                "Fire x1"
+              ],
+              "damage": 30,
+              "effect": "Discard a Fire Energy from this Pokémon."
+            }
+          ],
+          "weakness": [
+            "Water +20"
+          ],
+          "retreat": [
+            "Colourless x1"
+          ]
+        },
+        {
+          "name": "Charmeleon",
+          "quantity": 1,
+          "imageUrl": "source/images/pocket/dual-fusion-0005-charmeleon.png",
+          "stage": "Stage 1",
+          "type": "Fire",
+          "hp": 80,
+          "ability": "",
+          "attacks": [
+            {
+              "name": "Flame Tail",
+              "energyCost": [
+                "Fire x2"
+              ],
+              "damage": 50,
+              "effect": ""
+            }
+          ],
+          "weakness": [
+            "Water +20"
+          ],
+          "retreat": [
+            "Colourless x1"
+          ]
+        },
+        {
+          "name": "Charizard",
+          "quantity": 1,
+          "imageUrl": "source/images/pocket/dual-fusion-0006-charizard.png",
+          "stage": "Stage 2",
+          "type": "Fire",
+          "hp": 150,
+          "ability": "Flame Aura - Whenever you attach a Fire Energy from your Energy Zone to this Pokémon, do 30 damage to your opponent's Active Pokémon.",
+          "attacks": [
+            {
+              "name": "Fire Wing",
+              "energyCost": [
+                "Fire x2",
+                "Colourless x1"
+              ],
+              "damage": 90,
+              "effect": ""
+            }
+          ],
+          "weakness": [
+            "Water +20"
+          ],
+          "retreat": [
+            "Colourless x3"
+          ]
+        },
+        {
+          "name": "Reshiram",
+          "quantity": 1,
+          "imageUrl": "source/images/pocket/fantastical-parade-0643-reshiram.png",
+          "stage": "Basic",
+          "type": "Fire",
+          "hp": 120,
+          "ability": "",
+          "attacks": [
+            {
+              "name": "Blue Flare",
+              "energyCost": [
+                "Fire x3"
+              ],
+              "damage": 110,
+              "effect": "Discard 2 Fire Energy from this Pokémon."
+            }
+          ],
+          "weakness": [
+            "Water +20"
+          ],
+          "retreat": [
+            "Colourless x2"
+          ]
+        },
+        {
+          "name": "Team Rocket's Magmar",
+          "quantity": 1,
+          "imageUrl": "source/images/pocket/team-rockets-ambition-0126-team-rockets-magmar.png",
+          "stage": "Basic",
+          "type": "Fire",
+          "hp": 70,
+          "ability": "",
+          "attacks": [
+            {
+              "name": "Derisive Roasting",
+              "energyCost": [
+                "Colourless x1"
+              ],
+              "damage": 10,
+              "effect": "This attack does 50 more damage for each Special Condition affecting your opponent's Active Pokémon."
+            }
+          ],
+          "weakness": [
+            "Water +20"
+          ],
+          "retreat": [
+            "Colourless x2"
+          ]
+        }
+      ]
     }
   ]
 }
