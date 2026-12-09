@@ -8,13 +8,14 @@
         "basic",
         "insect",
         "bolt",
-        "quake"
+        "quake",
+        "jet"
       ],
       "party": [
         {
           "species": "Samurott",
           "nickname": "",
-          "level": 38,
+          "level": 39,
           "moves": [
             "Slash",
             "Razor Shell",
@@ -25,44 +26,44 @@
         {
           "species": "Simisear",
           "nickname": "",
-          "level": 35,
+          "level": 41,
           "moves": [
             "Flame Wheel",
             "Bite",
-            "Incinerate",
+            "Crunch",
             "Fire Blast"
           ]
         },
         {
           "species": "Gyarados",
           "nickname": "",
-          "level": 37,
+          "level": 40,
           "moves": [
             "Iron Head",
             "Crunch",
-            "Aqua Tail",
+            "Hydro Pump",
             "Water Pulse"
           ]
         },
         {
           "species": "Houndoom",
           "nickname": "",
-          "level": 36,
+          "level": 43,
           "moves": [
             "Dark Pulse",
             "Fire Fang",
             "Bite",
-            "Rock Smash"
+            "Flame Charge"
           ]
         },
         {
-          "species": "Herdier",
+          "species": "Stoutland",
           "nickname": "",
-          "level": 31,
+          "level": 32,
           "moves": [
             "Rock Smash",
             "Bite",
-            "Retaliate",
+            "Surf",
             "Crunch"
           ]
         },
