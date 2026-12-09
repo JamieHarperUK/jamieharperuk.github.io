@@ -7,13 +7,14 @@
         "trio",
         "basic",
         "insect",
-        "bolt"
+        "bolt",
+        "quake"
       ],
       "party": [
         {
           "species": "Dewott",
           "nickname": "",
-          "level": 35,
+          "level": 36,
           "moves": [
             "Slash",
             "Razor Shell",
@@ -35,7 +36,7 @@
         {
           "species": "Gyarados",
           "nickname": "",
-          "level": 35,
+          "level": 37,
           "moves": [
             "Iron Head",
             "Crunch",
@@ -46,7 +47,7 @@
         {
           "species": "Houndoom",
           "nickname": "",
-          "level": 35,
+          "level": 36,
           "moves": [
             "Dark Pulse",
             "Fire Fang",
