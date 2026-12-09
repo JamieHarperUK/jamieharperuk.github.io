@@ -9,7 +9,8 @@
         "insect",
         "bolt",
         "quake",
-        "jet"
+        "jet",
+        "freeze"
       ],
       "party": [
         {
@@ -26,7 +27,7 @@
         {
           "species": "Simisear",
           "nickname": "",
-          "level": 41,
+          "level": 45,
           "moves": [
             "Flame Wheel",
             "Bite",
@@ -37,7 +38,7 @@
         {
           "species": "Gyarados",
           "nickname": "",
-          "level": 40,
+          "level": 43,
           "moves": [
             "Iron Head",
             "Crunch",
@@ -48,18 +49,18 @@
         {
           "species": "Houndoom",
           "nickname": "",
-          "level": 43,
+          "level": 46,
           "moves": [
             "Dark Pulse",
             "Fire Fang",
             "Bite",
-            "Flame Charge"
+            "Flamethrower"
           ]
         },
         {
           "species": "Stoutland",
           "nickname": "",
-          "level": 32,
+          "level": 33,
           "moves": [
             "Rock Smash",
             "Bite",
