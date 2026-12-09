@@ -506,6 +506,154 @@
           "retreat": [
             "Colourless x2"
           ]
+        },
+        {
+          "name": "Team Rocket's Houndour",
+          "quantity": 1,
+          "imageUrl": "source/images/pocket/team-rockets-ambition-0228-team-rockets-houndour.png",
+          "stage": "Basic",
+          "type": "Fire",
+          "hp": 60,
+          "ability": "",
+          "attacks": [
+            {
+              "name": "Live Coal",
+              "energyCost": [
+                "Fire x1"
+              ],
+              "damage": 20,
+              "effect": ""
+            }
+          ],
+          "weakness": [
+            "Water +20"
+          ],
+          "retreat": [
+            "Colourless x1"
+          ]
+        },
+        {
+          "name": "Team Rocket's Houndoom",
+          "quantity": 1,
+          "imageUrl": "source/images/pocket/team-rockets-ambition-0229-team-rockets-houndoom.png",
+          "stage": "Stage 1",
+          "type": "Fire",
+          "hp": 90,
+          "ability": "",
+          "attacks": [
+            {
+              "name": "Toxfire Fang",
+              "energyCost": [
+                "Fire x1"
+              ],
+              "damage": 20,
+              "effect": "Your opponent's Active Pokémon is now Poisoned and Burned."
+            }
+          ],
+          "weakness": [
+            "Water +20"
+          ],
+          "retreat": [
+            "Colourless x1"
+          ]
+        },
+        {
+          "name": "Salandit",
+          "quantity": 1,
+          "imageUrl": "source/images/pocket/dual-fusion-0757-salandit.png",
+          "stage": "Basic",
+          "type": "Fire",
+          "hp": 50,
+          "ability": "",
+          "attacks": [
+            {
+              "name": "Flare",
+              "energyCost": [
+                "Fire x1"
+              ],
+              "damage": 30,
+              "effect": ""
+            }
+          ],
+          "weakness": [
+            "Water +20"
+          ],
+          "retreat": [
+            "Colourless x1"
+          ]
+        },
+        {
+          "name": "Salazzle",
+          "quantity": 1,
+          "imageUrl": "source/images/pocket/dual-fusion-0758-salazzle.png",
+          "stage": "Stage 1",
+          "type": "Fire",
+          "hp": 90,
+          "ability": "",
+          "attacks": [
+            {
+              "name": "Heat Blast",
+              "energyCost": [
+                "Fire x2"
+              ],
+              "damage": 70,
+              "effect": ""
+            }
+          ],
+          "weakness": [
+            "Water +20"
+          ],
+          "retreat": [
+            "Colourless x1"
+          ]
+        },
+        {
+          "name": "Poké Ball",
+          "quantity": 2,
+          "imageUrl": "source/images/pocket/promo-a-poke-ball.png",
+          "type": "Item",
+          "effect": "Put a random Basic Pokémon from your deck into your hand.",
+          "additionalInfo": "You may play any number of Item cards during your turn."
+        },
+        {
+          "name": "Max Repel",
+          "quantity": 1,
+          "imageUrl": "source/images/pocket/dual-fusion-max-repel.png",
+          "type": "Item",
+          "effect": "Switch out your opponent's Active Stage 2 Pokémon to the Bench. (Your opponent chooses the new Active Pokémon.)",
+          "additionalInfo": "You may play any number of Item cards during your turn."
+        },
+        {
+          "name": "Lucky Ice Pop",
+          "quantity": 1,
+          "imageUrl": "source/images/pocket/fantastical-parade-lucky-ice-pop.png",
+          "type": "Item",
+          "effect": "Heal 20 damage from your Active Pokémon. If you healed any damage in this way, flip a coin. If heads, put this Lucky Ice Pop into your hand instead of the discard pile.",
+          "additionalInfo": "You may play any number of Item cards during your turn."
+        },
+        {
+          "name": "Sweet Honey",
+          "quantity": 2,
+          "imageUrl": "source/images/pocket/dual-fusion-sweet-honey.png",
+          "type": "Item",
+          "effect": "Choose 1 of your Pokémon, and then flip a coin until you get tails. For each heads, heal 20 damage from that Pokémon.",
+          "additionalInfo": "You may play any number of Item cards during your turn."
+        },
+        {
+          "name": "Professor's Research",
+          "quantity": 2,
+          "imageUrl": "source/images/pocket/promo-a-professors-research.png",
+          "type": "Supporter",
+          "effect": "Draw 2 cards.",
+          "additionalInfo": "You may play only 1 Supporter card during your turn."
+        },
+        {
+          "name": "Copycat",
+          "quantity": 1,
+          "imageUrl": "source/images/pocket/mega-rising-copycat.png",
+          "type": "Supporter",
+          "effect": "Shuffle your hand into your deck. Draw a card for each card in your opponent's hand.",
+          "additionalInfo": "You may play only 1 Supporter card during your turn."
         }
       ]
     }
