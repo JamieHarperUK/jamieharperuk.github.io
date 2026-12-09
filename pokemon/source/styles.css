@@ -82,7 +82,7 @@ h1, h2, h3, p { margin-top: 0; }
 .section-heading { display: flex; justify-content: space-between; align-items: end; gap: 30px; margin-bottom: 30px; }
 .section-heading h2, .hall-content h2 { margin: 12px 0 0; font: 500 clamp(29px, 4vw, 42px)/1.1 "Space Grotesk", sans-serif; letter-spacing: -0.055em; }
 .section-heading > p { max-width: 270px; margin: 0 0 4px; color: #9da8b9; font-size: 12px; line-height: 1.7; }
-.format-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 15px; }
+.format-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 15px; }
 .format-card { --accent: var(--mint); min-height: 284px; position: relative; overflow: hidden; padding: 22px 22px 17px; border: 1px solid var(--line); border-radius: 5px; background: linear-gradient(145deg, rgba(255,255,255,0.038), transparent 54%), var(--panel); }
 .format-card::after { content: ""; position: absolute; right: -57px; top: 60px; width: 150px; height: 150px; border: 1px solid color-mix(in srgb, var(--accent) 18%, transparent); border-radius: 50%; box-shadow: 0 0 0 18px color-mix(in srgb, var(--accent) 3%, transparent), 0 0 0 36px color-mix(in srgb, var(--accent) 2%, transparent); pointer-events: none; }
 .format-card.live { --accent: var(--blue); }
