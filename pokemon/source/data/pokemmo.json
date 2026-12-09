@@ -14,7 +14,7 @@
         {
           "species": "Samurott",
           "nickname": "",
-          "level": 36,
+          "level": 38,
           "moves": [
             "Slash",
             "Razor Shell",
@@ -67,14 +67,14 @@
           ]
         },
         {
-          "species": "Gurdurr",
+          "species": "Tranquill",
           "nickname": "",
-          "level": 30,
+          "level": 22,
           "moves": [
-            "Low Kick",
-            "Slam",
-            "Wake-Up Slap",
-            "Rock Slide"
+            "Gust",
+            "Air Cutter",
+            "Fly",
+            "Quick Attack"
           ]
         }
       ],
