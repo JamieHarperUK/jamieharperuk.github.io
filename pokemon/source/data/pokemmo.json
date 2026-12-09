@@ -1,3 +1,83 @@
 {
-  "regions": []
+  "regions": [
+    {
+      "regionKey": "black_and_white",
+      "name": "Unova",
+      "badges": [
+        "trio",
+        "basic",
+        "insect",
+        "bolt"
+      ],
+      "party": [
+        {
+          "species": "Dewott",
+          "nickname": "",
+          "level": 35,
+          "moves": [
+            "Slash",
+            "Razor Shell",
+            "Water Gun",
+            "Cut"
+          ]
+        },
+        {
+          "species": "Simisear",
+          "nickname": "",
+          "level": 35,
+          "moves": [
+            "Flame Wheel",
+            "Bite",
+            "Incinerate",
+            "Fire Blast"
+          ]
+        },
+        {
+          "species": "Gyarados",
+          "nickname": "",
+          "level": 35,
+          "moves": [
+            "Iron Head",
+            "Crunch",
+            "Aqua Tail",
+            "Water Pulse"
+          ]
+        },
+        {
+          "species": "Houndoom",
+          "nickname": "",
+          "level": 35,
+          "moves": [
+            "Dark Pulse",
+            "Fire Fang",
+            "Bite",
+            "Rock Smash"
+          ]
+        },
+        {
+          "species": "Herdier",
+          "nickname": "",
+          "level": 31,
+          "moves": [
+            "Rock Smash",
+            "Bite",
+            "Retaliate",
+            "Crunch"
+          ]
+        },
+        {
+          "species": "Gurdurr",
+          "nickname": "",
+          "level": 30,
+          "moves": [
+            "Low Kick",
+            "Slam",
+            "Wake-Up Slap",
+            "Rock Slide"
+          ]
+        }
+      ],
+      "tournaments": []
+    }
+  ]
 }
