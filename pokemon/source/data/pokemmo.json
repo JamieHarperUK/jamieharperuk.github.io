@@ -10,13 +10,14 @@
         "bolt",
         "quake",
         "jet",
-        "freeze"
+        "freeze",
+        "legend"
       ],
       "party": [
         {
           "species": "Samurott",
           "nickname": "",
-          "level": 44,
+          "level": 45,
           "moves": [
             "Slash",
             "Razor Shell",
@@ -38,12 +39,12 @@
         {
           "species": "Gyarados",
           "nickname": "",
-          "level": 44,
+          "level": 46,
           "moves": [
-            "Iron Head",
+            "Dragon Rush",
             "Crunch",
             "Hydro Pump",
-            "Water Pulse"
+            "Dragon Pulse"
           ]
         },
         {
