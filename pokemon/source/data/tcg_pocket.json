@@ -1,160 +1,160 @@
 {
-    "metadata": {
-        "username": "JHUK",
-        "id": "9062-9749-1082-7235",
-        "level": {
-            "level": 22,
-            "experience": "65 / 750"
-        },
-        "ranked": {
-            "ladder": "Season C1",
-            "league": "Great Ball",
-            "stage": "Rank 3",
-            "points": 367
-        }
+  "metadata": {
+    "username": "JHUK",
+    "id": "9062-9749-1082-7235",
+    "level": {
+      "level": 22,
+      "experience": "95 / 750"
     },
-    "decks": [
+    "ranked": {
+      "ladder": "Season C1",
+      "league": "Great Ball",
+      "stage": "Rank 4",
+      "points": 396
+    }
+  },
+  "decks": [
+    {
+      "name": "Darkness (Pocket)",
+      "cards": [
         {
-            "name": "Darkness (Pocket)",
-            "cards": [
-                {
-                    "cardId": "library-pocket-d265abce5d502d96",
-                    "quantity": 1
-                },
-                {
-                    "cardId": "library-pocket-11290745ff752a67",
-                    "quantity": 1
-                },
-                {
-                    "cardId": "library-pocket-0486ca7c74569cc0",
-                    "quantity": 1
-                },
-                {
-                    "cardId": "library-pocket-eca185af1e7afdab",
-                    "quantity": 1
-                },
-                {
-                    "cardId": "library-pocket-26c4ab860b54be36",
-                    "quantity": 1
-                },
-                {
-                    "cardId": "library-pocket-6987ae5b3e58d71a",
-                    "quantity": 1
-                },
-                {
-                    "cardId": "library-pocket-d2a8accc01a1caee",
-                    "quantity": 1
-                },
-                {
-                    "cardId": "library-pocket-2fd96c6252d01949",
-                    "quantity": 1
-                },
-                {
-                    "cardId": "library-pocket-1c2aec13d01c8383",
-                    "quantity": 2
-                },
-                {
-                    "cardId": "library-pocket-b3d4e201f3335428",
-                    "quantity": 2
-                },
-                {
-                    "cardId": "library-pocket-801cb74d5b0d52dd",
-                    "quantity": 1
-                },
-                {
-                    "cardId": "library-pocket-d172eae8c55074d9",
-                    "quantity": 2
-                },
-                {
-                    "cardId": "library-pocket-fa73cd66174157d7",
-                    "quantity": 1
-                },
-                {
-                    "cardId": "library-pocket-ec00e3485f97c03e",
-                    "quantity": 1
-                },
-                {
-                    "cardId": "library-pocket-4695fda163779906",
-                    "quantity": 2
-                },
-                {
-                    "cardId": "library-pocket-379502a6c64b9c68",
-                    "quantity": 1
-                }
-            ]
+          "cardId": "library-pocket-d265abce5d502d96",
+          "quantity": 1
         },
         {
-            "name": "Fire (Pocket)",
-            "cards": [
-                {
-                    "cardId": "library-pocket-30311b41bfd938b7",
-                    "quantity": 1
-                },
-                {
-                    "cardId": "library-pocket-7ca4a1ff409e1ed3",
-                    "quantity": 1
-                },
-                {
-                    "cardId": "library-pocket-ab45dc72b20f6aed",
-                    "quantity": 1
-                },
-                {
-                    "cardId": "library-pocket-23878fd2827595c9",
-                    "quantity": 1
-                },
-                {
-                    "cardId": "library-pocket-72a967ba18b65fe4",
-                    "quantity": 1
-                },
-                {
-                    "cardId": "library-pocket-9b967110b3bad68a",
-                    "quantity": 1
-                },
-                {
-                    "cardId": "library-pocket-727f63c565b29384",
-                    "quantity": 1
-                },
-                {
-                    "cardId": "library-pocket-324b844a1552818f",
-                    "quantity": 1
-                },
-                {
-                    "cardId": "library-pocket-28ad914d719ea4dd",
-                    "quantity": 1
-                },
-                {
-                    "cardId": "library-pocket-4add626e5e97a6d4",
-                    "quantity": 1
-                },
-                {
-                    "cardId": "library-pocket-3fc569987dd8fc0b",
-                    "quantity": 1
-                },
-                {
-                    "cardId": "library-pocket-d172eae8c55074d9",
-                    "quantity": 2
-                },
-                {
-                    "cardId": "library-pocket-074258780f0dad04",
-                    "quantity": 1
-                },
-                {
-                    "cardId": "library-pocket-25977a986d8b7aa5",
-                    "quantity": 1
-                },
-                {
-                    "cardId": "library-pocket-939e7849ae40b710",
-                    "quantity": 2
-                },
-                {
-                    "cardId": "library-pocket-09c72f3b7ba1c532",
-                    "quantity": 2
-                },
-                {
-                    "cardId": "library-pocket-198e684eecafc3d6",
-                    "quantity": 1
-                }
-            ]
+          "cardId": "library-pocket-11290745ff752a67",
+          "quantity": 1
+        },
+        {
+          "cardId": "library-pocket-0486ca7c74569cc0",
+          "quantity": 1
+        },
+        {
+          "cardId": "library-pocket-eca185af1e7afdab",
+          "quantity": 1
+        },
+        {
+          "cardId": "library-pocket-26c4ab860b54be36",
+          "quantity": 1
+        },
+        {
+          "cardId": "library-pocket-6987ae5b3e58d71a",
+          "quantity": 1
+        },
+        {
+          "cardId": "library-pocket-d2a8accc01a1caee",
+          "quantity": 1
+        },
+        {
+          "cardId": "library-pocket-2fd96c6252d01949",
+          "quantity": 1
+        },
+        {
+          "cardId": "library-pocket-1c2aec13d01c8383",
+          "quantity": 2
+        },
+        {
+          "cardId": "library-pocket-b3d4e201f3335428",
+          "quantity": 2
+        },
+        {
+          "cardId": "library-pocket-801cb74d5b0d52dd",
+          "quantity": 1
+        },
+        {
+          "cardId": "library-pocket-d172eae8c55074d9",
+          "quantity": 2
+        },
+        {
+          "cardId": "library-pocket-fa73cd66174157d7",
+          "quantity": 1
+        },
+        {
+          "cardId": "library-pocket-ec00e3485f97c03e",
+          "quantity": 1
+        },
+        {
+          "cardId": "library-pocket-4695fda163779906",
+          "quantity": 2
+        },
+        {
+          "cardId": "library-pocket-379502a6c64b9c68",
+          "quantity": 1
         }
-    ]
+      ]
+    },
+    {
+      "name": "Fire (Pocket)",
+      "cards": [
+        {
+          "cardId": "library-pocket-30311b41bfd938b7",
+          "quantity": 1
+        },
+        {
+          "cardId": "library-pocket-7ca4a1ff409e1ed3",
+          "quantity": 1
+        },
+        {
+          "cardId": "library-pocket-ab45dc72b20f6aed",
+          "quantity": 1
+        },
+        {
+          "cardId": "library-pocket-23878fd2827595c9",
+          "quantity": 1
+        },
+        {
+          "cardId": "library-pocket-72a967ba18b65fe4",
+          "quantity": 1
+        },
+        {
+          "cardId": "library-pocket-9b967110b3bad68a",
+          "quantity": 1
+        },
+        {
+          "cardId": "library-pocket-727f63c565b29384",
+          "quantity": 1
+        },
+        {
+          "cardId": "library-pocket-324b844a1552818f",
+          "quantity": 1
+        },
+        {
+          "cardId": "library-pocket-28ad914d719ea4dd",
+          "quantity": 1
+        },
+        {
+          "cardId": "library-pocket-4add626e5e97a6d4",
+          "quantity": 1
+        },
+        {
+          "cardId": "library-pocket-3fc569987dd8fc0b",
+          "quantity": 1
+        },
+        {
+          "cardId": "library-pocket-d172eae8c55074d9",
+          "quantity": 2
+        },
+        {
+          "cardId": "library-pocket-074258780f0dad04",
+          "quantity": 1
+        },
+        {
+          "cardId": "library-pocket-25977a986d8b7aa5",
+          "quantity": 1
+        },
+        {
+          "cardId": "library-pocket-939e7849ae40b710",
+          "quantity": 2
+        },
+        {
+          "cardId": "library-pocket-09c72f3b7ba1c532",
+          "quantity": 2
+        },
+        {
+          "cardId": "library-pocket-198e684eecafc3d6",
+          "quantity": 1
+        }
+      ]
+    }
+  ]
 }
