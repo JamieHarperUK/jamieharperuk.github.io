@@ -1,7 +1,7 @@
 {
   "metadata": {
     "last_updated": "11-12-2026 03:19 GMT",
-    "card_count": 100
+    "card_count": 109
   },
   "cards": {
     "live": [
@@ -1439,6 +1439,108 @@
     ],
     "pocket": [
       {
+        "name": "Darkrai Ex",
+        "imageUrl": "source/images/pocket/deluxe-pack-ex-0491-darkrai-ex.png",
+        "stage": "Basic",
+        "type": "Darkness",
+        "hp": 140,
+        "ability": "Nightmare Aura - Whenever you attach a Darkness Energy from your Energy Zone to this Pokémon, do 20 damage to your opponent's Active Pokémon.",
+        "attacks": [
+          {
+            "name": "Dark Prism",
+            "energyCost": [
+              "Darkness x2",
+              "Colourless x1"
+            ],
+            "damage": 80,
+            "effect": ""
+          }
+        ],
+        "weakness": [
+          "Leaf +20"
+        ],
+        "retreat": [
+          "Colourless x2"
+        ],
+        "id": "library-pocket-0486ca7c74569cc0"
+      },
+      {
+        "name": "Mega Absol Ex",
+        "imageUrl": "source/images/pocket/mega-rising-0359-mega-absol-ex.png",
+        "stage": "Basic",
+        "type": "Darkness",
+        "hp": 170,
+        "ability": "",
+        "attacks": [
+          {
+            "name": "Darkness Claw",
+            "energyCost": [
+              "Darkness x2"
+            ],
+            "damage": 80,
+            "effect": "Your opponent reveals their hand. Choose a Supporter card you find there and discard it."
+          }
+        ],
+        "weakness": [
+          "Leaf +20"
+        ],
+        "retreat": [
+          "Colourless x1"
+        ],
+        "id": "card-mxiq0reg-kttmsj5r"
+      },
+      {
+        "name": "Mega Sableye Ex",
+        "imageUrl": "source/images/pocket/everyday-wonders-0302-mega-sableye-ex.png",
+        "stage": "Basic",
+        "type": "Darkness",
+        "hp": 170,
+        "ability": "",
+        "attacks": [
+          {
+            "name": "Cursed Jewel",
+            "energyCost": [
+              "Darkness x1",
+              "Colourless x1"
+            ],
+            "damage": 80,
+            "effect": "During your opponent's next turn, if this Pokémon is damaged by an attack, do 40 damage to the Attacking Pokémon."
+          }
+        ],
+        "weakness": [
+          "Leaf +20"
+        ],
+        "retreat": [
+          "Colourless x1"
+        ],
+        "id": "card-mxiq6zmm-bbnfmbw0"
+      },
+      {
+        "name": "Seviper",
+        "imageUrl": "source/images/pocket/dual-fusion-0336-seviper.png",
+        "stage": "Basic",
+        "type": "Darkness",
+        "hp": 80,
+        "ability": "",
+        "attacks": [
+          {
+            "name": "Venomous Fang",
+            "energyCost": [
+              "Darkness x2"
+            ],
+            "damage": 40,
+            "effect": "Your opponent's Active Pokémon is now Poisoned."
+          }
+        ],
+        "weakness": [
+          "Fighting +20"
+        ],
+        "retreat": [
+          "Colourless x1"
+        ],
+        "id": "card-mxipwms8-610kacuj"
+      },
+      {
         "name": "Ekans",
         "imageUrl": "source/images/pocket/genetic-apex-0023-ekans.png",
         "stage": "Basic",
@@ -1488,32 +1590,6 @@
           "Colourless x2"
         ],
         "id": "library-pocket-11290745ff752a67"
-      },
-      {
-        "name": "Darkrai Ex",
-        "imageUrl": "source/images/pocket/deluxe-pack-ex-0491-darkrai-ex.png",
-        "stage": "Basic",
-        "type": "Darkness",
-        "hp": 140,
-        "ability": "Nightmare Aura - Whenever you attach a Darkness Energy from your Energy Zone to this Pokémon, do 20 damage to your opponent's Active Pokémon.",
-        "attacks": [
-          {
-            "name": "Dark Prism",
-            "energyCost": [
-              "Darkness x2",
-              "Colourless x1"
-            ],
-            "damage": 80,
-            "effect": ""
-          }
-        ],
-        "weakness": [
-          "Leaf +20"
-        ],
-        "retreat": [
-          "Colourless x2"
-        ],
-        "id": "library-pocket-0486ca7c74569cc0"
       },
       {
         "name": "Koffing",
@@ -1689,6 +1765,106 @@
           "Colourless x1"
         ],
         "id": "library-pocket-b3d4e201f3335428"
+      },
+      {
+        "name": "Team Rocket's Koffing",
+        "imageUrl": "source/images/pocket/team-rockets-ambition-0109-team-rockets-koffing.png",
+        "stage": "Basic",
+        "type": "Darkness",
+        "hp": 60,
+        "ability": "",
+        "attacks": [
+          {
+            "name": "Reverse Thrust",
+            "energyCost": [
+              "Darkness x1"
+            ],
+            "damage": 10,
+            "effect": "Switch this Pokémon with 1 of your Benched Pokémon."
+          }
+        ],
+        "weakness": [
+          "Fighting +20"
+        ],
+        "retreat": [
+          "Colourless x1"
+        ],
+        "id": "card-mxiqbor6-l4tt8zec"
+      },
+      {
+        "name": "Team Rocket's Weezing Ex",
+        "imageUrl": "source/images/pocket/team-rockets-ambition-0110-team-rockets-weezing-ex.png",
+        "stage": "Stage 1",
+        "type": "Darkness",
+        "hp": 140,
+        "ability": "Boiler Smog - Once during your turn, when you play this Pokémon from your hand to evolve 1 of your Pokémon, you may make your opponent's Active Pokémon Poisoned and Burned.",
+        "attacks": [
+          {
+            "name": "Confusion Gas",
+            "energyCost": [
+              "Darkness x2"
+            ],
+            "damage": 60,
+            "effect": "Your opponent's Active Pokémon is now Confused."
+          }
+        ],
+        "weakness": [
+          "Fighting +20"
+        ],
+        "retreat": [
+          "Colourless x2"
+        ],
+        "id": "card-mxiqj5gq-hyccpsk9"
+      },
+      {
+        "name": "Team Rocket's Kecleon",
+        "imageUrl": "source/images/pocket/team-rockets-ambition-0352-team-rockets-kecleon.png",
+        "stage": "Basic",
+        "type": "Colorless",
+        "hp": 70,
+        "ability": "Spy Ops - Once during your turn, you may look at a random card from your opponent's hand.",
+        "attacks": [
+          {
+            "name": "Hit and Hide",
+            "energyCost": [
+              "Colourless x2"
+            ],
+            "damage": 40,
+            "effect": "Flip a coin. If heads, during your opponent's next turn, prevent all damage from - and effects of - attacks done to this Pokémon."
+          }
+        ],
+        "weakness": [
+          "Fighting +20"
+        ],
+        "retreat": [
+          "Colourless x1"
+        ],
+        "id": "card-mxiqt4gj-ag4m1rip"
+      },
+      {
+        "name": "Team Rocket's Furfrou",
+        "imageUrl": "source/images/pocket/team-rockets-ambition-0676-team-rockets-furfrou.png",
+        "stage": "Basic",
+        "type": "Colorless",
+        "hp": 70,
+        "ability": "Fur Coat - This Pokémon takes -20 damage from attacks.",
+        "attacks": [
+          {
+            "name": "Continuous Steps",
+            "energyCost": [
+              "Colourless x1"
+            ],
+            "damage": 30,
+            "effect": "Flip a coin until you get tails. This attack does 30 damage for each heads."
+          }
+        ],
+        "weakness": [
+          "Fighting +20"
+        ],
+        "retreat": [
+          "Colourless x1"
+        ],
+        "id": "card-mxir06ao-hor8cues"
       },
       {
         "name": "Moltres ex",
@@ -1976,6 +2152,38 @@
         "id": "library-pocket-3fc569987dd8fc0b"
       },
       {
+        "name": "Copycat",
+        "imageUrl": "source/images/pocket/mega-rising-copycat.png",
+        "type": "Supporter",
+        "effect": "Shuffle your hand into you deck. Draw a card for each card in your opponent's hand.",
+        "additionalInfo": "You may play only 1 Supporter card during your turn.",
+        "id": "library-pocket-379502a6c64b9c68"
+      },
+      {
+        "name": "Professors Research",
+        "imageUrl": "source/images/pocket/promo-a-professors-research.png",
+        "type": "Supporter",
+        "effect": "Draw 2 cards.",
+        "additionalInfo": "You may play only 1 Supporter card during your turn.",
+        "id": "library-pocket-4695fda163779906"
+      },
+      {
+        "name": "Cyrus",
+        "imageUrl": "source/images/pocket/space-time-smackdown-cyrus.png",
+        "type": "Supporter",
+        "effect": "Switch in 1 of your opponent's Benched Pokémon that has damage on it to the Active Spot.",
+        "additionalInfo": "You may play only 1 Supporter card during your turn.",
+        "id": "card-mxirbll6-mc8b7ez3"
+      },
+      {
+        "name": "Rocky Helmet",
+        "imageUrl": "source/images/pocket/space-time-smackdown-rocky-helmet.png",
+        "type": "Pokémon Tool",
+        "effect": "If the Pokémon this card is attached to is in the Active Spot and is damaged by an attack from your opponent's Pokémon, do 20 damage to the Attacking Pokémon.",
+        "additionalInfo": "",
+        "id": "card-mxir73da-ylxv1zfp"
+      },
+      {
         "name": "Poké Ball",
         "imageUrl": "source/images/pocket/promo-a-poke-ball.png",
         "type": "Item",
@@ -2022,22 +2230,6 @@
         "effect": "Choose 1 of your Pokémon, and then flip a coin until you get tails. For each heads, heal 20 damage from that Pokémon.",
         "additionalInfo": "You may play any number of Item cards during your turn.",
         "id": "library-pocket-939e7849ae40b710"
-      },
-      {
-        "name": "Copycat",
-        "imageUrl": "source/images/pocket/mega-rising-copycat.png",
-        "type": "Supporter",
-        "effect": "Shuffle your hand into you deck. Draw a card for each card in your opponent's hand.",
-        "additionalInfo": "You may play only 1 Supporter card during your turn.",
-        "id": "library-pocket-379502a6c64b9c68"
-      },
-      {
-        "name": "Professors Research",
-        "imageUrl": "source/images/pocket/promo-a-professors-research.png",
-        "type": "Supporter",
-        "effect": "Draw 2 cards.",
-        "additionalInfo": "You may play only 1 Supporter card during your turn.",
-        "id": "library-pocket-4695fda163779906"
       }
     ],
     "play": []
