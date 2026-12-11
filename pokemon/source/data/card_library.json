@@ -2013,22 +2013,6 @@
                 "effect": "Choose 1 of your Pokémon, and then flip a coin until you get tails. For each heads, heal 20 damage from that Pokémon.",
                 "additionalInfo": "You may play any number of Item cards during your turn.",
                 "id": "library-pocket-939e7849ae40b710"
-            },
-            {
-                "name": "Professor's Research",
-                "imageUrl": "source/images/pocket/promo-a-professors-research.png",
-                "type": "Supporter",
-                "effect": "Draw 2 cards.",
-                "additionalInfo": "You may play only 1 Supporter card during your turn.",
-                "id": "library-pocket-09c72f3b7ba1c532"
-            },
-            {
-                "name": "Copycat",
-                "imageUrl": "source/images/pocket/mega-rising-copycat.png",
-                "type": "Supporter",
-                "effect": "Shuffle your hand into your deck. Draw a card for each card in your opponent's hand.",
-                "additionalInfo": "You may play only 1 Supporter card during your turn.",
-                "id": "library-pocket-198e684eecafc3d6"
             }
         ],
         "play": []
