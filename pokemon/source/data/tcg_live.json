@@ -1,393 +1,393 @@
 {
-    "metadata": {
-        "username": "JamieHarperUK",
-        "id": "JamieHarperUK",
-        "level": {
-            "level": 13,
-            "experience": "3350 / 3500"
-        },
-        "ranked": {
-            "ladder": "November 2026 Ladder",
-            "league": "Great League",
-            "stage": "Gardevoir",
-            "points": 231
-        }
+  "metadata": {
+    "username": "JamieHarperUK",
+    "id": "JamieHarperUK",
+    "level": {
+      "level": 13,
+      "experience": "3350 / 3500"
     },
-    "decks": [
+    "ranked": {
+      "ladder": "November 2026 Ladder",
+      "league": "Great League",
+      "stage": "Gardevoir",
+      "points": 231
+    }
+  },
+  "decks": [
+    {
+      "name": "Fighting (Live)",
+      "cards": [
         {
-            "name": "Fighting (Live)",
-            "cards": [
-                {
-                    "cardId": "library-live-2b43bc5225f194df",
-                    "quantity": 14
-                },
-                {
-                    "cardId": "library-live-a9417d0205c20569",
-                    "quantity": 4
-                },
-                {
-                    "cardId": "library-live-2a1e0d89ea2311e0",
-                    "quantity": 1
-                },
-                {
-                    "cardId": "library-live-a9de1fdf0042d180",
-                    "quantity": 1
-                },
-                {
-                    "cardId": "library-live-f620e8a6b5944b5d",
-                    "quantity": 4
-                },
-                {
-                    "cardId": "library-live-f2c8ace233e9fe72",
-                    "quantity": 2
-                },
-                {
-                    "cardId": "library-live-c7525c56aa8bd747",
-                    "quantity": 1
-                },
-                {
-                    "cardId": "library-live-4f81a90706939dcf",
-                    "quantity": 1
-                },
-                {
-                    "cardId": "library-live-931e5f2f350a1d9c",
-                    "quantity": 2
-                },
-                {
-                    "cardId": "library-live-88fed6a144b3b23c",
-                    "quantity": 1
-                },
-                {
-                    "cardId": "library-live-a945118a272d1002",
-                    "quantity": 2
-                },
-                {
-                    "cardId": "library-live-bd39ad483fb8c7e6",
-                    "quantity": 2
-                },
-                {
-                    "cardId": "library-live-88b7c9c3c1ea26d7",
-                    "quantity": 1
-                },
-                {
-                    "cardId": "library-live-4a37829c6d7b85be",
-                    "quantity": 1
-                },
-                {
-                    "cardId": "library-live-90ce7443ba2b3ebe",
-                    "quantity": 1
-                },
-                {
-                    "cardId": "library-live-b6a629772a753780",
-                    "quantity": 1
-                },
-                {
-                    "cardId": "library-live-5fd1b2421c81a0c9",
-                    "quantity": 2
-                },
-                {
-                    "cardId": "library-live-0a07264324573e11",
-                    "quantity": 1
-                },
-                {
-                    "cardId": "library-live-5829b23592919eff",
-                    "quantity": 1
-                },
-                {
-                    "cardId": "library-live-f09a2e211f3e4fc2",
-                    "quantity": 1
-                },
-                {
-                    "cardId": "library-live-801b1aacceb9ce0e",
-                    "quantity": 2
-                },
-                {
-                    "cardId": "library-live-3c2e94e3cee5d01a",
-                    "quantity": 2
-                },
-                {
-                    "cardId": "library-live-181ac4f5142efce4",
-                    "quantity": 1
-                },
-                {
-                    "cardId": "library-live-c5f22466e413f43a",
-                    "quantity": 3
-                },
-                {
-                    "cardId": "library-live-61e21f39d27b92bb",
-                    "quantity": 3
-                },
-                {
-                    "cardId": "library-live-b18d107ebf3e4251",
-                    "quantity": 2
-                },
-                {
-                    "cardId": "library-live-6c81fe3958f200c1",
-                    "quantity": 1
-                },
-                {
-                    "cardId": "library-live-9e516c3855381935",
-                    "quantity": 1
-                },
-                {
-                    "cardId": "library-live-417db6fec34f6217",
-                    "quantity": 1
-                }
-            ]
+          "cardId": "library-live-2b43bc5225f194df",
+          "quantity": 14
         },
         {
-            "name": "Darkness (Live)",
-            "cards": [
-                {
-                    "cardId": "library-live-bf489dde488605e9",
-                    "quantity": 24
-                },
-                {
-                    "cardId": "library-live-4db47c57a3194c63",
-                    "quantity": 1
-                },
-                {
-                    "cardId": "library-live-2a1e0d89ea2311e0",
-                    "quantity": 2
-                },
-                {
-                    "cardId": "library-live-a9de1fdf0042d180",
-                    "quantity": 1
-                },
-                {
-                    "cardId": "library-live-f4eacbb5ca6fe0a6",
-                    "quantity": 2
-                },
-                {
-                    "cardId": "library-live-53832e231d77db51",
-                    "quantity": 2
-                },
-                {
-                    "cardId": "library-live-931e5f2f350a1d9c",
-                    "quantity": 2
-                },
-                {
-                    "cardId": "library-live-b6a629772a753780",
-                    "quantity": 1
-                },
-                {
-                    "cardId": "library-live-88fed6a144b3b23c",
-                    "quantity": 1
-                },
-                {
-                    "cardId": "library-live-a945118a272d1002",
-                    "quantity": 1
-                },
-                {
-                    "cardId": "library-live-bd39ad483fb8c7e6",
-                    "quantity": 2
-                },
-                {
-                    "cardId": "library-live-88b7c9c3c1ea26d7",
-                    "quantity": 1
-                },
-                {
-                    "cardId": "library-live-5fd1b2421c81a0c9",
-                    "quantity": 2
-                },
-                {
-                    "cardId": "library-live-0a07264324573e11",
-                    "quantity": 1
-                },
-                {
-                    "cardId": "library-live-45cdae8c7bfe5a1d",
-                    "quantity": 2
-                },
-                {
-                    "cardId": "library-live-180464116533e8f3",
-                    "quantity": 1
-                },
-                {
-                    "cardId": "library-live-b18e7d7f2a45dfc6",
-                    "quantity": 1
-                },
-                {
-                    "cardId": "library-live-ea1994d1858dcf02",
-                    "quantity": 1
-                },
-                {
-                    "cardId": "library-live-3494b9c90bf92bf0",
-                    "quantity": 1
-                },
-                {
-                    "cardId": "library-live-599cb4eaffe2eda9",
-                    "quantity": 1
-                },
-                {
-                    "cardId": "library-live-24b10310a3945728",
-                    "quantity": 1
-                },
-                {
-                    "cardId": "library-live-03a3f41a8c1b2ba5",
-                    "quantity": 1
-                },
-                {
-                    "cardId": "library-live-0b842b93deeddf09",
-                    "quantity": 1
-                },
-                {
-                    "cardId": "library-live-f8c58f9912fa310c",
-                    "quantity": 1
-                },
-                {
-                    "cardId": "library-live-75871659bb099b23",
-                    "quantity": 1
-                },
-                {
-                    "cardId": "library-live-0453025a2d2bef3a",
-                    "quantity": 1
-                },
-                {
-                    "cardId": "library-live-2f728d63509d949c",
-                    "quantity": 1
-                },
-                {
-                    "cardId": "library-live-7b59a0cca39e858e",
-                    "quantity": 1
-                },
-                {
-                    "cardId": "library-live-4254207c5ab9a183",
-                    "quantity": 1
-                },
-                {
-                    "cardId": "library-live-da2d23c219427162",
-                    "quantity": 1
-                }
-            ]
+          "cardId": "library-live-5829b23592919eff",
+          "quantity": 1
         },
         {
-            "name": "Fire (Live)",
-            "cards": [
-                {
-                    "cardId": "library-live-ed2680653a7cfcbf",
-                    "quantity": 24
-                },
-                {
-                    "cardId": "library-live-64467b1022de6fff",
-                    "quantity": 1
-                },
-                {
-                    "cardId": "library-live-dce82769edb7bad2",
-                    "quantity": 1
-                },
-                {
-                    "cardId": "library-live-d2ef782924c8d9c0",
-                    "quantity": 1
-                },
-                {
-                    "cardId": "library-live-4db47c57a3194c63",
-                    "quantity": 1
-                },
-                {
-                    "cardId": "library-live-a9de1fdf0042d180",
-                    "quantity": 1
-                },
-                {
-                    "cardId": "library-live-f4eacbb5ca6fe0a6",
-                    "quantity": 2
-                },
-                {
-                    "cardId": "library-live-53832e231d77db51",
-                    "quantity": 2
-                },
-                {
-                    "cardId": "library-live-931e5f2f350a1d9c",
-                    "quantity": 2
-                },
-                {
-                    "cardId": "library-live-eab94ddeb915c0d3",
-                    "quantity": 1
-                },
-                {
-                    "cardId": "library-live-a945118a272d1002",
-                    "quantity": 2
-                },
-                {
-                    "cardId": "library-live-bd39ad483fb8c7e6",
-                    "quantity": 2
-                },
-                {
-                    "cardId": "library-live-88b7c9c3c1ea26d7",
-                    "quantity": 1
-                },
-                {
-                    "cardId": "library-live-90ce7443ba2b3ebe",
-                    "quantity": 1
-                },
-                {
-                    "cardId": "library-live-620f06aaf144a280",
-                    "quantity": 1
-                },
-                {
-                    "cardId": "library-live-1b13cdc3cd7aac86",
-                    "quantity": 1
-                },
-                {
-                    "cardId": "library-live-0a07264324573e11",
-                    "quantity": 1
-                },
-                {
-                    "cardId": "library-live-54c06e95453c515f",
-                    "quantity": 1
-                },
-                {
-                    "cardId": "library-live-008ebd9b733fccfe",
-                    "quantity": 1
-                },
-                {
-                    "cardId": "library-live-a07cdc956b193c00",
-                    "quantity": 1
-                },
-                {
-                    "cardId": "library-live-ac1ad4c2dd12d2a1",
-                    "quantity": 1
-                },
-                {
-                    "cardId": "library-live-5f589e50bba83cf7",
-                    "quantity": 1
-                },
-                {
-                    "cardId": "library-live-8679cbe7ef58eff9",
-                    "quantity": 1
-                },
-                {
-                    "cardId": "library-live-b632fcdaa32c8ac5",
-                    "quantity": 1
-                },
-                {
-                    "cardId": "library-live-45fb2acda4cff869",
-                    "quantity": 1
-                },
-                {
-                    "cardId": "library-live-7ccc90b2c37a6b1a",
-                    "quantity": 1
-                },
-                {
-                    "cardId": "library-live-de9f7a33d5143511",
-                    "quantity": 1
-                },
-                {
-                    "cardId": "library-live-8c625cf03ea2f51e",
-                    "quantity": 1
-                },
-                {
-                    "cardId": "library-live-4e999a6076080082",
-                    "quantity": 2
-                },
-                {
-                    "cardId": "library-live-28269edac54a34b8",
-                    "quantity": 1
-                },
-                {
-                    "cardId": "library-live-ef4423502dc61434",
-                    "quantity": 1
-                }
-            ]
+          "cardId": "library-live-f09a2e211f3e4fc2",
+          "quantity": 1
+        },
+        {
+          "cardId": "library-live-b18d107ebf3e4251",
+          "quantity": 2
+        },
+        {
+          "cardId": "library-live-181ac4f5142efce4",
+          "quantity": 1
+        },
+        {
+          "cardId": "library-live-801b1aacceb9ce0e",
+          "quantity": 2
+        },
+        {
+          "cardId": "library-live-3c2e94e3cee5d01a",
+          "quantity": 2
+        },
+        {
+          "cardId": "library-live-9e516c3855381935",
+          "quantity": 1
+        },
+        {
+          "cardId": "library-live-417db6fec34f6217",
+          "quantity": 1
+        },
+        {
+          "cardId": "library-live-c5f22466e413f43a",
+          "quantity": 3
+        },
+        {
+          "cardId": "library-live-61e21f39d27b92bb",
+          "quantity": 3
+        },
+        {
+          "cardId": "library-live-6c81fe3958f200c1",
+          "quantity": 1
+        },
+        {
+          "cardId": "library-live-b6a629772a753780",
+          "quantity": 1
+        },
+        {
+          "cardId": "library-live-90ce7443ba2b3ebe",
+          "quantity": 1
+        },
+        {
+          "cardId": "library-live-931e5f2f350a1d9c",
+          "quantity": 2
+        },
+        {
+          "cardId": "library-live-88fed6a144b3b23c",
+          "quantity": 1
+        },
+        {
+          "cardId": "library-live-a945118a272d1002",
+          "quantity": 2
+        },
+        {
+          "cardId": "library-live-bd39ad483fb8c7e6",
+          "quantity": 2
+        },
+        {
+          "cardId": "library-live-88b7c9c3c1ea26d7",
+          "quantity": 1
+        },
+        {
+          "cardId": "library-live-4a37829c6d7b85be",
+          "quantity": 1
+        },
+        {
+          "cardId": "library-live-4f81a90706939dcf",
+          "quantity": 1
+        },
+        {
+          "cardId": "library-live-5fd1b2421c81a0c9",
+          "quantity": 2
+        },
+        {
+          "cardId": "library-live-0a07264324573e11",
+          "quantity": 1
+        },
+        {
+          "cardId": "library-live-a9417d0205c20569",
+          "quantity": 4
+        },
+        {
+          "cardId": "library-live-2a1e0d89ea2311e0",
+          "quantity": 1
+        },
+        {
+          "cardId": "library-live-a9de1fdf0042d180",
+          "quantity": 1
+        },
+        {
+          "cardId": "library-live-f620e8a6b5944b5d",
+          "quantity": 4
+        },
+        {
+          "cardId": "library-live-f2c8ace233e9fe72",
+          "quantity": 2
+        },
+        {
+          "cardId": "library-live-c7525c56aa8bd747",
+          "quantity": 1
         }
-    ]
+      ]
+    },
+    {
+      "name": "Darkness (Live)",
+      "cards": [
+        {
+          "cardId": "library-live-bf489dde488605e9",
+          "quantity": 24
+        },
+        {
+          "cardId": "library-live-45cdae8c7bfe5a1d",
+          "quantity": 2
+        },
+        {
+          "cardId": "library-live-0453025a2d2bef3a",
+          "quantity": 1
+        },
+        {
+          "cardId": "library-live-03a3f41a8c1b2ba5",
+          "quantity": 1
+        },
+        {
+          "cardId": "library-live-ea1994d1858dcf02",
+          "quantity": 1
+        },
+        {
+          "cardId": "library-live-180464116533e8f3",
+          "quantity": 1
+        },
+        {
+          "cardId": "library-live-b18e7d7f2a45dfc6",
+          "quantity": 1
+        },
+        {
+          "cardId": "library-live-f8c58f9912fa310c",
+          "quantity": 1
+        },
+        {
+          "cardId": "library-live-75871659bb099b23",
+          "quantity": 1
+        },
+        {
+          "cardId": "library-live-4254207c5ab9a183",
+          "quantity": 1
+        },
+        {
+          "cardId": "library-live-da2d23c219427162",
+          "quantity": 1
+        },
+        {
+          "cardId": "library-live-24b10310a3945728",
+          "quantity": 1
+        },
+        {
+          "cardId": "library-live-0b842b93deeddf09",
+          "quantity": 1
+        },
+        {
+          "cardId": "library-live-3494b9c90bf92bf0",
+          "quantity": 1
+        },
+        {
+          "cardId": "library-live-599cb4eaffe2eda9",
+          "quantity": 1
+        },
+        {
+          "cardId": "library-live-2f728d63509d949c",
+          "quantity": 1
+        },
+        {
+          "cardId": "library-live-7b59a0cca39e858e",
+          "quantity": 1
+        },
+        {
+          "cardId": "library-live-931e5f2f350a1d9c",
+          "quantity": 2
+        },
+        {
+          "cardId": "library-live-b6a629772a753780",
+          "quantity": 1
+        },
+        {
+          "cardId": "library-live-88fed6a144b3b23c",
+          "quantity": 1
+        },
+        {
+          "cardId": "library-live-a945118a272d1002",
+          "quantity": 1
+        },
+        {
+          "cardId": "library-live-bd39ad483fb8c7e6",
+          "quantity": 2
+        },
+        {
+          "cardId": "library-live-88b7c9c3c1ea26d7",
+          "quantity": 1
+        },
+        {
+          "cardId": "library-live-5fd1b2421c81a0c9",
+          "quantity": 2
+        },
+        {
+          "cardId": "library-live-0a07264324573e11",
+          "quantity": 1
+        },
+        {
+          "cardId": "library-live-4db47c57a3194c63",
+          "quantity": 1
+        },
+        {
+          "cardId": "library-live-2a1e0d89ea2311e0",
+          "quantity": 2
+        },
+        {
+          "cardId": "library-live-a9de1fdf0042d180",
+          "quantity": 1
+        },
+        {
+          "cardId": "library-live-f4eacbb5ca6fe0a6",
+          "quantity": 2
+        },
+        {
+          "cardId": "library-live-53832e231d77db51",
+          "quantity": 2
+        }
+      ]
+    },
+    {
+      "name": "Fire (Live)",
+      "cards": [
+        {
+          "cardId": "library-live-ed2680653a7cfcbf",
+          "quantity": 24
+        },
+        {
+          "cardId": "library-live-7ccc90b2c37a6b1a",
+          "quantity": 1
+        },
+        {
+          "cardId": "library-live-8679cbe7ef58eff9",
+          "quantity": 1
+        },
+        {
+          "cardId": "library-live-b632fcdaa32c8ac5",
+          "quantity": 1
+        },
+        {
+          "cardId": "library-live-ac1ad4c2dd12d2a1",
+          "quantity": 1
+        },
+        {
+          "cardId": "library-live-5f589e50bba83cf7",
+          "quantity": 1
+        },
+        {
+          "cardId": "library-live-de9f7a33d5143511",
+          "quantity": 1
+        },
+        {
+          "cardId": "library-live-8c625cf03ea2f51e",
+          "quantity": 1
+        },
+        {
+          "cardId": "library-live-008ebd9b733fccfe",
+          "quantity": 1
+        },
+        {
+          "cardId": "library-live-a07cdc956b193c00",
+          "quantity": 1
+        },
+        {
+          "cardId": "library-live-4e999a6076080082",
+          "quantity": 2
+        },
+        {
+          "cardId": "library-live-28269edac54a34b8",
+          "quantity": 1
+        },
+        {
+          "cardId": "library-live-ef4423502dc61434",
+          "quantity": 1
+        },
+        {
+          "cardId": "library-live-45fb2acda4cff869",
+          "quantity": 1
+        },
+        {
+          "cardId": "library-live-931e5f2f350a1d9c",
+          "quantity": 2
+        },
+        {
+          "cardId": "library-live-eab94ddeb915c0d3",
+          "quantity": 1
+        },
+        {
+          "cardId": "library-live-a945118a272d1002",
+          "quantity": 2
+        },
+        {
+          "cardId": "library-live-bd39ad483fb8c7e6",
+          "quantity": 2
+        },
+        {
+          "cardId": "library-live-88b7c9c3c1ea26d7",
+          "quantity": 1
+        },
+        {
+          "cardId": "library-live-90ce7443ba2b3ebe",
+          "quantity": 1
+        },
+        {
+          "cardId": "library-live-620f06aaf144a280",
+          "quantity": 1
+        },
+        {
+          "cardId": "library-live-1b13cdc3cd7aac86",
+          "quantity": 1
+        },
+        {
+          "cardId": "library-live-54c06e95453c515f",
+          "quantity": 1
+        },
+        {
+          "cardId": "library-live-0a07264324573e11",
+          "quantity": 1
+        },
+        {
+          "cardId": "library-live-64467b1022de6fff",
+          "quantity": 1
+        },
+        {
+          "cardId": "library-live-dce82769edb7bad2",
+          "quantity": 1
+        },
+        {
+          "cardId": "library-live-d2ef782924c8d9c0",
+          "quantity": 1
+        },
+        {
+          "cardId": "library-live-4db47c57a3194c63",
+          "quantity": 1
+        },
+        {
+          "cardId": "library-live-a9de1fdf0042d180",
+          "quantity": 1
+        },
+        {
+          "cardId": "library-live-f4eacbb5ca6fe0a6",
+          "quantity": 2
+        },
+        {
+          "cardId": "library-live-53832e231d77db51",
+          "quantity": 2
+        }
+      ]
+    }
+  ]
 }
