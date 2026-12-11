@@ -18,15 +18,15 @@
       "name": "Darkness (Pocket)",
       "cards": [
         {
+          "cardId": "library-pocket-0486ca7c74569cc0",
+          "quantity": 1
+        },
+        {
           "cardId": "library-pocket-d265abce5d502d96",
           "quantity": 1
         },
         {
           "cardId": "library-pocket-11290745ff752a67",
-          "quantity": 1
-        },
-        {
-          "cardId": "library-pocket-0486ca7c74569cc0",
           "quantity": 1
         },
         {
@@ -58,6 +58,14 @@
           "quantity": 2
         },
         {
+          "cardId": "library-pocket-379502a6c64b9c68",
+          "quantity": 1
+        },
+        {
+          "cardId": "library-pocket-4695fda163779906",
+          "quantity": 2
+        },
+        {
           "cardId": "library-pocket-801cb74d5b0d52dd",
           "quantity": 1
         },
@@ -71,14 +79,6 @@
         },
         {
           "cardId": "library-pocket-ec00e3485f97c03e",
-          "quantity": 1
-        },
-        {
-          "cardId": "library-pocket-4695fda163779906",
-          "quantity": 2
-        },
-        {
-          "cardId": "library-pocket-379502a6c64b9c68",
           "quantity": 1
         }
       ]
@@ -131,6 +131,14 @@
           "quantity": 1
         },
         {
+          "cardId": "library-pocket-4695fda163779906",
+          "quantity": 2
+        },
+        {
+          "cardId": "library-pocket-379502a6c64b9c68",
+          "quantity": 1
+        },
+        {
           "cardId": "library-pocket-d172eae8c55074d9",
           "quantity": 2
         },
@@ -145,14 +153,6 @@
         {
           "cardId": "library-pocket-939e7849ae40b710",
           "quantity": 2
-        },
-        {
-          "cardId": "library-pocket-4695fda163779906",
-          "quantity": 2
-        },
-        {
-          "cardId": "library-pocket-379502a6c64b9c68",
-          "quantity": 1
         }
       ]
     }
