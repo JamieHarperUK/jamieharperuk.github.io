@@ -22,7 +22,7 @@
             .manager-button, .manager-select, .manager-input, .manager-textarea { color: var(--paper); border: 1px solid rgba(235, 241, 252, 0.19); border-radius: 3px; background: #121823; }
             .manager-button { padding: 10px 14px; cursor: pointer; font-size: 11px; font-weight: 700; }
             .manager-button:hover:not(:disabled) { border-color: var(--mint); }
-            .manager-button:disabled { opacity: 0.5; cursor: wait; }
+            .manager-button:disabled { opacity: 0.5; cursor: default; }
             .manager-button.primary { background: var(--mint); color: #132018; border-color: var(--mint); }
             .manager-button.danger { color: #ffb1b1; }
             .manager-button.quiet { color: #c3ccda; background: transparent; }
@@ -112,6 +112,11 @@
             .draft-card strong { display: block; font-size: 10px; }
             .draft-card small { color: #929eaf; font-size: 9px; }
             .draft-card .manager-button { padding: 6px 8px; }
+            .draft-card.is-dragging, .library-card-row.is-dragging { opacity: 0.45; }
+            .draft-card.is-drop-target, .library-card-row.is-drop-target { border-color: var(--mint); box-shadow: 0 0 0 1px rgba(250,177,1,0.2); }
+            .drag-handle { padding: 6px 8px; cursor: grab; color: var(--mint); }
+            .drag-handle:active { cursor: grabbing; }
+            .drag-handle:disabled { cursor: default; }
             .card-library-tabs { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 12px; }
             .card-library-tabs button[aria-selected="true"] { border-color: var(--mint); color: var(--mint); background: rgba(250,177,1,0.08); }
             .card-library-list, .card-picker-list { display: grid; gap: 8px; }
@@ -690,7 +695,8 @@
                     libraryFormat: "live",
                     libraryViewFormat: "live",
                     cardMode: "library",
-                    cardLibraryCache: null
+                    cardLibraryCache: null,
+                    draggedItem: null
                 };
                 const knownCardFields = new Set([
                     "id", "name", "quantity", "imageUrl", "stage", "type", "hp", "ability",
@@ -770,6 +776,19 @@
                     button.textContent = text;
                     button.dataset.action = action;
                     button.dataset.index = String(index);
+                    return button;
+                }
+
+                function makeDragHandle(type, index, label, count) {
+                    const button = document.createElement("button");
+                    button.type = "button";
+                    button.className = "manager-button drag-handle";
+                    button.textContent = "↕";
+                    button.draggable = true;
+                    button.dataset.sortHandle = type;
+                    button.dataset.sortIndex = String(index);
+                    button.setAttribute("aria-label", "Reorder " + label + ", position " + (index + 1) + " of " + count);
+                    button.title = "Drag to reorder, or use the up and down arrow keys";
                     return button;
                 }
 
@@ -943,6 +962,106 @@
                     };
                 }
 
+                function sortableItems(type) {
+                    return type === "library"
+                        ? currentLibraryCards()
+                        : state.draftDeck && Array.isArray(state.draftDeck.cards) ? state.draftDeck.cards : [];
+                }
+
+                function renderSortableList(type) {
+                    if (type === "library") {
+                        renderCardLibrary();
+                        updateDirtyState();
+                    } else {
+                        renderDraftCards();
+                    }
+                }
+
+                function reorderSortableItem(type, fromIndex, toIndex) {
+                    const items = sortableItems(type);
+                    if (!Number.isInteger(fromIndex) || !Number.isInteger(toIndex) ||
+                        fromIndex < 0 || fromIndex >= items.length || toIndex < 0 || toIndex >= items.length ||
+                        fromIndex === toIndex) return false;
+                    const item = items.splice(fromIndex, 1)[0];
+                    items.splice(toIndex, 0, item);
+                    renderSortableList(type);
+                    return true;
+                }
+
+                function bindSortableList(container, type, rowSelector) {
+                    function getRow(target) {
+                        return target instanceof Element ? target.closest(rowSelector) : null;
+                    }
+
+                    function clearDragStyles() {
+                        container.querySelectorAll(rowSelector).forEach(row =>
+                            row.classList.remove("is-dragging", "is-drop-target"));
+                    }
+
+                    container.addEventListener("dragstart", event => {
+                        const handle = event.target instanceof Element
+                            ? event.target.closest("[data-sort-handle]")
+                            : null;
+                        if (!handle || handle.dataset.sortHandle !== type) return;
+                        const row = getRow(handle);
+                        if (!row) return;
+                        state.draggedItem = { type, fromIndex: Number(row.dataset.sortIndex) };
+                        row.classList.add("is-dragging");
+                        if (event.dataTransfer) {
+                            event.dataTransfer.effectAllowed = "move";
+                            event.dataTransfer.setData("text/plain", type + ":" + state.draggedItem.fromIndex);
+                        }
+                    });
+
+                    container.addEventListener("dragover", event => {
+                        if (!state.draggedItem || state.draggedItem.type !== type) return;
+                        event.preventDefault();
+                        if (event.dataTransfer) event.dataTransfer.dropEffect = "move";
+                        const row = getRow(event.target);
+                        container.querySelectorAll(rowSelector).forEach(item =>
+                            item.classList.toggle("is-drop-target", item === row));
+                    });
+
+                    container.addEventListener("drop", event => {
+                        if (!state.draggedItem || state.draggedItem.type !== type) return;
+                        event.preventDefault();
+                        const draggedItem = state.draggedItem;
+                        const row = getRow(event.target);
+                        let destination = row ? Number(row.dataset.sortIndex) : sortableItems(type).length;
+                        if (row && event.clientY > row.getBoundingClientRect().top + row.getBoundingClientRect().height / 2) {
+                            destination += 1;
+                        }
+                        if (draggedItem.fromIndex < destination) destination -= 1;
+                        const lastIndex = sortableItems(type).length - 1;
+                        destination = Math.max(0, Math.min(destination, lastIndex));
+                        state.draggedItem = null;
+                        clearDragStyles();
+                        reorderSortableItem(type, draggedItem.fromIndex, destination);
+                    });
+
+                    container.addEventListener("dragend", () => {
+                        state.draggedItem = null;
+                        clearDragStyles();
+                    });
+
+                    container.addEventListener("keydown", event => {
+                        const handle = event.target instanceof Element
+                            ? event.target.closest("[data-sort-handle]")
+                            : null;
+                        if (!handle || handle.dataset.sortHandle !== type ||
+                            (event.key !== "ArrowUp" && event.key !== "ArrowDown")) return;
+                        event.preventDefault();
+                        const fromIndex = Number(handle.dataset.sortIndex);
+                        const toIndex = fromIndex + (event.key === "ArrowUp" ? -1 : 1);
+                        if (reorderSortableItem(type, fromIndex, toIndex)) {
+                            const nextHandle = container.querySelector(
+                                '[data-sort-handle="' + type + '"][data-sort-index="' + toIndex + '"]'
+                            );
+                            if (nextHandle) nextHandle.focus();
+                        }
+                    });
+                }
+
                 function renderCardLibrary() {
                     document.querySelectorAll("[data-library-tab]").forEach(button => {
                         const selected = button.dataset.libraryTab === state.libraryFormat;
@@ -960,11 +1079,13 @@
                     cards.forEach((card, index) => {
                         const row = document.createElement("article");
                         row.className = "library-card-row";
+                        row.dataset.sortIndex = String(index);
                         const imageUrl = formatCardImage(card, state.libraryFormat);
                         const image = imageUrl ? document.createElement("img") : document.createElement("span");
                         if (imageUrl) {
                             image.src = imageUrl;
                             image.alt = "";
+                            image.draggable = false;
                         } else {
                             image.className = "library-card-placeholder";
                             image.textContent = "NO ART";
@@ -978,6 +1099,7 @@
                         const actions = document.createElement("div");
                         actions.className = "library-card-actions";
                         actions.append(
+                            makeDragHandle("library", index, card.name || "Untitled card", cards.length),
                             makeButton("View", "", "view-library-card", index),
                             makeButton("Edit", "", "edit-library-card", index),
                             makeButton("Remove", "danger", "delete-library-card", index)
@@ -2003,6 +2125,7 @@
                     state.draftDeck.cards.forEach((card, index) => {
                         const row = document.createElement("div");
                         row.className = "draft-card";
+                        row.dataset.sortIndex = String(index);
                         const resolved = resolveDeckCard(card, state.currentFile.key);
                         const imageUrl = safeLocalImage(resolved.imageUrl, state.currentFile.key);
                         let image;
@@ -2010,6 +2133,7 @@
                             image = document.createElement("img");
                             image.src = imageUrl;
                             image.alt = card.name || "Card artwork";
+                            image.draggable = false;
                         } else {
                             image = document.createElement("span");
                             image.className = "draft-card-placeholder";
@@ -2033,7 +2157,11 @@
                         quantity.value = String(cardQuantity(card));
                         quantity.setAttribute("aria-label", "Quantity for " + (resolved.name || "deck card"));
                         quantity.dataset.quantityIndex = String(index);
-                        actions.append(quantity, makeButton("×", "danger", "delete-card", index));
+                        actions.append(
+                            makeDragHandle("deck", index, resolved.name || "Untitled card", state.draftDeck.cards.length),
+                            quantity,
+                            makeButton("×", "danger", "delete-card", index)
+                        );
                         row.append(image, text, actions);
                         els.draftCards.append(row);
                     });
@@ -2471,6 +2599,7 @@
                     renderCardLibrary();
                 });
                 els.cardLibraryList.addEventListener("click", handleLibraryListClick);
+                bindSortableList(els.cardLibraryList, "library", ".library-card-row[data-sort-index]");
                 els.managerLibraryView.addEventListener("click", handleManagerLibraryViewClick);
                 els.cardPickerList.addEventListener("click", event => {
                     try {
@@ -2569,6 +2698,7 @@
                 });
                 document.getElementById("draft-card-list").addEventListener("click", handleDraftCardClick);
                 document.getElementById("draft-card-list").addEventListener("change", handleDraftCardChange);
+                bindSortableList(els.draftCards, "deck", ".draft-card[data-sort-index]");
                 document.getElementById("deck-list").addEventListener("click", handleDeckListClick);
                 document.getElementById("event-list").addEventListener("click", handleEventListClick);
                 document.getElementById("hall-list").addEventListener("click", handleEventListClick);
