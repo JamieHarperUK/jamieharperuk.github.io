@@ -1,7 +1,7 @@
 {
   "metadata": {
     "last_updated": "11-12-2026 03:19 GMT",
-    "card_count": 102
+    "card_count": 100
   },
   "cards": {
     "live": [
@@ -11,142 +11,6 @@
         "type": "Fighting",
         "effect": "",
         "id": "library-live-2b43bc5225f194df"
-      },
-      {
-        "name": "Fighting Gong",
-        "imageUrl": "source/images/live/training-item-fighting-gong.png",
-        "type": "Item",
-        "effect": "Search your deck for a Basic Fighting Energy card or Basic Fighting Pokémon, reveal it, and put it into your hand. Then, shuffle your deck.",
-        "additionalInfo": "You may play any number of Item cards during your turn.",
-        "id": "library-live-a9417d0205c20569"
-      },
-      {
-        "name": "Night Stretcher",
-        "imageUrl": "source/images/live/trainer-item-night-stretcher.png",
-        "type": "Item",
-        "effect": "Put a Pokémon or Basic Energy card from your discard pile into your hand.",
-        "additionalInfo": "You may play any number of Item cards during your turn.",
-        "id": "library-live-2a1e0d89ea2311e0"
-      },
-      {
-        "name": "Poké Pad",
-        "imageUrl": "source/images/live/trainer-item-poke-pad.png",
-        "type": "Item",
-        "effect": "Search your deck for a Pokémon that doesn't have a Rule Box, reveal it, and put it into your hand. Then, shuffle your deck. (Pokémon ex, Pokémon V, etc. have Rule Boxes.)",
-        "additionalInfo": "You may play any number of Item cards during your turn.",
-        "id": "library-live-a9de1fdf0042d180"
-      },
-      {
-        "name": "Premium Power Pro",
-        "imageUrl": "source/images/live/trainer-item-premium-power-pro.png",
-        "type": "Item",
-        "effect": "During this turn, attacks used by your Fighting Pokémon do 30 more damage to your opponent's Active Pokémon (before applying Weakness and Resistance).",
-        "additionalInfo": "You may play any number of Item cards during your turn.",
-        "id": "library-live-f620e8a6b5944b5d"
-      },
-      {
-        "name": "Switch",
-        "imageUrl": "source/images/live/trainer-item-switch.png",
-        "type": "Item",
-        "effect": "Switch your Active Pokémon with 1 of your Benched Pokémon.",
-        "additionalInfo": "You may play any number of Item cards during your turn.",
-        "id": "library-live-f2c8ace233e9fe72"
-      },
-      {
-        "name": "Ultra Ball",
-        "imageUrl": "source/images/live/trainer-item-ultra-ball.png",
-        "type": "Item",
-        "effect": "You can use this card only if you discard 2 other cards from your hand.\n\nSearch your deck for a Pokémon, reveal it, and put it into your hand. Then, shuffle your deck.",
-        "additionalInfo": "You may play any number of Item cards during your turn.",
-        "id": "library-live-c7525c56aa8bd747"
-      },
-      {
-        "name": "Gravity Mountain",
-        "imageUrl": "source/images/live/trainer-stadium-gravity-mountain.png",
-        "type": "Stadium",
-        "effect": "Each Stage 2 Pokémon in play (both yours and your opponent's) gets -30 HP.",
-        "additionalInfo": "You may play only 1 Stadium card during your turn. Put it next to the Active Spot, and discard it if another Stadium comes into play. A Stadium with the same name can't be played.",
-        "id": "library-live-4f81a90706939dcf"
-      },
-      {
-        "name": "Boss's Orders",
-        "imageUrl": "source/images/live/trainer-supporter-boss-orders.png",
-        "type": "Supporter",
-        "effect": "Switch in 1 of your opponent's Benched Pokémon to the Active Spot.",
-        "additionalInfo": "You may play only 1 Supporter card during your turn.",
-        "id": "library-live-931e5f2f350a1d9c"
-      },
-      {
-        "name": "Hilda",
-        "imageUrl": "source/images/live/trainer-supporter-hilda.png",
-        "type": "Supporter",
-        "effect": "Search your deck for an Evolution Pokémon and an Energy card, reveal them, and put them into your hand. Then, shuffle your deck.",
-        "additionalInfo": "You may play only 1 Supporter card during your turn.",
-        "id": "library-live-88fed6a144b3b23c"
-      },
-      {
-        "name": "Judge",
-        "imageUrl": "source/images/live/trainer-supporter-judge.png",
-        "type": "Supporter",
-        "effect": "Each player shuffles their hand into their deck and draws 4 cards.",
-        "additionalInfo": "You may play only 1 Supporter card during your turn.",
-        "id": "library-live-a945118a272d1002"
-      },
-      {
-        "name": "Lillie's Determination",
-        "imageUrl": "source/images/live/trainer-supporter-lillies-determination.png",
-        "type": "Supporter",
-        "effect": "Shuffle your hand into your deck. Then draw 6 cards. If you have exactly 6 Prize cards remaining, draw 8 cards instead.",
-        "additionalInfo": "You may play only 1 Supporter card during your turn.",
-        "id": "library-live-bd39ad483fb8c7e6"
-      },
-      {
-        "name": "Salvatore",
-        "imageUrl": "source/images/live/trainer-supporter-salvatore.png",
-        "type": "Supporter",
-        "effect": "Search your deck for a card that has no Abilities and evolves from 1 of your Pokémon, and put it onto that Pokémon to evolve it. Then, shuffle your deck. You can use this card on a Pokémon you put down when you were setting up to play or on a Pokémon that was put into play this turn.",
-        "additionalInfo": "You may play only 1 Supporter card during your turn.",
-        "id": "library-live-88b7c9c3c1ea26d7"
-      },
-      {
-        "name": "Tarragon",
-        "imageUrl": "source/images/live/trainer-supporter-tarragon.png",
-        "type": "Supporter",
-        "effect": "Put up to 4 in any combination of Fighting Pokémon and Basic Fighting Energy cards from your discard pile into your hand.",
-        "additionalInfo": "You may play only 1 Supporter card during your turn.",
-        "id": "library-live-4a37829c6d7b85be"
-      },
-      {
-        "name": "Team Rocket's Petrel",
-        "imageUrl": "source/images/live/trainer-supporter-team-rockets-petrel.png",
-        "type": "Supporter",
-        "effect": "Search your deck for a Trainer card, reveal it, and put it into your hand. Then, shuffle your deck.",
-        "additionalInfo": "You may play only 1 Supporter card during your turn.",
-        "id": "library-live-90ce7443ba2b3ebe"
-      },
-      {
-        "name": "Crispin",
-        "imageUrl": "source/images/live/trainer-supporter-crispin.png",
-        "type": "Supporter",
-        "effect": "Search your deck for up to 2 Basic Energy cards of different types, reveal them, and put 1 of them into your hand. Attach the other to 1 of your Pokémon. Then, shuffle your deck.",
-        "additionalInfo": "You may play only 1 Supporter card during your turn.",
-        "id": "library-live-b6a629772a753780"
-      },
-      {
-        "name": "Air Balloon",
-        "imageUrl": "source/images/live/trainer-pokemon-tool-air-balloon.png",
-        "type": "Pokémon Tool",
-        "effect": "The Retreat Cost of the Pokémon this card is attached to is 2 less.",
-        "additionalInfo": "You may attach any number of Pokémon Tools to your Pokémon during this turn. You may attach only 1 Pokémon Tool to each Pokémon, and it stays attached.",
-        "id": "library-live-5fd1b2421c81a0c9"
-      },
-      {
-        "name": "Maximum Belt",
-        "imageUrl": "source/images/live/trainer-pokemon-tool-maximum-belt.png",
-        "type": "Pokémon Tool",
-        "effect": "Attacks used by the Pokémon this card is attached to do 50 more damage to your opponent's Active Pokémon ex (before applying Weakness and Resistance).",
-        "additionalInfo": "You may attach any number of Pokémon Tools to your Pokémon during this turn. You may attach only 1 Pokémon Tool to each Pokémon, and it stays attached.",
-        "id": "library-live-0a07264324573e11"
       },
       {
         "name": "Groudon",
@@ -466,30 +330,6 @@
         "id": "library-live-bf489dde488605e9"
       },
       {
-        "name": "Energy Search",
-        "imageUrl": "source/images/live/trainer-item-energy-search.png",
-        "type": "Item",
-        "effect": "Search your deck for a Basic Energy card, reveal it, and put it into your hand. Then, shuffle your deck.",
-        "additionalInfo": "You may play any number of Item cards during your turn.",
-        "id": "library-live-4db47c57a3194c63"
-      },
-      {
-        "name": "Potion",
-        "imageUrl": "source/images/live/trainer-item-potion.png",
-        "type": "Item",
-        "effect": "Heal 30 damage from 1 of your Pokémon.",
-        "additionalInfo": "You may play any number of Item cards during your turn.",
-        "id": "library-live-f4eacbb5ca6fe0a6"
-      },
-      {
-        "name": "Super Potion",
-        "imageUrl": "source/images/live/trainer-item-super-potion.png",
-        "type": "Item",
-        "effect": "Heal 60 damage from 1 of your Pokémon. If you do, discard an Energy attached to that Pokémon.",
-        "additionalInfo": "You may play any number of Item cards during your turn.",
-        "id": "library-live-53832e231d77db51"
-      },
-      {
         "name": "Absol",
         "imageUrl": "source/images/live/0063-absol.png",
         "stage": "Basic",
@@ -612,6 +452,31 @@
           "Colourless x2"
         ],
         "id": "library-live-ea1994d1858dcf02"
+      },
+      {
+        "name": "Gastly",
+        "imageUrl": "source/images/live/0092-gastly.png",
+        "stage": "Basic",
+        "type": "Darkness",
+        "hp": 70,
+        "ability": "",
+        "attacks": [
+          {
+            "name": "Surprise Attack",
+            "energyCost": [
+              "Darkness x1"
+            ],
+            "damage": 30,
+            "effect": "Flip a coin. If tails, this attack does nothing."
+          }
+        ],
+        "weakness": [
+          "Fighting x2"
+        ],
+        "retreat": [
+          "Colourless x1"
+        ],
+        "id": "card-mxingul6-z1g4b0yu"
       },
       {
         "name": "Haunter",
@@ -975,62 +840,6 @@
         "type": "Fire",
         "effect": "",
         "id": "library-live-ed2680653a7cfcbf"
-      },
-      {
-        "name": "Adventure Lantern",
-        "imageUrl": "source/images/live/trainer-item-adventure-lantern.png",
-        "type": "Item",
-        "effect": "Search your deck for a Basic Fire Energy card and a Basic Lightning Energy card, reveal them, and put them into your hand. Then, shuffle your deck.",
-        "additionalInfo": "You may play any number of Item cards during your turn.",
-        "id": "library-live-64467b1022de6fff"
-      },
-      {
-        "name": "Blowtorch",
-        "imageUrl": "source/images/live/trainer-item-blowtorch.png",
-        "type": "Item",
-        "effect": "You can use this card only if you discard a Basic Fire Energy card from your hand.\n\nDiscard a Pokémon Tool or Special Energy card from 1 of your opponent's Pokémon, or discard a Stadium in play.",
-        "additionalInfo": "You may play any number of Item cards during your turn.",
-        "id": "library-live-dce82769edb7bad2"
-      },
-      {
-        "name": "Buddy-Buddy Poffin",
-        "imageUrl": "source/images/live/trainer-item-buddy-buddy-poffin.png",
-        "type": "Item",
-        "effect": "Search your deck for up to 2 Basic Pokémon with 70 HP or less and put them onto your Bench. Then, shuffle your deck.",
-        "additionalInfo": "You may play any number of Item cards during your turn.",
-        "id": "library-live-d2ef782924c8d9c0"
-      },
-      {
-        "name": "Brock's Scouting",
-        "imageUrl": "source/images/live/trainer-supporter-brocks-scouting.png",
-        "type": "Supporter",
-        "effect": "Search your deck for up to 2 Basic Pokémon or 1 Evolution Pokémon, reveal them, and put them into your hand. Then, shuffle your deck.",
-        "additionalInfo": "You may play only 1 Supporter card during your turn.",
-        "id": "library-live-eab94ddeb915c0d3"
-      },
-      {
-        "name": "Wally's Compassion",
-        "imageUrl": "source/images/live/trainer-supporter-wallys-compassion.png",
-        "type": "Supporter",
-        "effect": "Heal all damage from 1 of your Mega Evolution Pokémon ex. If you healed any damage in this way, put all Energy attached to that Pokémon into your hand.",
-        "additionalInfo": "You may play only 1 Supporter card during your turn.",
-        "id": "library-live-620f06aaf144a280"
-      },
-      {
-        "name": "Brave Bangle",
-        "imageUrl": "source/images/live/trainer-pokemon-tool-brave-bangle.png",
-        "type": "Pokémon Tool",
-        "effect": "If the Pokémon this card is attached to doesn't have a Rule Box, the attacks it uses do 30 more damage to your opponent's Active Pokémon ex (before applying Weakness and Resistance).\n\n(Pokémon ex, Pokémon V, etc. have Rule Boxes.)",
-        "additionalInfo": "You may attach any number of Pokémon Tools to your Pokémon during this turn. You may attach only 1 Pokémon Tool to each Pokémon, and it stays attached.",
-        "id": "library-live-1b13cdc3cd7aac86"
-      },
-      {
-        "name": "Powerglass",
-        "imageUrl": "source/images/live/trainer-pokemon-tool-powerglass.png",
-        "type": "Pokémon Tool",
-        "effect": "At the end of your turn (after your attack), if the Pokémon this card is attached to is in the Active Spot, you may attach a Basic Energy card from your discard pile to it.",
-        "additionalInfo": "You may attach any number of Pokémon Tools to your Pokémon during this turn. You may attach only 1 Pokémon Tool to each Pokémon, and it stays attached.",
-        "id": "library-live-54c06e95453c515f"
       },
       {
         "name": "Chimchar",
@@ -1410,6 +1219,222 @@
           "Colourless x2"
         ],
         "id": "library-live-ef4423502dc61434"
+      },
+      {
+        "name": "Boss's Orders",
+        "imageUrl": "source/images/live/trainer-supporter-boss-orders.png",
+        "type": "Supporter",
+        "effect": "Switch in 1 of your opponent's Benched Pokémon to the Active Spot.",
+        "additionalInfo": "You may play only 1 Supporter card during your turn.",
+        "id": "library-live-931e5f2f350a1d9c"
+      },
+      {
+        "name": "Hilda",
+        "imageUrl": "source/images/live/trainer-supporter-hilda.png",
+        "type": "Supporter",
+        "effect": "Search your deck for an Evolution Pokémon and an Energy card, reveal them, and put them into your hand. Then, shuffle your deck.",
+        "additionalInfo": "You may play only 1 Supporter card during your turn.",
+        "id": "library-live-88fed6a144b3b23c"
+      },
+      {
+        "name": "Judge",
+        "imageUrl": "source/images/live/trainer-supporter-judge.png",
+        "type": "Supporter",
+        "effect": "Each player shuffles their hand into their deck and draws 4 cards.",
+        "additionalInfo": "You may play only 1 Supporter card during your turn.",
+        "id": "library-live-a945118a272d1002"
+      },
+      {
+        "name": "Lillie's Determination",
+        "imageUrl": "source/images/live/trainer-supporter-lillies-determination.png",
+        "type": "Supporter",
+        "effect": "Shuffle your hand into your deck. Then draw 6 cards. If you have exactly 6 Prize cards remaining, draw 8 cards instead.",
+        "additionalInfo": "You may play only 1 Supporter card during your turn.",
+        "id": "library-live-bd39ad483fb8c7e6"
+      },
+      {
+        "name": "Salvatore",
+        "imageUrl": "source/images/live/trainer-supporter-salvatore.png",
+        "type": "Supporter",
+        "effect": "Search your deck for a card that has no Abilities and evolves from 1 of your Pokémon, and put it onto that Pokémon to evolve it. Then, shuffle your deck. You can use this card on a Pokémon you put down when you were setting up to play or on a Pokémon that was put into play this turn.",
+        "additionalInfo": "You may play only 1 Supporter card during your turn.",
+        "id": "library-live-88b7c9c3c1ea26d7"
+      },
+      {
+        "name": "Tarragon",
+        "imageUrl": "source/images/live/trainer-supporter-tarragon.png",
+        "type": "Supporter",
+        "effect": "Put up to 4 in any combination of Fighting Pokémon and Basic Fighting Energy cards from your discard pile into your hand.",
+        "additionalInfo": "You may play only 1 Supporter card during your turn.",
+        "id": "library-live-4a37829c6d7b85be"
+      },
+      {
+        "name": "Team Rocket's Petrel",
+        "imageUrl": "source/images/live/trainer-supporter-team-rockets-petrel.png",
+        "type": "Supporter",
+        "effect": "Search your deck for a Trainer card, reveal it, and put it into your hand. Then, shuffle your deck.",
+        "additionalInfo": "You may play only 1 Supporter card during your turn.",
+        "id": "library-live-90ce7443ba2b3ebe"
+      },
+      {
+        "name": "Crispin",
+        "imageUrl": "source/images/live/trainer-supporter-crispin.png",
+        "type": "Supporter",
+        "effect": "Search your deck for up to 2 Basic Energy cards of different types, reveal them, and put 1 of them into your hand. Attach the other to 1 of your Pokémon. Then, shuffle your deck.",
+        "additionalInfo": "You may play only 1 Supporter card during your turn.",
+        "id": "library-live-b6a629772a753780"
+      },
+      {
+        "name": "Brock's Scouting",
+        "imageUrl": "source/images/live/trainer-supporter-brocks-scouting.png",
+        "type": "Supporter",
+        "effect": "Search your deck for up to 2 Basic Pokémon or 1 Evolution Pokémon, reveal them, and put them into your hand. Then, shuffle your deck.",
+        "additionalInfo": "You may play only 1 Supporter card during your turn.",
+        "id": "library-live-eab94ddeb915c0d3"
+      },
+      {
+        "name": "Wally's Compassion",
+        "imageUrl": "source/images/live/trainer-supporter-wallys-compassion.png",
+        "type": "Supporter",
+        "effect": "Heal all damage from 1 of your Mega Evolution Pokémon ex. If you healed any damage in this way, put all Energy attached to that Pokémon into your hand.",
+        "additionalInfo": "You may play only 1 Supporter card during your turn.",
+        "id": "library-live-620f06aaf144a280"
+      },
+      {
+        "name": "Gravity Mountain",
+        "imageUrl": "source/images/live/trainer-stadium-gravity-mountain.png",
+        "type": "Stadium",
+        "effect": "Each Stage 2 Pokémon in play (both yours and your opponent's) gets -30 HP.",
+        "additionalInfo": "You may play only 1 Stadium card during your turn. Put it next to the Active Spot, and discard it if another Stadium comes into play. A Stadium with the same name can't be played.",
+        "id": "library-live-4f81a90706939dcf"
+      },
+      {
+        "name": "Powerglass",
+        "imageUrl": "source/images/live/trainer-pokemon-tool-powerglass.png",
+        "type": "Pokémon Tool",
+        "effect": "At the end of your turn (after your attack), if the Pokémon this card is attached to is in the Active Spot, you may attach a Basic Energy card from your discard pile to it.",
+        "additionalInfo": "You may attach any number of Pokémon Tools to your Pokémon during this turn. You may attach only 1 Pokémon Tool to each Pokémon, and it stays attached.",
+        "id": "library-live-54c06e95453c515f"
+      },
+      {
+        "name": "Brave Bangle",
+        "imageUrl": "source/images/live/trainer-pokemon-tool-brave-bangle.png",
+        "type": "Pokémon Tool",
+        "effect": "If the Pokémon this card is attached to doesn't have a Rule Box, the attacks it uses do 30 more damage to your opponent's Active Pokémon ex (before applying Weakness and Resistance).\n\n(Pokémon ex, Pokémon V, etc. have Rule Boxes.)",
+        "additionalInfo": "You may attach any number of Pokémon Tools to your Pokémon during this turn. You may attach only 1 Pokémon Tool to each Pokémon, and it stays attached.",
+        "id": "library-live-1b13cdc3cd7aac86"
+      },
+      {
+        "name": "Air Balloon",
+        "imageUrl": "source/images/live/trainer-pokemon-tool-air-balloon.png",
+        "type": "Pokémon Tool",
+        "effect": "The Retreat Cost of the Pokémon this card is attached to is 2 less.",
+        "additionalInfo": "You may attach any number of Pokémon Tools to your Pokémon during this turn. You may attach only 1 Pokémon Tool to each Pokémon, and it stays attached.",
+        "id": "library-live-5fd1b2421c81a0c9"
+      },
+      {
+        "name": "Maximum Belt",
+        "imageUrl": "source/images/live/trainer-pokemon-tool-maximum-belt.png",
+        "type": "Pokémon Tool",
+        "effect": "Attacks used by the Pokémon this card is attached to do 50 more damage to your opponent's Active Pokémon ex (before applying Weakness and Resistance).",
+        "additionalInfo": "You may attach any number of Pokémon Tools to your Pokémon during this turn. You may attach only 1 Pokémon Tool to each Pokémon, and it stays attached.",
+        "id": "library-live-0a07264324573e11"
+      },
+      {
+        "name": "Fighting Gong",
+        "imageUrl": "source/images/live/training-item-fighting-gong.png",
+        "type": "Item",
+        "effect": "Search your deck for a Basic Fighting Energy card or Basic Fighting Pokémon, reveal it, and put it into your hand. Then, shuffle your deck.",
+        "additionalInfo": "You may play any number of Item cards during your turn.",
+        "id": "library-live-a9417d0205c20569"
+      },
+      {
+        "name": "Premium Power Pro",
+        "imageUrl": "source/images/live/trainer-item-premium-power-pro.png",
+        "type": "Item",
+        "effect": "During this turn, attacks used by your Fighting Pokémon do 30 more damage to your opponent's Active Pokémon (before applying Weakness and Resistance).",
+        "additionalInfo": "You may play any number of Item cards during your turn.",
+        "id": "library-live-f620e8a6b5944b5d"
+      },
+      {
+        "name": "Buddy-Buddy Poffin",
+        "imageUrl": "source/images/live/trainer-item-buddy-buddy-poffin.png",
+        "type": "Item",
+        "effect": "Search your deck for up to 2 Basic Pokémon with 70 HP or less and put them onto your Bench. Then, shuffle your deck.",
+        "additionalInfo": "You may play any number of Item cards during your turn.",
+        "id": "library-live-d2ef782924c8d9c0"
+      },
+      {
+        "name": "Blowtorch",
+        "imageUrl": "source/images/live/trainer-item-blowtorch.png",
+        "type": "Item",
+        "effect": "You can use this card only if you discard a Basic Fire Energy card from your hand.\n\nDiscard a Pokémon Tool or Special Energy card from 1 of your opponent's Pokémon, or discard a Stadium in play.",
+        "additionalInfo": "You may play any number of Item cards during your turn.",
+        "id": "library-live-dce82769edb7bad2"
+      },
+      {
+        "name": "Adventure Lantern",
+        "imageUrl": "source/images/live/trainer-item-adventure-lantern.png",
+        "type": "Item",
+        "effect": "Search your deck for a Basic Fire Energy card and a Basic Lightning Energy card, reveal them, and put them into your hand. Then, shuffle your deck.",
+        "additionalInfo": "You may play any number of Item cards during your turn.",
+        "id": "library-live-64467b1022de6fff"
+      },
+      {
+        "name": "Energy Search",
+        "imageUrl": "source/images/live/trainer-item-energy-search.png",
+        "type": "Item",
+        "effect": "Search your deck for a Basic Energy card, reveal it, and put it into your hand. Then, shuffle your deck.",
+        "additionalInfo": "You may play any number of Item cards during your turn.",
+        "id": "library-live-4db47c57a3194c63"
+      },
+      {
+        "name": "Potion",
+        "imageUrl": "source/images/live/trainer-item-potion.png",
+        "type": "Item",
+        "effect": "Heal 30 damage from 1 of your Pokémon.",
+        "additionalInfo": "You may play any number of Item cards during your turn.",
+        "id": "library-live-f4eacbb5ca6fe0a6"
+      },
+      {
+        "name": "Super Potion",
+        "imageUrl": "source/images/live/trainer-item-super-potion.png",
+        "type": "Item",
+        "effect": "Heal 60 damage from 1 of your Pokémon. If you do, discard an Energy attached to that Pokémon.",
+        "additionalInfo": "You may play any number of Item cards during your turn.",
+        "id": "library-live-53832e231d77db51"
+      },
+      {
+        "name": "Night Stretcher",
+        "imageUrl": "source/images/live/trainer-item-night-stretcher.png",
+        "type": "Item",
+        "effect": "Put a Pokémon or Basic Energy card from your discard pile into your hand.",
+        "additionalInfo": "You may play any number of Item cards during your turn.",
+        "id": "library-live-2a1e0d89ea2311e0"
+      },
+      {
+        "name": "Poké Pad",
+        "imageUrl": "source/images/live/trainer-item-poke-pad.png",
+        "type": "Item",
+        "effect": "Search your deck for a Pokémon that doesn't have a Rule Box, reveal it, and put it into your hand. Then, shuffle your deck. (Pokémon ex, Pokémon V, etc. have Rule Boxes.)",
+        "additionalInfo": "You may play any number of Item cards during your turn.",
+        "id": "library-live-a9de1fdf0042d180"
+      },
+      {
+        "name": "Switch",
+        "imageUrl": "source/images/live/trainer-item-switch.png",
+        "type": "Item",
+        "effect": "Switch your Active Pokémon with 1 of your Benched Pokémon.",
+        "additionalInfo": "You may play any number of Item cards during your turn.",
+        "id": "library-live-f2c8ace233e9fe72"
+      },
+      {
+        "name": "Ultra Ball",
+        "imageUrl": "source/images/live/trainer-item-ultra-ball.png",
+        "type": "Item",
+        "effect": "You can use this card only if you discard 2 other cards from your hand.\n\nSearch your deck for a Pokémon, reveal it, and put it into your hand. Then, shuffle your deck.",
+        "additionalInfo": "You may play any number of Item cards during your turn.",
+        "id": "library-live-c7525c56aa8bd747"
       }
     ],
     "pocket": [
