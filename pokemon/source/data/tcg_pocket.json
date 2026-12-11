@@ -155,6 +155,51 @@
           "quantity": 2
         }
       ]
+    },
+    {
+      "name": "Mixed (Pocket)",
+      "cards": [
+        {
+          "cardId": "library-pocket-0486ca7c74569cc0",
+          "quantity": 1
+        },
+        {
+          "cardId": "library-pocket-6987ae5b3e58d71a",
+          "quantity": 1
+        },
+        {
+          "cardId": "library-pocket-d2a8accc01a1caee",
+          "quantity": 1
+        },
+        {
+          "cardId": "library-pocket-2fd96c6252d01949",
+          "quantity": 1
+        },
+        {
+          "cardId": "library-pocket-d172eae8c55074d9",
+          "quantity": 1
+        },
+        {
+          "cardId": "library-pocket-ec00e3485f97c03e",
+          "quantity": 1
+        },
+        {
+          "cardId": "library-pocket-fa73cd66174157d7",
+          "quantity": 1
+        },
+        {
+          "cardId": "library-pocket-939e7849ae40b710",
+          "quantity": 2
+        },
+        {
+          "cardId": "library-pocket-4695fda163779906",
+          "quantity": 1
+        },
+        {
+          "cardId": "library-pocket-379502a6c64b9c68",
+          "quantity": 1
+        }
+      ]
     }
   ]
 }
