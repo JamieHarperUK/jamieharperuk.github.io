@@ -112,6 +112,27 @@
             .draft-card strong { display: block; font-size: 10px; }
             .draft-card small { color: #929eaf; font-size: 9px; }
             .draft-card .manager-button { padding: 6px 8px; }
+            .card-library-tabs { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 12px; }
+            .card-library-tabs button[aria-selected="true"] { border-color: var(--mint); color: var(--mint); background: rgba(250,177,1,0.08); }
+            .card-library-list, .card-picker-list { display: grid; gap: 8px; }
+            .library-card-row { display: grid; grid-template-columns: 52px minmax(0, 1fr) auto; align-items: center; gap: 11px; padding: 9px; border: 1px solid var(--line); border-radius: 3px; background: rgba(255,255,255,0.025); }
+            .library-card-row img, .library-card-placeholder { width: 52px; height: 66px; object-fit: contain; border-radius: 2px; background: #101520; }
+            .library-card-placeholder { display: grid; place-items: center; color: var(--mint); border: 1px solid var(--line); font-size: 9px; }
+            .library-card-row strong { display: block; margin-bottom: 4px; font-size: 11px; }
+            .library-card-row small { color: #929eaf; font-size: 9px; }
+            .library-card-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; }
+            .library-card-actions .manager-button { padding: 7px 9px; }
+            .card-picker-row { display: grid; grid-template-columns: 48px minmax(0, 1fr) 76px auto; align-items: center; gap: 9px; padding: 8px; border: 1px solid var(--line); border-radius: 3px; }
+            .card-picker-row img, .card-picker-row .library-card-placeholder { width: 48px; height: 62px; }
+            .card-picker-row .manager-input { min-width: 0; }
+            .library-card-detail { display: grid; grid-template-columns: minmax(110px, 0.75fr) minmax(0, 1.25fr); gap: 18px; }
+            .library-card-detail > img { width: 100%; max-height: 390px; object-fit: contain; border-radius: 4px; background: #101520; }
+            .library-card-info > p { color: #aab4c3; font-size: 11px; line-height: 1.65; white-space: pre-wrap; }
+            .library-card-info h3 { margin: 15px 0 7px; font: 600 13px "Space Grotesk", sans-serif; }
+            .library-card-info dl { display: grid; grid-template-columns: minmax(90px, auto) 1fr; gap: 7px 12px; font-size: 10px; }
+            .library-card-info dt { color: #929eaf; }
+            .library-card-info dd { margin: 0; color: #e2e7ee; white-space: pre-wrap; }
+            .card-library-view-button { margin-left: auto; }
             @media (max-width: 700px) {
                 .manager-main { padding: 34px 0 60px; }
                 .manager-card, .crm-panel { padding: 16px; }
@@ -123,6 +144,12 @@
                 .crm-deck { grid-template-columns: 48px minmax(0,1fr); }
                 .crm-deck .crm-item-actions { grid-column: 1 / -1; }
                 .crm-deck-art { width: 48px; height: 62px; }
+                .library-card-row { grid-template-columns: 48px minmax(0, 1fr); }
+                .library-card-actions { grid-column: 1 / -1; justify-content: flex-start; }
+                .card-picker-row { grid-template-columns: 42px minmax(0, 1fr) 64px; }
+                .card-picker-row .manager-button { grid-column: 1 / -1; }
+                .library-card-detail { grid-template-columns: 1fr; }
+                .library-card-detail > img { width: min(230px, 75%); max-height: 300px; margin: 0 auto; }
                 .attack-row { grid-template-columns: minmax(0, 1fr) 76px auto; }
                 .attack-row input:nth-child(1) { grid-column: 1; grid-row: 1; }
                 .attack-row input:nth-child(2) { grid-column: 1 / -1; grid-row: 2; }
@@ -157,7 +184,7 @@
                 <section class="manager-intro">
                     <p class="eyebrow"><span class="eyebrow-line"></span> Private publishing tool</p>
                     <h1>Journey studio.</h1>
-                    <p>Manage Pokémon TCG records and PokeMMO regional teams, badges, and tournament results with visual forms.</p>
+                    <p>Manage Pokémon TCG records, reusable format-specific cards, and PokeMMO regional teams with visual forms.</p>
                 </section>
 
                 <section class="manager-card" aria-labelledby="auth-heading">
@@ -226,11 +253,33 @@
                             <div class="crm-panel-head">
                                 <div>
                                     <h2 id="deck-panel-title">Deck lists</h2>
-                                    <span class="manager-muted">Build decks and attach card images from this format's local image library.</span>
+                                    <span class="manager-muted">Build decks with cards from this format's card library.</span>
                                 </div>
-                                <button class="manager-button primary" id="add-deck-button" type="button">Build a deck</button>
+                                <div class="editor-actions">
+                                    <button class="manager-button card-library-view-button" id="view-card-library-button" type="button">View Card Library</button>
+                                    <button class="manager-button primary" id="add-deck-button" type="button">Build a deck</button>
+                                </div>
                             </div>
                             <div class="crm-deck-list" id="deck-list"></div>
+                        </section>
+
+                        <section class="crm-panel manager-hidden" id="card-library-panel" aria-labelledby="card-library-panel-title">
+                            <div class="crm-panel-head">
+                                <div>
+                                    <h2 id="card-library-panel-title">Card library</h2>
+                                    <span class="manager-muted">Manage reusable cards for Live, Pocket, and Play! decks.</span>
+                                </div>
+                                <div class="editor-actions">
+                                    <button class="manager-button" id="view-manager-library-button" type="button">View Card Library</button>
+                                    <button class="manager-button primary" id="add-library-card-button" type="button">Add card</button>
+                                </div>
+                            </div>
+                            <div class="card-library-tabs" role="tablist" aria-label="Card library format">
+                                <button class="manager-button" type="button" role="tab" data-library-tab="live" aria-selected="true">Live</button>
+                                <button class="manager-button" type="button" role="tab" data-library-tab="pocket" aria-selected="false">Pocket</button>
+                                <button class="manager-button" type="button" role="tab" data-library-tab="play" aria-selected="false">Play</button>
+                            </div>
+                            <div class="card-library-list" id="manager-card-library-list" aria-live="polite"></div>
                         </section>
 
                         <section class="crm-panel manager-hidden" id="pokemmo-panel" aria-labelledby="pokemmo-panel-title">
@@ -294,7 +343,7 @@
         <dialog class="modal" id="deck-dialog" aria-labelledby="deck-dialog-title">
             <form id="deck-form" class="modal-inner">
                 <div class="modal-head">
-                    <div><h2 id="deck-dialog-title">Build a deck</h2><p>Add cards and choose the matching local artwork.</p></div>
+                    <div><h2 id="deck-dialog-title">Build a deck</h2><p>Select existing cards from the format library and set their deck quantities.</p></div>
                     <button class="modal-close" type="button" data-close-dialog="deck-dialog" aria-label="Close">×</button>
                 </div>
                 <div class="manager-field">
@@ -318,7 +367,7 @@
         <dialog class="modal" id="card-dialog" aria-labelledby="card-dialog-title">
             <form id="card-form" class="modal-inner">
                 <div class="modal-head">
-                    <div><h2 id="card-dialog-title">Add card</h2><p>Card details are stored with this deck.</p></div>
+                    <div><h2 id="card-dialog-title">Add card</h2><p id="card-dialog-description">Card details are stored in the library.</p></div>
                     <button class="modal-close" type="button" data-close-dialog="card-dialog" aria-label="Close">×</button>
                 </div>
                 <div class="modal-fields">
@@ -329,7 +378,7 @@
                             <option value="energy">Energy</option>
                         </select>
                     </div>
-                    <div class="manager-field"><label class="manager-label" for="card-quantity">Quantity</label><input class="manager-input" id="card-quantity" type="number" min="1" max="99" value="1" required></div>
+                    <div class="manager-field" id="card-quantity-field"><label class="manager-label" for="card-quantity">Quantity</label><input class="manager-input" id="card-quantity" type="number" min="1" max="99" value="1" required></div>
                     <div class="manager-field wide"><label class="manager-label" for="card-name">Card name</label><input class="manager-input" id="card-name" required maxlength="100"></div>
                     <div class="manager-field"><label class="manager-label" for="card-type">Type / trainer category</label><select class="manager-select" id="card-type"></select></div>
                     <div class="manager-field pokemon-field"><label class="manager-label" for="card-stage">Stage</label><input class="manager-input" id="card-stage" placeholder="Basic, Stage 1…"></div>
@@ -348,11 +397,43 @@
                     <div class="modal-section-head"><h3>Card artwork</h3><span class="manager-muted" id="image-library-label"></span></div>
                     <div class="image-gallery" id="image-gallery"></div>
                 </section>
+                <div class="manager-status manager-hidden" id="card-form-error" role="alert"></div>
                 <div class="modal-actions">
                     <button class="manager-button quiet" type="button" data-close-dialog="card-dialog">Cancel</button>
-                    <button class="manager-button primary" type="submit">Add card to deck</button>
+                    <button class="manager-button primary" type="submit">Save card</button>
                 </div>
             </form>
+        </dialog>
+
+        <dialog class="modal" id="card-picker-dialog" aria-labelledby="card-picker-title">
+            <div class="modal-inner">
+                <div class="modal-head">
+                    <div><h2 id="card-picker-title">Add cards to deck</h2><p>Select a library card and quantity.</p></div>
+                    <button class="modal-close" type="button" data-close-dialog="card-picker-dialog" aria-label="Close">×</button>
+                </div>
+                <div class="card-picker-list" id="card-picker-list"></div>
+                <div class="manager-status manager-hidden" id="card-picker-error" role="alert"></div>
+            </div>
+        </dialog>
+
+        <dialog class="modal" id="manager-card-library-dialog" aria-labelledby="manager-card-library-title">
+            <div class="modal-inner">
+                <div class="modal-head">
+                    <div><h2 id="manager-card-library-title">Card library</h2><p id="manager-card-library-caption"></p></div>
+                    <button class="modal-close" type="button" data-close-dialog="manager-card-library-dialog" aria-label="Close">×</button>
+                </div>
+                <div class="card-library-list" id="manager-card-library-view"></div>
+            </div>
+        </dialog>
+
+        <dialog class="modal" id="manager-card-detail-dialog" aria-labelledby="manager-card-detail-title">
+            <div class="modal-inner">
+                <div class="modal-head">
+                    <div><h2 id="manager-card-detail-title">Card details</h2></div>
+                    <button class="modal-close" type="button" data-close-dialog="manager-card-detail-dialog" aria-label="Close">×</button>
+                </div>
+                <div id="manager-card-detail-content"></div>
+            </div>
         </dialog>
 
         <dialog class="modal pokemmo-region-modal" id="pokemmo-region-dialog" aria-labelledby="pokemmo-region-dialog-title">
@@ -442,6 +523,7 @@
                         { key: "live", label: "Pokémon TCG Live", path: "pokemon/source/data/tcg_live.json" },
                         { key: "pocket", label: "Pokémon TCG Pocket", path: "pokemon/source/data/tcg_pocket.json" },
                         { key: "pokemmo", label: "PokeMMO Journey", path: "pokemon/source/data/pokemmo.json" },
+                        { key: "card_library", label: "Card Library", path: "pokemon/source/data/card_library.json" },
                         { key: "hall", label: "Hall of Fame", path: "pokemon/source/data/hall_of_fame.json" }
                     ],
                     images: {
@@ -578,7 +660,15 @@
                     draftCards: document.getElementById("draft-card-list"),
                     imageGallery: document.getElementById("image-gallery"),
                     imageLabel: document.getElementById("image-library-label"),
-                    attackList: document.getElementById("attack-list")
+                    attackList: document.getElementById("attack-list"),
+                    cardLibraryPanel: document.getElementById("card-library-panel"),
+                    cardLibraryList: document.getElementById("manager-card-library-list"),
+                    cardPickerDialog: document.getElementById("card-picker-dialog"),
+                    cardPickerList: document.getElementById("card-picker-list"),
+                    managerLibraryDialog: document.getElementById("manager-card-library-dialog"),
+                    managerLibraryView: document.getElementById("manager-card-library-view"),
+                    managerCardDetailDialog: document.getElementById("manager-card-detail-dialog"),
+                    managerCardDetailContent: document.getElementById("manager-card-detail-content")
                 };
                 const state = {
                     token: "",
@@ -596,10 +686,14 @@
                     pokemmoDraft: null,
                     tournamentIndex: -1,
                     draftDeck: null,
-                    selectedImage: ""
+                    selectedImage: "",
+                    libraryFormat: "live",
+                    libraryViewFormat: "live",
+                    cardMode: "library",
+                    cardLibraryCache: null
                 };
                 const knownCardFields = new Set([
-                    "name", "quantity", "imageUrl", "stage", "type", "hp", "ability",
+                    "id", "name", "quantity", "imageUrl", "stage", "type", "hp", "ability",
                     "attacks", "weakness", "retreat", "effect", "additionalInfo"
                 ]);
 
@@ -622,6 +716,10 @@
                     document.getElementById("add-hall-button").disabled = busy;
                     document.getElementById("add-deck-button").disabled = busy;
                     document.getElementById("add-pokemmo-region-button").disabled = busy;
+                    document.getElementById("add-library-card-button").disabled = busy;
+                    document.getElementById("view-manager-library-button").disabled = busy;
+                    document.getElementById("view-card-library-button").disabled = busy;
+                    document.querySelectorAll("[data-library-tab]").forEach(button => button.disabled = busy);
                 }
 
                 function clone(value) {
@@ -653,10 +751,11 @@
 
                 function safeLocalImage(imageUrl, formatKey) {
                     const normalized = String(imageUrl || "").replace(/\\/g, "/");
-                    if (!["live", "pocket"].includes(formatKey)) return "";
+                    if (formatKey === "card_library") formatKey = state.libraryFormat;
+                    if (!["live", "pocket", "play"].includes(formatKey)) return "";
                     if (!normalized.startsWith("source/images/" + formatKey + "/") || normalized.includes("..")) return "";
                     const file = normalized.slice(("source/images/" + formatKey + "/").length);
-                    return CONFIG.images[formatKey].includes(file) ? normalized : "";
+                    return (CONFIG.images[formatKey] || []).includes(file) ? normalized : "";
                 }
 
                 function imageName(file) {
@@ -687,6 +786,53 @@
 
                 function fileIsHall() {
                     return state.currentFile && state.currentFile.key === "hall";
+                }
+
+                function fileIsCardLibrary() {
+                    return state.currentFile && state.currentFile.key === "card_library";
+                }
+
+                function currentLibraryCards(format = state.libraryFormat, data = state.data) {
+                    return data && data.cards && Array.isArray(data.cards[format]) ? data.cards[format] : [];
+                }
+
+                function createLibraryCardId(cards = []) {
+                    let id;
+                    do {
+                        id = "card-" + Date.now().toString(36) + "-" +
+                            Math.random().toString(36).slice(2, 10);
+                    } while (cards.some(card => card.id === id));
+                    return id;
+                }
+
+                function legacyLibraryCardId(format, index, card) {
+                    const identity = [format, index, card.name || "", card.imageUrl || ""].join("|");
+                    let hash = 2166136261;
+                    for (let position = 0; position < identity.length; position += 1) {
+                        hash = Math.imul(hash ^ identity.charCodeAt(position), 16777619);
+                    }
+                    return "legacy-" + format + "-" + (hash >>> 0).toString(36);
+                }
+
+                function updateLibraryCount() {
+                    if (!fileIsCardLibrary()) return;
+                    state.data.metadata.card_count = ["live", "pocket", "play"]
+                        .reduce((total, format) => total + currentLibraryCards(format).length, 0);
+                }
+
+                async function ensureCardLibraryCache() {
+                    if (state.cardLibraryCache) return state.cardLibraryCache;
+                    const libraryFile = CONFIG.files.find(item => item.key === "card_library");
+                    const response = await api("/repos/" + CONFIG.repo + "/contents/" +
+                        libraryFile.path + "?ref=" + encodeURIComponent(state.branch));
+                    const result = await response.json();
+                    if (result.encoding !== "base64" || typeof result.content !== "string" || !result.sha) {
+                        throw new Error("GitHub returned an unsupported card library response.");
+                    }
+                    const library = JSON.parse(decodeBase64(result.content));
+                    validateFileShape(library, libraryFile);
+                    state.cardLibraryCache = library;
+                    return library;
                 }
 
                 function currentDecks() {
@@ -772,6 +918,223 @@
                     return Number.isInteger(quantity) && quantity > 0 ? quantity : 1;
                 }
 
+                function formatCardImage(card, formatKey) {
+                    return safeLocalImage(card && card.imageUrl, formatKey);
+                }
+
+                function cardCategory(card) {
+                    return inferCardKind(card) === "pokemon" ? "Pokémon" :
+                        inferCardKind(card) === "trainer" ? "Trainer" : "Energy";
+                }
+
+                function libraryCardById(cardId, formatKey, library = state.cardLibraryCache) {
+                    return library && library.cards && Array.isArray(library.cards[formatKey])
+                        ? library.cards[formatKey].find(card => card.id === cardId)
+                        : null;
+                }
+
+                function resolveDeckCard(card, formatKey) {
+                    if (!card || !card.cardId) return card || {};
+                    const libraryCard = libraryCardById(card.cardId, formatKey);
+                    return libraryCard ? { ...libraryCard, quantity: card.quantity } : {
+                        ...card,
+                        name: "Unavailable library card",
+                        type: "Missing card"
+                    };
+                }
+
+                function renderCardLibrary() {
+                    document.querySelectorAll("[data-library-tab]").forEach(button => {
+                        const selected = button.dataset.libraryTab === state.libraryFormat;
+                        button.setAttribute("aria-selected", String(selected));
+                    });
+                    els.cardLibraryList.replaceChildren();
+                    const cards = currentLibraryCards();
+                    if (!cards.length) {
+                        els.cardLibraryList.append(makeEmpty(
+                            "No " + state.libraryFormat + " cards yet.",
+                            "Add a card to make it available for decks in this format."
+                        ));
+                        return;
+                    }
+                    cards.forEach((card, index) => {
+                        const row = document.createElement("article");
+                        row.className = "library-card-row";
+                        const imageUrl = formatCardImage(card, state.libraryFormat);
+                        const image = imageUrl ? document.createElement("img") : document.createElement("span");
+                        if (imageUrl) {
+                            image.src = imageUrl;
+                            image.alt = "";
+                        } else {
+                            image.className = "library-card-placeholder";
+                            image.textContent = "NO ART";
+                        }
+                        const details = document.createElement("div");
+                        const title = document.createElement("strong");
+                        title.textContent = card.name || "Untitled card";
+                        const meta = document.createElement("small");
+                        meta.textContent = [cardCategory(card), card.type].filter(Boolean).join(" · ");
+                        details.append(title, meta);
+                        const actions = document.createElement("div");
+                        actions.className = "library-card-actions";
+                        actions.append(
+                            makeButton("View", "", "view-library-card", index),
+                            makeButton("Edit", "", "edit-library-card", index),
+                            makeButton("Remove", "danger", "delete-library-card", index)
+                        );
+                        row.append(image, details, actions);
+                        els.cardLibraryList.append(row);
+                    });
+                }
+
+                function libraryFormatLabel(format) {
+                    return format === "play" ? "Play!" : format === "pocket" ? "Pocket" : "Live";
+                }
+
+                function openManagerCardDetail(card, format) {
+                    const content = els.managerCardDetailContent;
+                    content.replaceChildren();
+                    document.getElementById("manager-card-detail-title").textContent =
+                        card.name || "Card details";
+                    const layout = document.createElement("div");
+                    layout.className = "library-card-detail";
+                    const imageUrl = formatCardImage(card, format);
+                    if (imageUrl) {
+                        const image = document.createElement("img");
+                        image.src = imageUrl;
+                        image.alt = card.name || "Card artwork";
+                        layout.append(image);
+                    }
+                    const details = document.createElement("div");
+                    details.className = "library-card-info";
+                    if (!imageUrl) details.style.gridColumn = "1 / -1";
+                    const title = document.createElement("h3");
+                    title.textContent = card.name || "Unnamed card";
+                    const type = document.createElement("p");
+                    type.textContent = [libraryFormatLabel(format), cardCategory(card), card.type]
+                        .filter(Boolean).join(" · ");
+                    details.append(title, type);
+                    const fields = [
+                        ["Stage", card.stage], ["HP", card.hp], ["Ability", card.ability],
+                        ["Effect / rules text", card.effect], ["Additional information", card.additionalInfo],
+                        ["Weakness", card.weakness], ["Retreat cost", card.retreat]
+                    ].filter(([, value]) => value !== undefined && value !== null && value !== "" &&
+                        (!Array.isArray(value) || value.length));
+                    if (fields.length) {
+                        const list = document.createElement("dl");
+                        fields.forEach(([label, value]) => {
+                            const term = document.createElement("dt");
+                            term.textContent = label;
+                            const description = document.createElement("dd");
+                            description.textContent = Array.isArray(value) ? value.join(", ") : String(value);
+                            list.append(term, description);
+                        });
+                        details.append(list);
+                    }
+                    if (Array.isArray(card.attacks) && card.attacks.length) {
+                        const heading = document.createElement("h3");
+                        heading.textContent = "Attacks";
+                        details.append(heading);
+                        card.attacks.forEach(attack => {
+                            const item = document.createElement("p");
+                            const cost = Array.isArray(attack.energyCost) ? attack.energyCost.join(", ") : attack.energyCost || "Not specified";
+                            item.textContent = [attack.name, "Energy: " + cost, "Damage: " + (attack.damage || "—"), attack.effect]
+                                .filter(Boolean).join(" · ");
+                            details.append(item);
+                        });
+                    }
+                    layout.append(details);
+                    content.append(layout);
+                    els.managerCardDetailDialog.showModal();
+                }
+
+                function openManagerLibraryDialog(format) {
+                    const library = fileIsCardLibrary() ? state.data : state.cardLibraryCache;
+                    const cards = library && library.cards && Array.isArray(library.cards[format])
+                        ? library.cards[format]
+                        : [];
+                    document.getElementById("manager-card-library-title").textContent =
+                        libraryFormatLabel(format) + " Card Library";
+                    document.getElementById("manager-card-library-caption").textContent =
+                        cards.length + (cards.length === 1 ? " card" : " cards");
+                    els.managerLibraryView.replaceChildren();
+                    if (!cards.length) {
+                        els.managerLibraryView.append(makeEmpty("No cards in this library.", "Add cards in the Card Library editor to browse them here."));
+                    } else {
+                        cards.forEach((card, index) => {
+                            const row = document.createElement("article");
+                            row.className = "library-card-row";
+                            const imageUrl = formatCardImage(card, format);
+                            const image = imageUrl ? document.createElement("img") : document.createElement("span");
+                            if (imageUrl) {
+                                image.src = imageUrl;
+                                image.alt = "";
+                            } else {
+                                image.className = "library-card-placeholder";
+                                image.textContent = "NO ART";
+                            }
+                            const details = document.createElement("div");
+                            const title = document.createElement("strong");
+                            title.textContent = card.name || "Untitled card";
+                            const meta = document.createElement("small");
+                            meta.textContent = [cardCategory(card), card.type].filter(Boolean).join(" · ");
+                            details.append(title, meta);
+                            const action = makeButton("View details", "", "show-library-detail", index);
+                            action.dataset.format = format;
+                            row.append(image, details, action);
+                            els.managerLibraryView.append(row);
+                        });
+                    }
+                    state.libraryViewFormat = format;
+                    els.managerLibraryDialog.showModal();
+                }
+
+                function openCardPicker() {
+                    const cards = state.cardLibraryCache.cards[state.currentFile.key] || [];
+                    document.getElementById("card-picker-title").textContent =
+                        "Add " + libraryFormatLabel(state.currentFile.key) + " cards to deck";
+                    els.cardPickerList.replaceChildren();
+                    document.getElementById("card-picker-error").classList.add("manager-hidden");
+                    document.getElementById("card-picker-error").textContent = "";
+                    if (!cards.length) {
+                        els.cardPickerList.append(makeEmpty(
+                            "No cards in this format's library.",
+                            "Add cards to the Card Library file before building a deck."
+                        ));
+                    } else {
+                        cards.forEach((card, index) => {
+                            const row = document.createElement("div");
+                            row.className = "card-picker-row";
+                            const imageUrl = formatCardImage(card, state.currentFile.key);
+                            const image = imageUrl ? document.createElement("img") : document.createElement("span");
+                            if (imageUrl) {
+                                image.src = imageUrl;
+                                image.alt = "";
+                            } else {
+                                image.className = "library-card-placeholder";
+                                image.textContent = "NO ART";
+                            }
+                            const details = document.createElement("div");
+                            const title = document.createElement("strong");
+                            title.textContent = card.name || "Untitled card";
+                            const meta = document.createElement("small");
+                            meta.textContent = [cardCategory(card), card.type].filter(Boolean).join(" · ");
+                            details.append(title, meta);
+                            const quantity = document.createElement("input");
+                            quantity.className = "manager-input";
+                            quantity.type = "number";
+                            quantity.min = "1";
+                            quantity.max = "99";
+                            quantity.value = "1";
+                            quantity.setAttribute("aria-label", "Quantity for " + (card.name || "card"));
+                            const add = makeButton("Add", "primary", "add-library-card-to-deck", index);
+                            row.append(image, details, quantity, add);
+                            els.cardPickerList.append(row);
+                        });
+                    }
+                    els.cardPickerDialog.showModal();
+                }
+
                 function renderDecks() {
                     const decks = currentDecks();
                     els.deckList.replaceChildren();
@@ -782,13 +1145,14 @@
                     decks.forEach((deck, index) => {
                         const row = document.createElement("article");
                         row.className = "crm-deck";
-                        const firstWithImage = (Array.isArray(deck.cards) ? deck.cards : [])
-                            .find(card => safeLocalImage(card.imageUrl, state.currentFile.key));
+                        const cards = (Array.isArray(deck.cards) ? deck.cards : [])
+                            .map(card => resolveDeckCard(card, state.currentFile.key));
+                        const firstWithImage = cards.find(card => formatCardImage(card, state.currentFile.key));
                         let artwork;
                         if (firstWithImage) {
                             artwork = document.createElement("img");
                             artwork.className = "crm-deck-art";
-                            artwork.src = safeLocalImage(firstWithImage.imageUrl, state.currentFile.key);
+                            artwork.src = formatCardImage(firstWithImage, state.currentFile.key);
                             artwork.alt = firstWithImage.name || "Deck card";
                         } else {
                             artwork = document.createElement("span");
@@ -799,7 +1163,6 @@
                         const content = document.createElement("div");
                         const title = document.createElement("h3");
                         title.textContent = deck.name || "Untitled deck";
-                        const cards = Array.isArray(deck.cards) ? deck.cards : [];
                         const total = cards.reduce((sum, card) => sum + cardQuantity(card), 0);
                         const details = document.createElement("p");
                         details.textContent = total + " cards · " + cards.length + " card types";
@@ -1151,16 +1514,20 @@
                 function renderEditor() {
                     const hall = fileIsHall();
                     const pokemmo = state.currentFile.key === "pokemmo";
+                    const library = fileIsCardLibrary();
                     els.editorTitle.textContent = state.currentFile.label;
-                    els.profilePanel.classList.toggle("manager-hidden", hall || pokemmo);
-                    els.eventPanel.classList.toggle("manager-hidden", hall || pokemmo || state.currentFile.key !== "play");
-                    els.deckPanel.classList.toggle("manager-hidden", hall || pokemmo);
+                    els.profilePanel.classList.toggle("manager-hidden", hall || pokemmo || library);
+                    els.eventPanel.classList.toggle("manager-hidden", hall || pokemmo || library || state.currentFile.key !== "play");
+                    els.deckPanel.classList.toggle("manager-hidden", hall || pokemmo || library);
                     els.hallPanel.classList.toggle("manager-hidden", !hall);
                     els.pokemmoPanel.classList.toggle("manager-hidden", !pokemmo);
+                    els.cardLibraryPanel.classList.toggle("manager-hidden", !library);
                     if (pokemmo) {
                         renderPokeMMORegions();
                     } else if (hall) {
                         renderEvents(els.hallList, "No Hall of Fame entries.", "Add a milestone when there is one to celebrate.");
+                    } else if (library) {
+                        renderCardLibrary();
                     } else {
                         renderProfile();
                         renderDecks();
@@ -1226,6 +1593,7 @@
                     state.currentFile = null;
                     state.currentSha = "";
                     state.data = null;
+                    state.cardLibraryCache = null;
                     state.originalText = "";
                     els.editor.classList.add("manager-hidden");
                     els.fileMeta.textContent = "No record loaded";
@@ -1339,6 +1707,30 @@
                         if (!Array.isArray(data)) throw new Error("The Hall of Fame file must contain a JSON array.");
                         return;
                     }
+                    if (file.key === "card_library") {
+                        if (!data || Array.isArray(data) || typeof data !== "object" ||
+                            !data.metadata || typeof data.metadata !== "object" ||
+                            !data.cards || typeof data.cards !== "object" || Array.isArray(data.cards) ||
+                            !["live", "pocket", "play"].every(format => Array.isArray(data.cards[format]))) {
+                            throw new Error("The card library must contain metadata and Live, Pocket, and Play card arrays.");
+                        }
+                        ["live", "pocket", "play"].forEach(format => {
+                            data.cards[format].forEach((card, index) => {
+                                if (!card || typeof card !== "object" || Array.isArray(card) ||
+                                    typeof card.name !== "string" || !card.name.trim()) {
+                                    throw new Error("Card " + (index + 1) + " in " + format + " must have a name and valid card details.");
+                                }
+                                if (typeof card.id !== "string" || !card.id.trim()) {
+                                    card.id = legacyLibraryCardId(format, index, card);
+                                }
+                                if (data.cards[format].some((other, otherIndex) =>
+                                    otherIndex !== index && other.id === card.id)) {
+                                    throw new Error("Card IDs must be unique within the " + format + " library.");
+                                }
+                            });
+                        });
+                        return;
+                    }
                     if (file.key === "pokemmo") {
                         if (!data || Array.isArray(data) || typeof data !== "object" || !Array.isArray(data.regions)) {
                             throw new Error("The PokeMMO file must contain a regions array.");
@@ -1382,9 +1774,24 @@
                         const content = decodeBase64(file.content);
                         const data = JSON.parse(content);
                         validateFileShape(data, selected);
+                        let libraryData = null;
+                        if (["play", "live", "pocket"].includes(selected.key)) {
+                            const libraryFile = CONFIG.files.find(item => item.key === "card_library");
+                            const libraryResponse = await api("/repos/" + CONFIG.repo + "/contents/" +
+                                libraryFile.path + "?ref=" + encodeURIComponent(state.branch));
+                            const libraryContent = await libraryResponse.json();
+                            if (libraryContent.encoding !== "base64" ||
+                                typeof libraryContent.content !== "string" || !libraryContent.sha) {
+                                throw new Error("GitHub returned an unsupported card library response.");
+                            }
+                            libraryData = JSON.parse(decodeBase64(libraryContent.content));
+                            validateFileShape(libraryData, libraryFile);
+                        }
                         state.currentFile = selected;
                         state.currentSha = file.sha;
                         state.data = data;
+                        state.cardLibraryCache = libraryData || (selected.key === "card_library" ? data : null);
+                        if (selected.key === "card_library") state.libraryFormat = "live";
                         state.originalText = serializeData();
                         els.fileMeta.textContent = selected.path + " · " + state.branch;
                         renderEditor();
@@ -1590,13 +1997,14 @@
                 function renderDraftCards() {
                     els.draftCards.replaceChildren();
                     if (!state.draftDeck.cards.length) {
-                        els.draftCards.append(makeEmpty("No cards added.", "Use Add card to build the list and choose artwork."));
+                        els.draftCards.append(makeEmpty("No cards added.", "Select cards from this format's library."));
                         return;
                     }
                     state.draftDeck.cards.forEach((card, index) => {
                         const row = document.createElement("div");
                         row.className = "draft-card";
-                        const imageUrl = safeLocalImage(card.imageUrl, state.currentFile.key);
+                        const resolved = resolveDeckCard(card, state.currentFile.key);
+                        const imageUrl = safeLocalImage(resolved.imageUrl, state.currentFile.key);
                         let image;
                         if (imageUrl) {
                             image = document.createElement("img");
@@ -1610,16 +2018,22 @@
                         }
                         const text = document.createElement("span");
                         const title = document.createElement("strong");
-                        title.textContent = card.name || "Untitled card";
+                        title.textContent = resolved.name || "Untitled card";
                         const info = document.createElement("small");
-                        info.textContent = "×" + cardQuantity(card) + " · " + (card.type || inferCardKind(card));
+                        info.textContent = "×" + cardQuantity(card) + " · " +
+                            [cardCategory(resolved), resolved.type, card.cardId ? "" : "Legacy card"].filter(Boolean).join(" · ");
                         text.append(title, info);
                         const actions = document.createElement("span");
                         actions.className = "crm-item-actions";
-                        actions.append(
-                            makeButton("Edit", "", "edit-card", index),
-                            makeButton("×", "danger", "delete-card", index)
-                        );
+                        const quantity = document.createElement("input");
+                        quantity.className = "manager-input deck-card-quantity";
+                        quantity.type = "number";
+                        quantity.min = "1";
+                        quantity.max = "99";
+                        quantity.value = String(cardQuantity(card));
+                        quantity.setAttribute("aria-label", "Quantity for " + (resolved.name || "deck card"));
+                        quantity.dataset.quantityIndex = String(index);
+                        actions.append(quantity, makeButton("×", "danger", "delete-card", index));
                         row.append(image, text, actions);
                         els.draftCards.append(row);
                     });
@@ -1656,12 +2070,18 @@
 
                 function openCardDialog(index) {
                     state.cardIndex = index;
-                    const existing = index >= 0 ? state.draftDeck.cards[index] : {};
+                    state.cardMode = "library";
+                    const existing = index >= 0 ? currentLibraryCards()[index] : {};
                     const kind = existing && Object.keys(existing).length ? inferCardKind(existing) : "pokemon";
                     state.selectedImage = safeLocalImage(existing.imageUrl, state.currentFile.key);
-                    document.getElementById("card-dialog-title").textContent = index >= 0 ? "Edit card" : "Add card";
+                    document.getElementById("card-dialog-title").textContent = index >= 0 ? "Edit library card" : "Add library card";
+                    document.getElementById("card-dialog-description").textContent =
+                        "Card details are stored in the " + state.libraryFormat + " library.";
+                    document.getElementById("card-form-error").classList.add("manager-hidden");
+                    document.getElementById("card-form-error").textContent = "";
+                    document.getElementById("card-quantity-field").classList.add("manager-hidden");
                     document.getElementById("card-name").value = existing.name || "";
-                    document.getElementById("card-quantity").value = cardQuantity(existing);
+                    document.getElementById("card-quantity").required = false;
                     document.getElementById("card-kind").value = kind;
                     document.getElementById("card-stage").value = existing.stage || "";
                     document.getElementById("card-hp").value = existing.hp === undefined ? "" : existing.hp;
@@ -1675,7 +2095,7 @@
                     updateCardKindFields();
                     if (existing.type && typeOptions(kind).includes(existing.type)) document.getElementById("card-type").value = existing.type;
                     renderImageGallery();
-                    els.cardForm.querySelector('[type="submit"]').textContent = index >= 0 ? "Save card" : "Add card to deck";
+                    els.cardForm.querySelector('[type="submit"]').textContent = index >= 0 ? "Save card" : "Add to library";
                     els.cardDialog.showModal();
                 }
 
@@ -1718,7 +2138,9 @@
                 }
 
                 function renderImageGallery() {
-                    const formatKey = state.currentFile && state.currentFile.key;
+                    const formatKey = state.cardMode === "library"
+                        ? state.libraryFormat
+                        : state.currentFile && state.currentFile.key;
                     const files = CONFIG.images[formatKey] || [];
                     els.imageGallery.replaceChildren();
                     els.imageLabel.textContent = files.length
@@ -1754,15 +2176,19 @@
                 function buildCardFromForm() {
                     const kind = document.getElementById("card-kind").value;
                     const name = document.getElementById("card-name").value.trim();
-                    const quantity = Number(document.getElementById("card-quantity").value);
                     if (!name) throw new Error("Enter a card name.");
-                    if (!Number.isInteger(quantity) || quantity < 1 || quantity > 99) throw new Error("Quantity must be a whole number between 1 and 99.");
                     const type = document.getElementById("card-type").value;
                     const common = {
                         name,
-                        quantity,
                         imageUrl: state.selectedImage
                     };
+                    if (state.cardMode !== "library") {
+                        const quantity = Number(document.getElementById("card-quantity").value);
+                        if (!Number.isInteger(quantity) || quantity < 1 || quantity > 99) {
+                            throw new Error("Quantity must be a whole number between 1 and 99.");
+                        }
+                        common.quantity = quantity;
+                    }
                     if (kind === "pokemon") {
                         const hpInput = document.getElementById("card-hp").value;
                         const hp = hpInput === "" ? 0 : Number(hpInput);
@@ -1804,13 +2230,19 @@
                 function saveCard(event) {
                     event.preventDefault();
                     const card = buildCardFromForm();
-                    const oldCard = state.cardIndex >= 0 ? state.draftDeck.cards[state.cardIndex] : {};
+                    const cards = currentLibraryCards();
+                    const oldCard = state.cardIndex >= 0 ? cards[state.cardIndex] : {};
                     const preserved = Object.fromEntries(Object.entries(oldCard).filter(([key]) => !knownCardFields.has(key)));
-                    const next = { ...preserved, ...card };
-                    if (state.cardIndex >= 0) state.draftDeck.cards[state.cardIndex] = next;
-                    else state.draftDeck.cards.push(next);
+                    const next = {
+                        ...preserved,
+                        ...card,
+                        id: oldCard.id || createLibraryCardId(cards)
+                    };
+                    if (state.cardIndex >= 0) cards[state.cardIndex] = next;
+                    else cards.push(next);
                     els.cardDialog.close();
-                    renderDraftCards();
+                    updateLibraryCount();
+                    renderEditor();
                 }
 
                 function saveDeck(event) {
@@ -1855,11 +2287,78 @@
                     const button = event.target.closest("button[data-action]");
                     if (!button) return;
                     const index = Number(button.dataset.index);
-                    if (button.dataset.action === "edit-card") openCardDialog(index);
                     if (button.dataset.action === "delete-card") {
                         state.draftDeck.cards.splice(index, 1);
                         renderDraftCards();
                     }
+                }
+
+                function handleDraftCardChange(event) {
+                    const input = event.target.closest("input[data-quantity-index]");
+                    if (!input) return;
+                    const quantity = Number(input.value);
+                    if (!Number.isInteger(quantity) || quantity < 1 || quantity > 99) {
+                        input.setCustomValidity("Quantity must be a whole number between 1 and 99.");
+                        input.reportValidity();
+                        input.value = String(cardQuantity(state.draftDeck.cards[Number(input.dataset.quantityIndex)]));
+                        return;
+                    }
+                    input.setCustomValidity("");
+                    state.draftDeck.cards[Number(input.dataset.quantityIndex)].quantity = quantity;
+                    renderDraftCards();
+                }
+
+                function handleCardPickerClick(event) {
+                    const button = event.target.closest("button[data-action='add-library-card-to-deck']");
+                    if (!button) return;
+                    const row = button.closest(".card-picker-row");
+                    const quantity = Number(row.querySelector("input").value);
+                    if (!Number.isInteger(quantity) || quantity < 1 || quantity > 99) {
+                        row.querySelector("input").setCustomValidity("Quantity must be a whole number between 1 and 99.");
+                        row.querySelector("input").reportValidity();
+                        return;
+                    }
+                    row.querySelector("input").setCustomValidity("");
+                    const card = (state.cardLibraryCache.cards[state.currentFile.key] || [])[Number(button.dataset.index)];
+                    if (!card || !card.id) throw new Error("The selected library card is missing a valid ID.");
+                    const existing = state.draftDeck.cards.find(item => item.cardId === card.id);
+                    if (existing) {
+                        const nextQuantity = cardQuantity(existing) + quantity;
+                        if (nextQuantity > 99) throw new Error("A deck card quantity cannot exceed 99.");
+                        existing.quantity = nextQuantity;
+                    } else {
+                        state.draftDeck.cards.push({ cardId: card.id, quantity });
+                    }
+                    renderDraftCards();
+                    button.textContent = "Added";
+                    button.disabled = true;
+                }
+
+                function handleLibraryListClick(event) {
+                    const button = event.target.closest("button[data-action]");
+                    if (!button) return;
+                    const index = Number(button.dataset.index);
+                    if (button.dataset.action === "edit-library-card") openCardDialog(index);
+                    if (button.dataset.action === "view-library-card") {
+                        openManagerCardDetail(currentLibraryCards()[index], state.libraryFormat);
+                    }
+                    if (button.dataset.action === "delete-library-card" &&
+                        window.confirm("Remove this card from the " + state.libraryFormat + " library? Deck entries that use it will be shown as unavailable.")) {
+                        currentLibraryCards().splice(index, 1);
+                        updateLibraryCount();
+                        renderEditor();
+                    }
+                }
+
+                function handleManagerLibraryViewClick(event) {
+                    const button = event.target.closest("button[data-action='show-library-detail']");
+                    if (!button) return;
+                    const format = button.dataset.format;
+                    const library = fileIsCardLibrary() ? state.data : state.cardLibraryCache;
+                    const card = library && library.cards && library.cards[format]
+                        ? library.cards[format][Number(button.dataset.index)]
+                        : null;
+                    if (card) openManagerCardDetail(card, format);
                 }
 
                 async function saveFile() {
@@ -1888,6 +2387,7 @@
                         const result = await response.json();
                         state.currentSha = result.content.sha;
                         state.originalText = content;
+                        if (fileIsCardLibrary()) state.cardLibraryCache = state.data;
                         setStatus(els.editorStatus, "Record committed successfully.", "success");
                         updateDirtyState();
                     } finally {
@@ -1899,6 +2399,7 @@
                 function discardChanges() {
                     if (!isDirty() || !window.confirm("Discard all unsaved changes in this record?")) return;
                     state.data = JSON.parse(state.originalText);
+                    if (fileIsCardLibrary()) state.cardLibraryCache = state.data;
                     renderEditor();
                     setStatus(els.editorStatus, "Unsaved changes discarded.", "info");
                 }
@@ -1948,6 +2449,46 @@
                 document.getElementById("add-event-button").addEventListener("click", () => openEventDialog(-1));
                 document.getElementById("add-hall-button").addEventListener("click", () => openEventDialog(-1));
                 document.getElementById("add-deck-button").addEventListener("click", () => openDeckDialog(-1));
+                document.getElementById("view-card-library-button").addEventListener("click", () => {
+                    try {
+                        openManagerLibraryDialog(state.currentFile.key);
+                    } catch (error) {
+                        setStatus(els.editorStatus, error.message, "error");
+                    }
+                });
+                document.getElementById("view-manager-library-button").addEventListener("click", () => {
+                    try {
+                        openManagerLibraryDialog(state.libraryFormat);
+                    } catch (error) {
+                        setStatus(els.editorStatus, error.message, "error");
+                    }
+                });
+                document.getElementById("add-library-card-button").addEventListener("click", () => openCardDialog(-1));
+                document.querySelector(".card-library-tabs").addEventListener("click", event => {
+                    const button = event.target.closest("[data-library-tab]");
+                    if (!button) return;
+                    state.libraryFormat = button.dataset.libraryTab;
+                    renderCardLibrary();
+                });
+                els.cardLibraryList.addEventListener("click", handleLibraryListClick);
+                els.managerLibraryView.addEventListener("click", handleManagerLibraryViewClick);
+                els.cardPickerList.addEventListener("click", event => {
+                    try {
+                        handleCardPickerClick(event);
+                    } catch (error) {
+                        const message = document.getElementById("card-picker-error");
+                        message.textContent = error.message;
+                        message.classList.remove("manager-hidden");
+                    }
+                });
+                document.getElementById("add-card-button").addEventListener("click", async () => {
+                    try {
+                        await ensureCardLibraryCache();
+                        openCardPicker();
+                    } catch (error) {
+                        setStatus(els.editorStatus, error.message, "error");
+                    }
+                });
                 document.getElementById("add-pokemmo-region-button").addEventListener("click", () => openPokeMMORegionDialog(-1));
                 document.getElementById("add-pokemmo-pokemon-button").addEventListener("click", () => {
                     if (!state.pokemmoDraft || state.pokemmoDraft.party.length >= 6) return;
@@ -2007,24 +2548,27 @@
                     try {
                         saveCard(event);
                     } catch (error) {
-                        setStatus(els.editorStatus, error.message, "error");
+                        const message = document.getElementById("card-form-error");
+                        message.textContent = error.message;
+                        message.classList.remove("manager-hidden");
                     }
                 });
-                document.getElementById("add-card-button").addEventListener("click", () => openCardDialog(-1));
                 document.getElementById("add-attack-button").addEventListener("click", () => addAttackRow({}));
                 document.getElementById("card-kind").addEventListener("change", updateCardKindFields);
                 document.getElementById("image-gallery").addEventListener("click", event => {
                     const button = event.target.closest("button[data-image]");
                     if (!button) return;
                     state.selectedImage = button.dataset.image;
-                    const selectedAsset = (CONFIG.images[state.currentFile.key] || []).find(file =>
-                        "source/images/" + state.currentFile.key + "/" + file === state.selectedImage);
+                    const formatKey = state.cardMode === "library" ? state.libraryFormat : state.currentFile.key;
+                    const selectedAsset = (CONFIG.images[formatKey] || []).find(file =>
+                        "source/images/" + formatKey + "/" + file === state.selectedImage);
                     if (selectedAsset && !document.getElementById("card-name").value.trim()) {
                         document.getElementById("card-name").value = imageName(selectedAsset);
                     }
                     renderImageGallery();
                 });
                 document.getElementById("draft-card-list").addEventListener("click", handleDraftCardClick);
+                document.getElementById("draft-card-list").addEventListener("change", handleDraftCardChange);
                 document.getElementById("deck-list").addEventListener("click", handleDeckListClick);
                 document.getElementById("event-list").addEventListener("click", handleEventListClick);
                 document.getElementById("hall-list").addEventListener("click", handleEventListClick);

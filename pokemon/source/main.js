@@ -7,6 +7,16 @@ const records = [
 const pokemmoFormat = { key: "pokemmo", label: "PokeMMO", color: "pokemmo", mark: "MMO" };
 
 const dataPath = "source/data/";
+let cardLibrary = { cards: { live: [], pocket: [], play: [] } };
+
+function legacyLibraryCardId(format, index, card) {
+    const identity = [format, index, card.name || "", card.imageUrl || ""].join("|");
+    let hash = 2166136261;
+    for (let position = 0; position < identity.length; position += 1) {
+        hash = Math.imul(hash ^ identity.charCodeAt(position), 16777619);
+    }
+    return "legacy-" + format + "-" + (hash >>> 0).toString(36);
+}
 const routeTitles = {
     "/": "Pokémon journey — Jamie Harper",
     "/formats/play": "Pokémon TCG Play! — Jamie Harper",
@@ -249,6 +259,21 @@ function makeHallEvent(event, isMilestone = false) {
     return item;
 }
 
+function resolveDeckCard(deckCard, format) {
+    if (!deckCard || typeof deckCard !== "object" || !deckCard.cardId) return deckCard || {};
+    const formatCards = cardLibrary.cards[format.key] || [];
+    const libraryCard = formatCards.find(card => card.id === deckCard.cardId);
+    if (!libraryCard) {
+        return {
+            ...deckCard,
+            name: "Unavailable library card",
+            type: "Missing card",
+            effect: "This deck references a card that is no longer in the " + format.label + " library."
+        };
+    }
+    return { ...libraryCard, quantity: deckCard.quantity };
+}
+
 function makeDeckCard(deck, format) {
     const card = makeElement("button", "deck-card " + format.color);
     card.type = "button";
@@ -256,7 +281,7 @@ function makeDeckCard(deck, format) {
     const icon = makeElement("span", "deck-symbol", format.mark);
     icon.setAttribute("aria-hidden", "true");
     const body = makeElement("span", "deck-card-body");
-    const cards = Array.isArray(deck.cards) ? deck.cards : [];
+    const cards = (Array.isArray(deck.cards) ? deck.cards : []).map(item => resolveDeckCard(item, format));
     const totalCards = cards.reduce((total, item) => {
         const quantity = Number(item && item.quantity);
         return total + (Number.isFinite(quantity) && quantity > 0 ? quantity : 1);
@@ -319,7 +344,7 @@ function energyCosts(attack) {
 }
 
 function openDeckDialog(deck, format) {
-    const cards = Array.isArray(deck.cards) ? deck.cards : [];
+    const cards = (Array.isArray(deck.cards) ? deck.cards : []).map(item => resolveDeckCard(item, format));
     const totalCards = cardTotal(cards);
     document.getElementById("published-deck-format").textContent = format.label;
     document.getElementById("published-deck-title").textContent = displayValue(deck.name, "Untitled deck");
@@ -369,12 +394,13 @@ function openPublishedCardDialog(card, format) {
     }
 
     const details = makeElement("div", "published-card-details");
+    if (!imageUrl) details.style.gridColumn = "1 / -1";
     details.append(
         makeElement("span", "published-deck-format", format.label + " · " + cardCategory(card)),
         makeElement("h2", "published-card-title", displayValue(card.name, "Unnamed card"))
     );
     appendDetail(details, "Card type", card.type);
-    appendDetail(details, "Quantity in deck", displayValue(card.quantity, "1"));
+    if (card.quantity !== undefined) appendDetail(details, "Quantity in deck", displayValue(card.quantity, "1"));
     appendDetail(details, "Stage", card.stage);
     appendDetail(details, "HP", card.hp);
     appendDetail(details, "Ability", card.ability);
@@ -412,6 +438,42 @@ function openPublishedCardDialog(card, format) {
     }
     content.append(details);
     dialog.showModal();
+}
+
+function openPublishedLibraryDialog(format) {
+    const cards = cardLibrary.cards[format.key] || [];
+    document.getElementById("published-library-format").textContent = format.label;
+    document.getElementById("published-library-count").textContent =
+        cards.length + (cards.length === 1 ? " card" : " cards");
+    const list = document.getElementById("published-library-cards");
+    list.replaceChildren();
+    if (!cards.length) {
+        list.append(makeEmptyState("No cards in the library yet.", "Cards for this format will appear here when added in the manager."));
+    } else {
+        cards.forEach(card => {
+            const button = makeElement("button", "published-card");
+            button.type = "button";
+            const imageUrl = localCardImage(card, format);
+            if (imageUrl) {
+                const image = makeElement("img", "published-card-image", "");
+                image.src = imageUrl;
+                image.alt = "";
+                image.loading = "lazy";
+                button.append(image);
+            } else {
+                button.append(makeElement("span", "published-card-placeholder", "✦"));
+            }
+            const info = makeElement("span", "published-card-info");
+            info.append(
+                makeElement("span", "published-card-name", displayValue(card.name, "Unnamed card")),
+                makeElement("span", "published-card-meta", [cardCategory(card), card.type].filter(Boolean).join(" · "))
+            );
+            button.append(info, makeElement("span", "published-card-arrow", "↗"));
+            button.addEventListener("click", () => openPublishedCardDialog(card, format));
+            list.append(button);
+        });
+    }
+    document.getElementById("published-library-dialog").showModal();
 }
 
 function makeEmptyState(title, message) {
@@ -576,13 +638,15 @@ function initNavigation() {
 async function init() {
     initNavigation();
     try {
-        const [recordData, hallResponse, pokemmoResponse] = await Promise.all([
+        const [recordData, hallResponse, pokemmoResponse, cardLibraryResponse] = await Promise.all([
             loadRecords(),
             fetch(dataPath + "hall_of_fame.json"),
-            fetch(dataPath + "pokemmo.json")
+            fetch(dataPath + "pokemmo.json"),
+            fetch(dataPath + "card_library.json")
         ]);
         if (!hallResponse.ok) throw new Error("Could not load hall_of_fame.json (HTTP " + hallResponse.status + ").");
         if (!pokemmoResponse.ok) throw new Error("Could not load pokemmo.json (HTTP " + pokemmoResponse.status + ").");
+        if (!cardLibraryResponse.ok) throw new Error("Could not load card_library.json (HTTP " + cardLibraryResponse.status + ").");
         const pokemmoData = await pokemmoResponse.json();
         if (!pokemmoData || !Array.isArray(pokemmoData.regions) ||
             !pokemmoData.regions.every(region =>
@@ -595,6 +659,26 @@ async function init() {
                     tournament && typeof tournament === "object" && !Array.isArray(tournament)))) {
             throw new Error("pokemmo.json must contain a regions array of valid region records.");
         }
+        const libraryData = await cardLibraryResponse.json();
+        if (!libraryData || !libraryData.metadata || typeof libraryData.metadata !== "object" ||
+            !libraryData.cards || typeof libraryData.cards !== "object" || Array.isArray(libraryData.cards) ||
+            !["live", "pocket", "play"].every(format =>
+                Array.isArray(libraryData.cards[format]) &&
+                libraryData.cards[format].every(card =>
+                    card && typeof card === "object" && !Array.isArray(card)))) {
+            throw new Error("card_library.json must contain card arrays for Live, Pocket, and Play.");
+        }
+        ["live", "pocket", "play"].forEach(format => {
+            const ids = new Set();
+            libraryData.cards[format].forEach((card, index) => {
+                if (typeof card.id !== "string" || !card.id.trim()) {
+                    card.id = legacyLibraryCardId(format, index, card);
+                }
+                if (ids.has(card.id)) throw new Error("Card IDs must be unique within the " + format + " library.");
+                ids.add(card.id);
+            });
+        });
+        cardLibrary = libraryData;
         render(recordData, await hallResponse.json(), pokemmoData);
     } catch (error) {
         const pageError = document.getElementById("page-error");
@@ -605,5 +689,12 @@ async function init() {
         });
     }
 }
+
+document.addEventListener("click", event => {
+    const button = event.target.closest("[data-card-library-format]");
+    if (!button) return;
+    const format = records.find(record => record.key === button.dataset.cardLibraryFormat);
+    if (format) openPublishedLibraryDialog(format);
+});
 
 init();

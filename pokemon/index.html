@@ -119,6 +119,7 @@
                     <section class="detail-section" aria-labelledby="play-decks-title">
                         <div class="section-heading">
                             <div><span class="section-index">DECK ARCHIVE</span><h2 id="play-decks-title">Deck lists.</h2></div>
+                            <button class="library-view-button" type="button" data-card-library-format="play">View Card Library</button>
                         </div>
                         <div class="deck-grid" id="decks-play" aria-live="polite"></div>
                     </section>
@@ -134,6 +135,7 @@
                     <section class="detail-section" aria-labelledby="live-decks-title">
                         <div class="section-heading">
                             <div><span class="section-index">DECK ARCHIVE</span><h2 id="live-decks-title">Deck lists.</h2></div>
+                            <button class="library-view-button" type="button" data-card-library-format="live">View Card Library</button>
                         </div>
                         <div class="deck-grid" id="decks-live" aria-live="polite"></div>
                     </section>
@@ -149,6 +151,7 @@
                     <section class="detail-section" aria-labelledby="pocket-decks-title">
                         <div class="section-heading">
                             <div><span class="section-index">DECK ARCHIVE</span><h2 id="pocket-decks-title">Deck lists.</h2></div>
+                            <button class="library-view-button" type="button" data-card-library-format="pocket">View Card Library</button>
                         </div>
                         <div class="deck-grid" id="decks-pocket" aria-live="polite"></div>
                     </section>
@@ -251,6 +254,19 @@
                     <button class="published-dialog-close" type="button" data-close-published-dialog="published-card-dialog" aria-label="Close card details">×</button>
                 </div>
                 <div class="published-card-content" id="published-card-content"></div>
+            </div>
+        </dialog>
+        <dialog class="published-dialog deck-dialog" id="published-library-dialog" aria-labelledby="published-library-title">
+            <div class="published-dialog-inner">
+                <div class="published-dialog-heading">
+                    <div>
+                        <span class="published-deck-format" id="published-library-format"></span>
+                        <h2 id="published-library-title">Card Library</h2>
+                        <p id="published-library-count"></p>
+                    </div>
+                    <button class="published-dialog-close" type="button" data-close-published-dialog="published-library-dialog" aria-label="Close card library">×</button>
+                </div>
+                <div class="published-deck-cards" id="published-library-cards"></div>
             </div>
         </dialog>
         <script>
