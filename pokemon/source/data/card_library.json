@@ -2007,14 +2007,6 @@
                 "id": "library-pocket-074258780f0dad04"
             },
             {
-                "name": "Lucky Ice Pop",
-                "imageUrl": "source/images/pocket/fantastical-parade-lucky-ice-pop.png",
-                "type": "Item",
-                "effect": "Heal 20 damage from your Active Pokémon. If you healed any damage in this way, flip a coin. If heads, put this Lucky Ice Pop into your hand instead of the discard pile.",
-                "additionalInfo": "You may play any number of Item cards during your turn.",
-                "id": "library-pocket-25977a986d8b7aa5"
-            },
-            {
                 "name": "Sweet Honey",
                 "imageUrl": "source/images/pocket/dual-fusion-sweet-honey.png",
                 "type": "Item",
