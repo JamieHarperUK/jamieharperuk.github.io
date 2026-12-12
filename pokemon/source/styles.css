@@ -56,9 +56,9 @@ h1, h2, h3, p { margin-top: 0; }
 .text-link { color: var(--paper); font-size: 12px; font-weight: 700; letter-spacing: 0.03em; border-bottom: 1px solid rgba(240, 243, 248, 0.5); padding-bottom: 7px; }
 .text-link span { color: var(--mint); margin-left: 13px; font-size: 17px; }
 .hero-art { position: absolute; right: 3%; top: 50%; width: min(390px, 39vw); aspect-ratio: 1; transform: translateY(-53%); }
-.orbit { position: absolute; inset: 8%; border: 1px solid #d4000059; border-radius: 50%; transform: rotate(-24deg) scaleY(0.55); }
+.orbit { position: absolute; inset: 8%; border: 1px solid #fab10159; border-radius: 50%; transform: rotate(-24deg) scaleY(0.55); }
 .orbit-two { inset: 18% 0; border-color: #fab10159; transform: rotate(38deg) scaleY(0.67); }
-.hero-orb { position: absolute; inset: 21%; border-radius: 50%; background: linear-gradient(145deg, #f80401 0%, #ca0000 32%, #2662b7 33%, #03225f 100%); box-shadow: 0 16px 70px rgba(245, 180, 95, 0.13), inset -16px -18px 34px rgba(0, 0, 0, 0.25); overflow: hidden; }
+.hero-orb { position: absolute; inset: 21%; border-radius: 50%; background: linear-gradient( 180deg, #f80401 0%, #ca0000 50%, #ffffff 33%, #424242 100%); box-shadow: 0 16px 70px rgba(245, 180, 95, 0.13), inset -16px -18px 34px rgba(0, 0, 0, 0.25); overflow: hidden; }
 .hero-orb::after { content: ""; position: absolute; left: 0; right: 0; top: 48%; height: 5%; background: #18202d; border-top: 2px solid rgba(240, 243, 248, 0.27); border-bottom: 1px solid rgba(0, 0, 0, 0.5); }
 .orb-shine { position: absolute; inset: 8% 23% 58% 17%; border-radius: 50%; background: rgba(255, 255, 255, 0.18); filter: blur(7px); transform: rotate(-37deg); }
 .orb-core { position: absolute; z-index: 1; left: 43%; top: 44%; width: 15%; aspect-ratio: 1; border-radius: 50%; border: 4px solid #18202d; background: #e9f2ee; box-shadow: 0 0 15px rgba(167, 243, 208, 0.65); }
