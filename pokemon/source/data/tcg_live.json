@@ -140,7 +140,7 @@
       "cards": [
         {
           "cardId": "library-live-bf489dde488605e9",
-          "quantity": 24
+          "quantity": 22
         },
         {
           "cardId": "library-live-45cdae8c7bfe5a1d",
@@ -196,6 +196,14 @@
         },
         {
           "cardId": "library-live-599cb4eaffe2eda9",
+          "quantity": 1
+        },
+        {
+          "cardId": "card-mxm7gxze-c557cf9k",
+          "quantity": 1
+        },
+        {
+          "cardId": "card-mxm7lj71-laz94ria",
           "quantity": 1
         },
         {
