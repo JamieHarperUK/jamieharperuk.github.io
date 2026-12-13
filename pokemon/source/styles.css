@@ -248,14 +248,14 @@ p {
 
 .orbit-one {
     transform: rotate(-24deg) scaleY(0.55);
-    animation: orbit-rotate-right 50s linear infinite;
+    /* animation: orbit-rotate-right 50s linear infinite; */
 }
 
 .orbit-two {
     inset: 18% 0;
     border-color: #fab101a6;
     transform: rotate(38deg) scaleY(0.67);
-    animation: orbit-rotate-left 50s linear infinite;
+    /* animation: orbit-rotate-left 50s linear infinite; */
 }
 
 .hero-orb {
