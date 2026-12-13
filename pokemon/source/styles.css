@@ -218,6 +218,18 @@ p {
     transform: translateY(-53%);
 }
 
+@keyframes obit-rotate-right {
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes obit-rotate-left {
+    100% {
+        transform: rotate(-360deg);
+    }
+}
+
 .orbit {
     position: absolute;
     inset: 8%;
