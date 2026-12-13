@@ -1,7 +1,7 @@
 {
   "metadata": {
     "last_updated": "11-12-2026 03:19 GMT",
-    "card_count": 112
+    "card_count": 114
   },
   "cards": {
     "live": [
@@ -669,6 +669,72 @@
           "Colourless x1"
         ],
         "id": "library-live-75871659bb099b23"
+      },
+      {
+        "name": "Inkay",
+        "imageUrl": "source/images/live/0051-inkay.png",
+        "stage": "Basic",
+        "type": "Darkness",
+        "hp": 60,
+        "ability": "",
+        "attacks": [
+          {
+            "name": "Procurement",
+            "energyCost": [
+              "Darkness x2"
+            ],
+            "damage": 0,
+            "effect": "Search your deck for an Item card, reveal it, and put it into your hand. Then, shuffle your deck."
+          },
+          {
+            "name": "Spinning Attack",
+            "energyCost": [
+              "Darkness x2"
+            ],
+            "damage": 30,
+            "effect": ""
+          }
+        ],
+        "weakness": [
+          "Leaf x2"
+        ],
+        "retreat": [
+          "Colourless x1"
+        ],
+        "id": "card-mxm7gxze-c557cf9k"
+      },
+      {
+        "name": "Mega Malamar ex",
+        "imageUrl": "source/images/live/0123-mega-malamar-ex.png",
+        "stage": "Stage 1",
+        "type": "Darkness",
+        "hp": 320,
+        "ability": "",
+        "attacks": [
+          {
+            "name": "Psychic Marionette",
+            "energyCost": [
+              "Darkness x2"
+            ],
+            "damage": 70,
+            "effect": "This attack does 70 damage for each of your opponent's Benched Pokémon."
+          },
+          {
+            "name": "Eerie Wave",
+            "energyCost": [
+              "Darkness x3"
+            ],
+            "damage": 200,
+            "effect": "Your opponent's Active Pokémon is now Confused."
+          }
+        ],
+        "weakness": [
+          "Leaf x2"
+        ],
+        "retreat": [
+          "Colourless x2"
+        ],
+        "id": "card-mxm7lj71-laz94ria"
       },
       {
         "name": "Zarude",
