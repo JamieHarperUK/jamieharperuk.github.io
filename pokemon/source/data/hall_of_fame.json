@@ -4,15 +4,19 @@
     "format": "TCG Live",
     "date": "Saturday, 12 December 2026 - 00:00 GMT",
     "result": "33rd Place",
-    "description": "Elite Four Meta Center / Standard Deck Format",
-    "last_updated": "12 Dec 2026, 02:25"
+    "description": "Standard Deck Format",
+    "last_updated": "12 Dec 2026, 02:25",
+    "organiser": "Elite Four Meta Center",
+    "organiser_url": "https://play.limitlesstcg.com/organizer/2819"
   },
   {
     "name": "E4MC Modern Mondays",
     "format": "TCG Live",
     "date": "Tuesday, 15 December 2026 - 00:00 GMT",
     "result": "TBD",
-    "description": "Elite Four Meta Center / Standard Deck Format",
-    "last_updated": "12 Dec 2026, 17:26"
+    "description": "Standard Deck Format",
+    "last_updated": "12 Dec 2026, 17:26",
+    "organiser": "Elite Four Meta Center",
+    "organiser_url": "https://play.limitlesstcg.com/organizer/2819"
   }
 ]
