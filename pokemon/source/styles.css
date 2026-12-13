@@ -153,7 +153,7 @@ select {
 .eyebrow {
     display: flex;
     align-items: center;
-    gap: 81px;
+    gap: 8px;
     margin: 0 0 12px;
 }
 
