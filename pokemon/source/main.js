@@ -39,6 +39,27 @@ function displayValue(value, fallback = "—") {
     return value === null || value === undefined || value === "" ? fallback : String(value);
 }
 
+function makeOrganiserDetails(event) {
+    const name = String(event.organiser || "").trim();
+    if (!name) return null;
+
+    const details = makeElement("p", "event-organiser");
+    const url = String(event.organiser_url || "").trim();
+    if (url) {
+        const link = makeElement("a", "", name);
+        link.href = url;
+        if (link.protocol === "http:" || link.protocol === "https:") {
+            link.target = "_blank";
+            link.rel = "noopener noreferrer";
+            details.append(link);
+            return details;
+        }
+    }
+
+    details.textContent = name;
+    return details;
+}
+
 function makeFormatCard(record, data, showFormatLink = true) {
     const metadata = data.metadata || {};
     const ranked = metadata.ranked || {};
@@ -239,14 +260,18 @@ function makeHallEvent(event, isMilestone = false) {
     const marker = makeElement("span", "event-marker", "✦");
     marker.setAttribute("aria-hidden", "true");
     const detail = makeElement("div", "event-detail");
+    const organiserDetails = makeOrganiserDetails(event);
     detail.append(
-        makeElement("h3", "", displayValue(event.name || event.title, "TCG milestone")),
+        makeElement("h3", "", displayValue(event.name || event.title, "TCG milestone"))
+    );
+    if (organiserDetails) detail.append(organiserDetails);
+    detail.append(
         makeElement("p", "", [
             isMilestone ? event.format : event.division,
             isMilestone ? event.date || event.last_updated : event.qualification_period
-        ].filter(Boolean).join(" · ")),
-        makeElement("p", "event-organiser", makeElement("a", "", event.organiser).setAttribute("href", event.organiser_url).setAttribute("target", "_blank").setAttribute("rel", "noopener noreferrer"))
+        ].filter(Boolean).join(" · "))
     );
+
     if (isMilestone && event.description) detail.append(makeElement("p", "event-description", event.description));
     const result = makeElement("div", "event-result");
     result.append(
