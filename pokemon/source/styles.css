@@ -273,6 +273,7 @@ p {
 .spark {
     position: absolute;
     color: #ffffff;
+    animation: grow-shrink 3s ease-in-out infinite;
 }
 
 .spark-one {
@@ -1005,11 +1006,7 @@ p {
     }
 
     50% {
-        scale: 200%;
-    }
-
-    25% {
-        scale: 100%;
+        scale: 150%;
     }
 }
 
