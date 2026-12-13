@@ -245,7 +245,7 @@ function makeHallEvent(event, isMilestone = false) {
             isMilestone ? event.format : event.division,
             isMilestone ? event.date || event.last_updated : event.qualification_period
         ].filter(Boolean).join(" · ")),
-        makeElement("p", "event-organiser", displayValue(makeElement("a", "", event.organiser).setAttribute("href", event.organiser_url).setAttribute("target", "_blank").setAttribute("rel", "noopener noreferrer"), "-"))
+        makeElement("p", "event-organiser", makeElement("a", "", event.organiser).setAttribute("href", event.organiser_url).setAttribute("target", "_blank").setAttribute("rel", "noopener noreferrer"))
     );
     if (isMilestone && event.description) detail.append(makeElement("p", "event-description", event.description));
     const result = makeElement("div", "event-result");
