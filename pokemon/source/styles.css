@@ -13,6 +13,7 @@
     --yellow: #ffd166;
     --pink: #f7a8c4;
     --blue: #8ecbff;
+    --ob1: #1a71ec;
     font-family: "DM Sans", sans-serif;
     background: var(--ink);
     color: var(--paper);
