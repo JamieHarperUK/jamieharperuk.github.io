@@ -1000,7 +1000,7 @@ p {
 }
 
 @keyframes grow-shrink {
-    25%, 50% {
+    25%, 75% {
         scale: 100%;
     }
 
