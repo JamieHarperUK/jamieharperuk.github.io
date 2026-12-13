@@ -268,11 +268,15 @@ function makeHallEvent(event, isMilestone = false) {
     detail.append(
         makeElement("p", "", [
             isMilestone ? event.format : event.division,
-            isMilestone ? event.date || event.last_updated : event.qualification_period
+            isMilestone ? event.description : event.qualification_period
         ].filter(Boolean).join(" · "))
     );
+    detail.append(
+        isMilestone ? event.date || event.last_updated : event.qualification_period
+    );
 
-    if (isMilestone && event.description) detail.append(makeElement("p", "event-description", event.description));
+    // if (isMilestone && event.description) detail.append(makeElement("p", "event-description", event.description));
+    
     const result = makeElement("div", "event-result");
     result.append(
         makeElement("span", "event-points", isMilestone
