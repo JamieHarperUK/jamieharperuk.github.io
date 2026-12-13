@@ -247,6 +247,7 @@ p {
 }
 
 .orbit-one {
+    transform: rotate(-24deg) scaleY(0.55);
     animation: orbit-rotate-right 50s linear infinite;
 }
 
