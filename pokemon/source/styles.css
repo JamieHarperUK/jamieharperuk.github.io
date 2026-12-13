@@ -665,7 +665,7 @@ p {
 }
 
 p.event-organiser {
-    text-decoration: underline;
+    color: #b9a36e;
 }
 
 p.event-organiser a:hover {
