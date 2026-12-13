@@ -272,7 +272,7 @@ function makeHallEvent(event, isMilestone = false) {
         ].filter(Boolean).join(" · "))
     );
     detail.append(
-        isMilestone ? event.date || event.last_updated : event.qualification_period
+        isMilestone ? makeElement("p", "", event.date) || makeElement("p", "", event.last_updated) : makeElement("p", "", event.qualification_period)
     );
 
     // if (isMilestone && event.description) detail.append(makeElement("p", "event-description", event.description));
