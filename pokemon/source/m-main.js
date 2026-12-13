@@ -1566,6 +1566,8 @@
         document.getElementById("event-ranking-field").classList.toggle("manager-hidden", isHall);
         document.getElementById("event-description-field").classList.toggle("manager-hidden", !isHall);
         document.getElementById("event-name").value = existing.name || "";
+        document.getElementById("event-organiser").value = isHall ? existing.organiser || "" : "";
+        document.getElementById("event-organiser-url").value = isHall ? existing.organiser_url || "" : "";
         document.getElementById("event-division").value = isHall ? existing.format || "" : existing.division || "";
         document.getElementById("event-period").value = isHall ? existing.date || "" : existing.qualification_period || "";
         document.getElementById("event-points").value = isHall ? existing.result || "" : existing.points === undefined ? "" : existing.points;
