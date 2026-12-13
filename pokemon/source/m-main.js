@@ -22,11 +22,11 @@
         images: {
             live: [
                 // Pokémon
-                "0014-reshiram.png", "0019-arcanine.png", "0020-magmar.png",
+                "0014-reshiram.png", "0019-arcanine.png", "0020-magmar.png", 
                 "0022-torchic.png", "0023-combusken.png", "0024-blaziken-ex.png",
                 "0027-growlithe.png", "0031-chimchar.png", "0032-monferno.png",
                 "0037-team-rockets-houndour.png", "0038-team-rockets-houndoom.png",
-                "0039-pecharunt-ex.png", "0048-mega-darkrai-ex.png",
+                "0039-pecharunt-ex.png", "0048-mega-darkrai-ex.png", 
                 "0049-sandshrew.png", "0050-sandslash.png", "0052-meowth-ex.png",
                 "0055-haunter.png", "0060-carvanha.png", "0061-mega-sharpedo-ex.png",
                 "0063-absol.png", "0063-darkrai.png", "0064-purrloin.png",

@@ -1,7 +1,7 @@
 const records = [
-    { key: "play", label: "Pokémon TCG Play!", file: "tcg_play.json", color: "play", mark: "P!" },
     { key: "live", label: "Pokémon TCG Live", file: "tcg_live.json", color: "live", mark: "L" },
-    { key: "pocket", label: "Pokémon TCG Pocket", file: "tcg_pocket.json", color: "pocket", mark: "P" }
+    { key: "pocket", label: "Pokémon TCG Pocket", file: "tcg_pocket.json", color: "pocket", mark: "P" },
+    { key: "play", label: "Pokémon TCG Play!", file: "tcg_play.json", color: "play", mark: "P!" }
 ];
 
 const pokemmoFormat = { key: "pokemmo", label: "PokeMMO", color: "pokemmo", mark: "MMO" };
@@ -19,9 +19,9 @@ function legacyLibraryCardId(format, index, card) {
 }
 const routeTitles = {
     "/": "Pokémon journey — Jamie Harper",
-    "/formats/play": "Pokémon TCG Play! — Jamie Harper",
     "/formats/live": "Pokémon TCG Live — Jamie Harper",
     "/formats/pocket": "Pokémon TCG Pocket — Jamie Harper",
+    "/formats/play": "Pokémon TCG Play! — Jamie Harper",
     "/pokemmo": "PokeMMO — Jamie Harper",
     "/hall-of-fame": "Hall of Fame — Jamie Harper",
     "/decks": "Deck archive — Jamie Harper",
