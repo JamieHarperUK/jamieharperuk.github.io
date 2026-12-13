@@ -56,9 +56,11 @@
                 "trainer-pokemon-tool-maximum-belt.png",
                 "trainer-pokemon-tool-brave-bangle.png",
                 "trainer-pokemon-tool-powerglass.png",
+                "trainer-pokemon-tool-punk-helmet.png",
 
                 // Trainer (Stadiums)
-                "trainer-stadium-gravity-mountain.png",
+                "trainer-stadium-gravity-mountain.png", 
+                "trainer-stadium-risky-ruins.png",
 
                 // Trainer (Supporters)
                 "trainer-supporter-boss-orders.png", "trainer-supporter-hilda.png",
@@ -68,7 +70,8 @@
                 "trainer-supporter-salvatore.png", "trainer-supporter-tarragon.png",
                 "trainer-supporter-team-rockets-petrel.png",
                 "trainer-supporter-crispin.png",
-                "trainer-supporter-wallys-compassion.png"
+                "trainer-supporter-wallys-compassion.png", 
+                "trainer-supporter-grimsleys-move.png"
             ],
             pocket: [
                 // Pokémon
