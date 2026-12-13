@@ -1,0 +1,960 @@
+.manager-main {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 48px 0 90px;
+}
+
+.manager-intro {
+    max-width: 760px;
+    padding-bottom: 28px;
+}
+
+.manager-intro h1 {
+    font: 600 clamp(38px, 6vw, 62px)/1.04 "Space Grotesk", sans-serif;
+    letter-spacing: -0.06em;
+    margin: 16px 0 13px;
+}
+
+.manager-intro>p:last-child {
+    color: #aab4c3;
+    line-height: 1.7;
+    font-size: 13px;
+}
+
+.manager-card,
+.crm-panel {
+    padding: 22px;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    margin-bottom: 14px;
+}
+
+.manager-card h2,
+.crm-panel h2 {
+    font: 600 17px "Space Grotesk", sans-serif;
+    margin: 0 0 14px;
+}
+
+.manager-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 11px;
+}
+
+.manager-button,
+.manager-select,
+.manager-input,
+.manager-textarea {
+    color: var(--paper);
+    border: 1px solid rgba(235, 241, 252, 0.19);
+    border-radius: 3px;
+    background: #121823;
+}
+
+.manager-button {
+    padding: 10px 14px;
+    cursor: pointer;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.manager-button:hover:not(:disabled) {
+    border-color: var(--mint);
+}
+
+.manager-button:disabled {
+    opacity: 0.5;
+    cursor: default;
+}
+
+.manager-button.primary {
+    background: var(--mint);
+    color: #132018;
+    border-color: var(--mint);
+}
+
+.manager-button.danger {
+    color: #ffb1b1;
+}
+
+.manager-button.quiet {
+    color: #c3ccda;
+    background: transparent;
+}
+
+.manager-select,
+.manager-input {
+    width: 100%;
+    padding: 10px 11px;
+}
+
+.manager-textarea {
+    width: 100%;
+    min-height: 82px;
+    padding: 10px 11px;
+    resize: vertical;
+}
+
+.manager-label {
+    display: block;
+    margin: 0 0 7px;
+    color: #b8c2d0;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.manager-field {
+    min-width: 180px;
+    flex: 1;
+}
+
+.manager-status {
+    padding: 11px 13px;
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    color: #d4dce7;
+    background: rgba(255, 255, 255, 0.035);
+    font-size: 11px;
+    line-height: 1.55;
+    margin-top: 12px;
+}
+
+.manager-status[data-kind="error"] {
+    color: #ffb1b1;
+    border-color: rgba(255, 100, 100, 0.32);
+    background: rgba(255, 100, 100, 0.06);
+}
+
+.manager-status[data-kind="success"] {
+    color: var(--mint);
+    border-color: rgba(167, 243, 208, 0.25);
+}
+
+.manager-status[data-kind="info"] {
+    color: var(--blue);
+}
+
+.manager-muted,
+.manager-file-meta {
+    color: #929eaf;
+    font-size: 10px;
+    line-height: 1.6;
+}
+
+.manager-file-meta {
+    font-family: Consolas, "Courier New", monospace;
+    overflow-wrap: anywhere;
+}
+
+.manager-device {
+    display: none;
+    padding: 12px 14px;
+    margin-top: 12px;
+    border: 1px dashed rgba(167, 243, 208, 0.34);
+    color: #dbe5ed;
+    background: rgba(167, 243, 208, 0.04);
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+.manager-device.active {
+    display: block;
+}
+
+.manager-code {
+    display: inline-block;
+    margin: 5px 0;
+    color: var(--mint);
+    font: 700 21px "Space Grotesk", sans-serif;
+    letter-spacing: 0.12em;
+}
+
+.manager-device a,
+.editor-summary a {
+    color: var(--mint);
+    text-decoration: underline;
+}
+
+.manager-hidden {
+    display: none !important;
+}
+
+.editor-toolbar {
+    display: grid;
+    grid-template-columns: minmax(200px, 1fr) auto auto;
+    align-items: end;
+    gap: 10px;
+}
+
+.editor-toolbar .manager-field {
+    min-width: 0;
+}
+
+.editor-summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 15px 0 18px;
+    margin-bottom: 14px;
+    border-bottom: 1px solid var(--line);
+}
+
+.editor-summary h2 {
+    margin: 0 0 4px;
+    font-size: 20px;
+}
+
+.editor-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.crm-panel {
+    padding: 19px;
+    margin-bottom: 12px;
+}
+
+.crm-panel-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 13px;
+}
+
+.crm-panel-head h2 {
+    margin: 0;
+}
+
+.profile-summary {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.summary-item {
+    min-width: 0;
+    padding: 12px;
+    border: 1px solid var(--line);
+    background: rgba(255, 255, 255, 0.025);
+    border-radius: 3px;
+}
+
+.summary-item span {
+    display: block;
+    color: #929eaf;
+    font-size: 9px;
+    margin-bottom: 5px;
+}
+
+.summary-item strong {
+    display: block;
+    overflow-wrap: anywhere;
+    font: 600 13px "Space Grotesk", sans-serif;
+}
+
+.crm-event-list,
+.crm-deck-list {
+    display: grid;
+    gap: 9px;
+}
+
+.crm-event,
+.crm-deck {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 12px;
+    padding: 13px;
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    background: rgba(255, 255, 255, 0.025);
+}
+
+.crm-event h3,
+.crm-deck h3 {
+    margin: 0 0 4px;
+    font: 600 13px "Space Grotesk", sans-serif;
+}
+
+.crm-event p,
+.crm-deck p {
+    margin: 0;
+    color: #929eaf;
+    font-size: 10px;
+    line-height: 1.5;
+}
+
+.crm-deck {
+    grid-template-columns: 58px minmax(0, 1fr) auto;
+}
+
+.crm-deck-art {
+    width: 58px;
+    height: 72px;
+    object-fit: cover;
+    border-radius: 3px;
+    background: #101520;
+}
+
+.crm-deck-placeholder {
+    display: grid;
+    place-items: center;
+    color: var(--mint);
+    font: 700 11px "Space Grotesk", sans-serif;
+    border: 1px solid var(--line);
+}
+
+.crm-item-actions {
+    display: flex;
+    gap: 6px;
+}
+
+.crm-item-actions .manager-button {
+    padding: 7px 9px;
+}
+
+.crm-empty {
+    padding: 22px;
+    text-align: center;
+    border: 1px dashed rgba(235, 241, 252, 0.17);
+    color: #929eaf;
+    font-size: 11px;
+}
+
+.crm-empty strong {
+    display: block;
+    color: var(--paper);
+    font: 500 15px "Space Grotesk", sans-serif;
+    margin-bottom: 5px;
+}
+
+.crm-region-list,
+.pokemmo-tournament-editor-list {
+    display: grid;
+    gap: 9px;
+}
+
+.crm-region-card,
+.pokemmo-tournament-editor-item {
+    padding: 13px;
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    background: rgba(255, 255, 255, 0.025);
+}
+
+.crm-region-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 12px;
+}
+
+.crm-region-card h3,
+.pokemmo-tournament-editor-item h4 {
+    margin: 0 0 4px;
+    font: 600 13px "Space Grotesk", sans-serif;
+}
+
+.crm-region-card p,
+.pokemmo-tournament-editor-item p {
+    margin: 0;
+    color: #929eaf;
+    font-size: 10px;
+    line-height: 1.5;
+}
+
+.pokemmo-badge-editor {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 7px;
+}
+
+.pokemmo-badge-choice {
+    display: flex;
+    min-width: 0;
+    align-items: center;
+    gap: 7px;
+    padding: 8px;
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    color: #cbd4e0;
+    font-size: 10px;
+    cursor: pointer;
+}
+
+.pokemmo-badge-choice.is-selected {
+    border-color: var(--mint);
+    color: var(--paper);
+    background: rgba(250, 177, 1, 0.08);
+}
+
+.pokemmo-badge-choice input {
+    accent-color: var(--mint);
+}
+
+.pokemmo-badge-choice img {
+    width: 25px;
+    height: 25px;
+    object-fit: contain;
+}
+
+.pokemmo-pokemon-editor {
+    display: grid;
+    gap: 9px;
+}
+
+.pokemmo-pokemon-row {
+    padding: 11px;
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    background: rgba(255, 255, 255, 0.025);
+}
+
+.pokemmo-pokemon-row-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+}
+
+.pokemmo-pokemon-row-head strong {
+    color: var(--mint);
+    font-size: 10px;
+}
+
+.pokemmo-pokemon-fields {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 9px;
+}
+
+.pokemmo-pokemon-fields .manager-field {
+    min-width: 0;
+}
+
+.pokemmo-pokemon-moves {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 7px;
+}
+
+.pokemmo-pokemon-moves .manager-input {
+    min-width: 0;
+}
+
+.pokemmo-tournament-editor-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+
+.pokemmo-region-modal .modal-inner {
+    max-height: 85vh;
+    overflow-y: auto;
+}
+
+.modal {
+    width: min(760px, calc(100vw - 28px));
+    max-width: none;
+    max-height: min(88vh, 900px);
+    padding: 0;
+    color: var(--paper);
+    border: 1px solid rgba(235, 241, 252, 0.2);
+    border-radius: 6px;
+    background: #171d29;
+    box-shadow: 0 25px 100px rgba(0, 0, 0, 0.5);
+}
+
+.modal::backdrop {
+    background: rgba(5, 8, 14, 0.78);
+    backdrop-filter: blur(4px);
+}
+
+.modal-inner {
+    padding: 22px;
+}
+
+.modal-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.modal-head h2 {
+    margin: 0;
+    font: 600 20px "Space Grotesk", sans-serif;
+}
+
+.modal-head p {
+    margin: 4px 0 0;
+    color: #929eaf;
+    font-size: 10px;
+}
+
+.modal-close {
+    padding: 5px 9px;
+    color: #aab4c3;
+    background: transparent;
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    cursor: pointer;
+}
+
+.modal-fields {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 13px;
+}
+
+.modal-fields .manager-field.wide {
+    grid-column: 1 / -1;
+}
+
+.modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    padding-top: 17px;
+    margin-top: 18px;
+    border-top: 1px solid var(--line);
+}
+
+.modal-section {
+    padding-top: 14px;
+    margin-top: 14px;
+    border-top: 1px solid var(--line);
+}
+
+.modal-section-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.modal-section-head h3 {
+    margin: 0;
+    font: 600 12px "Space Grotesk", sans-serif;
+}
+
+.attack-list {
+    display: grid;
+    gap: 8px;
+}
+
+.attack-row {
+    display: grid;
+    grid-template-columns: minmax(110px, 1fr) minmax(145px, 1.1fr) 76px minmax(120px, 1.2fr) auto;
+    gap: 7px;
+    align-items: center;
+}
+
+.attack-row input {
+    min-width: 0;
+}
+
+.image-gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+    gap: 8px;
+    max-height: 285px;
+    overflow: auto;
+    padding: 2px;
+}
+
+.image-choice {
+    min-width: 0;
+    padding: 6px;
+    color: #cbd4e0;
+    background: rgba(255, 255, 255, 0.035);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    cursor: pointer;
+    text-align: left;
+}
+
+.image-choice:hover,
+.image-choice.selected {
+    border-color: var(--mint);
+    color: var(--mint);
+}
+
+.image-choice img {
+    display: block;
+    width: 100%;
+    height: 108px;
+    object-fit: contain;
+    background: #0e131d;
+    border-radius: 2px;
+}
+
+.image-choice span {
+    display: block;
+    overflow: hidden;
+    margin-top: 5px;
+    font-size: 8px;
+    line-height: 1.3;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.image-choice.no-image {
+    min-height: 145px;
+    display: grid;
+    place-items: center;
+    text-align: center;
+    font-size: 10px;
+}
+
+.draft-card {
+    display: grid;
+    grid-template-columns: 45px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 10px;
+    padding: 9px;
+    margin-bottom: 7px;
+    border: 1px solid var(--line);
+    border-radius: 3px;
+}
+
+.draft-card img,
+.draft-card-placeholder {
+    width: 45px;
+    height: 58px;
+    object-fit: cover;
+    border-radius: 2px;
+}
+
+.draft-card-placeholder {
+    display: grid;
+    place-items: center;
+    color: var(--mint);
+    border: 1px solid var(--line);
+    font-size: 9px;
+}
+
+.draft-card strong {
+    display: block;
+    font-size: 10px;
+}
+
+.draft-card small {
+    color: #929eaf;
+    font-size: 9px;
+}
+
+.draft-card .manager-button {
+    padding: 6px 8px;
+}
+
+.draft-card.is-dragging,
+.library-card-row.is-dragging {
+    opacity: 0.45;
+}
+
+.draft-card.is-drop-target,
+.library-card-row.is-drop-target {
+    border-color: var(--mint);
+    box-shadow: 0 0 0 1px rgba(250, 177, 1, 0.2);
+}
+
+.drag-handle {
+    padding: 6px 8px;
+    cursor: grab;
+    color: var(--mint);
+}
+
+.drag-handle:active {
+    cursor: grabbing;
+}
+
+.drag-handle:disabled {
+    cursor: default;
+}
+
+.card-library-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-bottom: 12px;
+}
+
+.card-library-tabs button[aria-selected="true"] {
+    border-color: var(--mint);
+    color: var(--mint);
+    background: rgba(250, 177, 1, 0.08);
+}
+
+.card-library-list,
+.card-picker-list {
+    display: grid;
+    gap: 8px;
+}
+
+.library-card-row {
+    display: grid;
+    grid-template-columns: 52px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 11px;
+    padding: 9px;
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    background: rgba(255, 255, 255, 0.025);
+}
+
+.library-card-row img,
+.library-card-placeholder {
+    width: 52px;
+    height: 66px;
+    object-fit: contain;
+    border-radius: 2px;
+    background: #101520;
+}
+
+.library-card-placeholder {
+    display: grid;
+    place-items: center;
+    color: var(--mint);
+    border: 1px solid var(--line);
+    font-size: 9px;
+}
+
+.library-card-row strong {
+    display: block;
+    margin-bottom: 4px;
+    font-size: 11px;
+}
+
+.library-card-row small {
+    color: #929eaf;
+    font-size: 9px;
+}
+
+.library-card-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 6px;
+}
+
+.library-card-actions .manager-button {
+    padding: 7px 9px;
+}
+
+.card-picker-row {
+    display: grid;
+    grid-template-columns: 48px minmax(0, 1fr) 76px auto;
+    align-items: center;
+    gap: 9px;
+    padding: 8px;
+    border: 1px solid var(--line);
+    border-radius: 3px;
+}
+
+.card-picker-row img,
+.card-picker-row .library-card-placeholder {
+    width: 48px;
+    height: 62px;
+}
+
+.card-picker-row .manager-input {
+    min-width: 0;
+}
+
+.library-card-detail {
+    display: grid;
+    grid-template-columns: minmax(110px, 0.75fr) minmax(0, 1.25fr);
+    gap: 18px;
+}
+
+.library-card-detail>img {
+    width: 100%;
+    max-height: 390px;
+    object-fit: contain;
+    border-radius: 4px;
+    background: #101520;
+}
+
+.library-card-info>p {
+    color: #aab4c3;
+    font-size: 11px;
+    line-height: 1.65;
+    white-space: pre-wrap;
+}
+
+.library-card-info h3 {
+    margin: 15px 0 7px;
+    font: 600 13px "Space Grotesk", sans-serif;
+}
+
+.library-card-info dl {
+    display: grid;
+    grid-template-columns: minmax(90px, auto) 1fr;
+    gap: 7px 12px;
+    font-size: 10px;
+}
+
+.library-card-info dt {
+    color: #929eaf;
+}
+
+.library-card-info dd {
+    margin: 0;
+    color: #e2e7ee;
+    white-space: pre-wrap;
+}
+
+.card-library-view-button {
+    margin-left: auto;
+}
+
+@media (max-width: 700px) {
+    .manager-main {
+        padding: 34px 0 60px;
+    }
+
+    .manager-card,
+    .crm-panel {
+        padding: 16px;
+    }
+
+    .editor-toolbar {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .editor-toolbar .manager-field {
+        grid-column: 1 / -1;
+    }
+
+    .editor-summary {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .profile-summary {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .crm-event,
+    .crm-deck {
+        grid-template-columns: 1fr;
+    }
+
+    .crm-deck {
+        grid-template-columns: 48px minmax(0, 1fr);
+    }
+
+    .crm-deck .crm-item-actions {
+        grid-column: 1 / -1;
+    }
+
+    .crm-deck-art {
+        width: 48px;
+        height: 62px;
+    }
+
+    .library-card-row {
+        grid-template-columns: 48px minmax(0, 1fr);
+    }
+
+    .library-card-actions {
+        grid-column: 1 / -1;
+        justify-content: flex-start;
+    }
+
+    .card-picker-row {
+        grid-template-columns: 42px minmax(0, 1fr) 64px;
+    }
+
+    .card-picker-row .manager-button {
+        grid-column: 1 / -1;
+    }
+
+    .library-card-detail {
+        grid-template-columns: 1fr;
+    }
+
+    .library-card-detail>img {
+        width: min(230px, 75%);
+        max-height: 300px;
+        margin: 0 auto;
+    }
+
+    .attack-row {
+        grid-template-columns: minmax(0, 1fr) 76px auto;
+    }
+
+    .attack-row input:nth-child(1) {
+        grid-column: 1;
+        grid-row: 1;
+    }
+
+    .attack-row input:nth-child(2) {
+        grid-column: 1 / -1;
+        grid-row: 2;
+    }
+
+    .attack-row input:nth-child(3) {
+        grid-column: 2;
+        grid-row: 1;
+    }
+
+    .attack-row input:nth-child(4) {
+        grid-column: 1 / -1;
+        grid-row: 3;
+    }
+
+    .attack-row button {
+        grid-column: 3;
+        grid-row: 1;
+    }
+
+    .pokemmo-badge-editor {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .pokemmo-pokemon-fields {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .pokemmo-pokemon-moves {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .modal-inner {
+        padding: 17px;
+    }
+}
+
+@media (max-width: 430px) {
+    .modal-fields {
+        grid-template-columns: 1fr;
+    }
+
+    .modal-fields .manager-field.wide {
+        grid-column: auto;
+    }
+
+    .pokemmo-pokemon-fields {
+        grid-template-columns: 1fr;
+    }
+
+    .image-gallery {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .image-choice img {
+        height: 95px;
+    }
+}
