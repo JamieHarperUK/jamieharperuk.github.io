@@ -219,13 +219,21 @@ p {
 }
 
 @keyframes obit-rotate-right {
-    100% {
+    from {
+        transform: rotate(0deg);
+    }
+    
+    to {
         transform: rotate(360deg);
     }
 }
 
 @keyframes obit-rotate-left {
-    100% {
+    from {
+        transform: rotate(0deg);
+    }
+    
+    to {
         transform: rotate(-360deg);
     }
 }
