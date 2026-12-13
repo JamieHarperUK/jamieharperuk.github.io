@@ -1007,6 +1007,10 @@ p {
     50% {
         scale: 50%;
     }
+
+    25% {
+        scale: 100%;
+    }
 }
 
 @media (prefers-reduced-motion: no-preference) {
