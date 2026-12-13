@@ -1,7 +1,7 @@
 {
   "metadata": {
     "last_updated": "11-12-2026 03:19 GMT",
-    "card_count": 109
+    "card_count": 112
   },
   "cards": {
     "live": [
@@ -1301,12 +1301,28 @@
         "id": "library-live-620f06aaf144a280"
       },
       {
+        "name": "Grimsley's Move",
+        "imageUrl": "source/images/live/trainer-supporter-grimsleys-move.png",
+        "type": "Supporter",
+        "effect": "Look at the top 7 cards of your deck and put a Darkness Pokémon you find there onto your Bench. Shuffle the other cards and put them on the bottom of your deck. You can't use this card during your first turn.",
+        "additionalInfo": "You may play only 1 Supporter card during your turn.",
+        "id": "card-mxm241rr-208h8wxs"
+      },
+      {
         "name": "Gravity Mountain",
         "imageUrl": "source/images/live/trainer-stadium-gravity-mountain.png",
         "type": "Stadium",
         "effect": "Each Stage 2 Pokémon in play (both yours and your opponent's) gets -30 HP.",
         "additionalInfo": "You may play only 1 Stadium card during your turn. Put it next to the Active Spot, and discard it if another Stadium comes into play. A Stadium with the same name can't be played.",
         "id": "library-live-4f81a90706939dcf"
+      },
+      {
+        "name": "Risky Ruins",
+        "imageUrl": "source/images/live/trainer-stadium-risky-ruins.png",
+        "type": "Stadium",
+        "effect": "Whenever any player puts a Basic non-Darkness Pokémon onto their Bench during their turn, place 2 damage counters on that Pokémon.",
+        "additionalInfo": "You may play only 1 Stadium card during your turn. Put it next to the Active Spot, and discard it if another Stadium comes into play. A Stadium with the same name can't be played.",
+        "id": "card-mxm1ss6c-1dhckc1s"
       },
       {
         "name": "Powerglass",
@@ -1331,6 +1347,14 @@
         "effect": "The Retreat Cost of the Pokémon this card is attached to is 2 less.",
         "additionalInfo": "You may attach any number of Pokémon Tools to your Pokémon during this turn. You may attach only 1 Pokémon Tool to each Pokémon, and it stays attached.",
         "id": "library-live-5fd1b2421c81a0c9"
+      },
+      {
+        "name": "Punk Helmet",
+        "imageUrl": "source/images/live/trainer-pokemon-tool-punk-helmet.png",
+        "type": "Pokémon Tool",
+        "effect": "If the Darkness Pokémon this card is attached to is in the Active Spot and is damaged by an attack from your opponent's Pokémon (even if this Pokémon is Knocked Out), place 4 damage counters on the Attacking Pokémon.",
+        "additionalInfo": "You may attach any number of Pokémon Tools to your Pokémon during this turn. You may attach only 1 Pokémon Tool to each Pokémon, and it stays attached.",
+        "id": "card-mxm1ymjb-rbj78irx"
       },
       {
         "name": "Maximum Belt",
