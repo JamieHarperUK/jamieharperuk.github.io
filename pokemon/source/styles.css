@@ -216,14 +216,14 @@ p {
 .orbit {
     position: absolute;
     inset: 8%;
-    border: 1px solid #fab10159;
+    border: 1px solid #fab101a6;
     border-radius: 50%;
     transform: rotate(-24deg) scaleY(0.55);
 }
 
 .orbit-two {
     inset: 18% 0;
-    border-color: #fab10159;
+    border-color: #fab101a6;
     transform: rotate(38deg) scaleY(0.67);
 }
 
@@ -272,7 +272,7 @@ p {
 
 .spark {
     position: absolute;
-    color: var(--yellow);
+    color: #ffffff;
 }
 
 .spark-one {
@@ -284,7 +284,7 @@ p {
 .spark-two {
     bottom: 21%;
     left: 5%;
-    color: var(--blue);
+    color: #ffffff;
     font-size: 27px;
 }
 
