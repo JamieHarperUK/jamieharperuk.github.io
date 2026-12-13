@@ -138,7 +138,7 @@ select {
     position: relative;
     z-index: 1;
     width: 55%;
-    padding: 56px 0 75px;
+    padding: 40px 0 60px;
 }
 
 .eyebrow,
@@ -153,13 +153,13 @@ select {
 .eyebrow {
     display: flex;
     align-items: center;
-    gap: 11px;
-    margin: 0 0 24px;
+    gap: 81px;
+    margin: 0 0 12px;
 }
 
 .eyebrow-line {
     display: inline-block;
-    width: 27px;
+    width: 10px;
     height: 1px;
     background: var(--mint);
 }
@@ -202,6 +202,11 @@ p {
     color: var(--mint);
     margin-left: 13px;
     font-size: 17px;
+}
+
+.text-link:hover {
+    color: var(--mint);
+    border-color: var(--mint);
 }
 
 .hero-art {
