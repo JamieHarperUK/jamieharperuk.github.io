@@ -999,9 +999,21 @@ p {
     }
 }
 
+@keyframes slide-in {
+    from {
+        translate: 150vw 0;
+        scale: 200% 1;
+    }
+
+    to {
+        translate: 0 0;
+        scale: 100% 1;
+    }
+}
+
 @media (prefers-reduced-motion: no-preference) {
     .hero-orb {
-        animation: float 7s ease-in-out infinite;
+        animation: float 3s ease-in-out infinite;
     }
 
     @keyframes float {
