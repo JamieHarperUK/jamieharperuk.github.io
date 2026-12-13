@@ -218,7 +218,7 @@ p {
     transform: translateY(-53%);
 }
 
-@keyframes obit-rotate-right {
+@keyframes orbit-rotate-right {
     from {
         transform: rotate(0deg);
     }
@@ -228,7 +228,7 @@ p {
     }
 }
 
-@keyframes obit-rotate-left {
+@keyframes orbit-rotate-left {
     from {
         transform: rotate(0deg);
     }
@@ -246,10 +246,15 @@ p {
     transform: rotate(-24deg) scaleY(0.55);
 }
 
+.orbit-one {
+    animation: orbit-rotate-right 50s linear infinite;
+}
+
 .orbit-two {
     inset: 18% 0;
     border-color: #fab101a6;
     transform: rotate(38deg) scaleY(0.67);
+    animation: orbit-rotate-left 50s linear infinite;
 }
 
 .hero-orb {
