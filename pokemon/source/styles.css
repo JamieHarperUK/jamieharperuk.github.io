@@ -664,6 +664,14 @@ p {
     margin: 0;
 }
 
+p.event-organiser {
+    text-decoration: underline;
+}
+
+p.event-organiser a:hover {
+    color: var(--yellow);
+}
+
 .event-result {
     display: flex;
     flex-direction: column;
