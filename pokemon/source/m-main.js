@@ -1584,6 +1584,8 @@
             ? {
                 ...oldEvent,
                 name: document.getElementById("event-name").value.trim(),
+                organiser: document.getElementById("event-organiser").value.trim(),
+                organiser_url: document.getElementById("event-organiser-url").value.trim(),
                 format: document.getElementById("event-division").value.trim(),
                 date: document.getElementById("event-period").value.trim(),
                 result: document.getElementById("event-points").value.trim(),
