@@ -1259,7 +1259,7 @@ p.event-organiser a:hover {
 }
 
 .route-heading {
-    padding: 69px 0 34px;
+    padding: 40px 0 34px;
 }
 
 .route-heading h1 {
@@ -1286,7 +1286,7 @@ p.event-organiser a:hover {
 }
 
 .detail-section {
-    padding: 39px 0 56px;
+    padding: 40px 0 56px;
     border-top: 1px solid var(--line);
 }
 
@@ -1312,13 +1312,13 @@ p.event-organiser a:hover {
 }
 
 .route-page>.deck-grid {
-    padding: 0 0 86px;
+    padding: 0 0 40px;
 }
 
 .disclaimer-card {
     display: grid;
     gap: 0;
-    margin-bottom: 88px;
+    margin-bottom: 40px;
     border: 1px solid var(--line);
     background: linear-gradient(140deg, rgba(255, 255, 255, 0.035), transparent 50%), var(--panel);
 }
@@ -1815,7 +1815,7 @@ p.event-organiser a:hover {
 .pokemmo-region-list {
     display: grid;
     gap: 20px;
-    padding: 0 0 86px;
+    padding: 0 0 40px;
 }
 
 .pokemmo-region-card {
