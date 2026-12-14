@@ -1,4 +1,10 @@
 <!DOCTYPE html>
+<!--
+    Social Usernames
+    - - - - - - - - -
+    X (Twitter) : JamieHarperUK
+    Discord     : netninja1
+-->
 <html lang="en">
     <head>
         <meta charset="UTF-8">
@@ -236,7 +242,12 @@
 
             <footer class="site-footer">
                 <a class="wordmark" href="#/"><span class="wordmark-ball" aria-hidden="true"></span><span>JH<span class="wordmark-dot">.</span>POKÉMON</span></a>
-                <p>Fan-made, unofficial, and made for the love of the game.</p>
+                <p>
+                    Fan-made, unofficial, and made for the love of the game.<br>
+                    <span class="social-icons">
+
+                    </span>
+                </p>
                 <a href="#/disclaimer">Disclaimer <span aria-hidden="true">↗</span></a>
             </footer>
         </div>
@@ -273,6 +284,20 @@
                     <button class="published-dialog-close" type="button" data-close-published-dialog="published-library-dialog" aria-label="Close card library">×</button>
                 </div>
                 <div class="published-deck-cards" id="published-library-cards"></div>
+            </div>
+        </dialog>
+        <dialog class="published-dialog social-dialog" id="social-dialog" aria-labelledby="social-dialog-title">
+            <div class="published-dialog-inner">
+                <div class="published-dialog-heading">
+                    <div>
+                        <span class="published-deck-format">SOCIAL PROFILE</span>
+                        <h2 id="social-dialog-title"></h2>
+                    </div>
+                    <button class="published-dialog-close" id="social-dialog-close" type="button" aria-label="Close social details">×</button>
+                </div>
+                <p class="social-dialog-username" id="social-dialog-username"></p>
+                <div class="social-dialog-actions" id="social-dialog-actions"></div>
+                <p class="social-dialog-status" id="social-dialog-status" role="status" aria-live="polite"></p>
             </div>
         </dialog>
         <script>

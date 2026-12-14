@@ -17,6 +17,19 @@ function legacyLibraryCardId(format, index, card) {
     }
     return "legacy-" + format + "-" + (hash >>> 0).toString(36);
 }
+const siteSocials = {
+    // Data for dynamic social modals.
+    /*
+        - If 1 or more of a social's elements are set then the relevant icon shows in footer.
+        - Clicking the icon opens a small modal.
+        - If JUST the Username is set, then there is ONLY a button to copy it to clipboard.
+        - If Username AND URL are set, then there is a button to copy the username AND a button to open the URL in a new tab.
+    */
+    twitter: { username: "JamieHarperUK", url: "https://twitter.com/JamieHarperUK" },
+    facebook: { username: null, url: null },
+    instagram: { username: null, url: null },
+    discord: { username: "netninja1", url: null }
+};
 const routeTitles = {
     "/": "Pokémon journey — Jamie Harper",
     "/formats/live": "Pokémon TCG Live — Jamie Harper",
@@ -37,6 +50,93 @@ function makeElement(tag, className, text) {
 
 function displayValue(value, fallback = "—") {
     return value === null || value === undefined || value === "" ? fallback : String(value);
+}
+
+const socialPlatforms = {
+    twitter: { name: "X / Twitter", icon: "X" },
+    facebook: { name: "Facebook", icon: "f" },
+    instagram: { name: "Instagram", icon: "◎" },
+    discord: { name: "Discord", icon: "D" }
+};
+
+function getSocialDetails(social) {
+    const username = typeof social.username === "string" ? social.username.trim() : "";
+    const rawUrl = typeof social.url === "string" ? social.url.trim() : "";
+    let url = "";
+    if (rawUrl) {
+        const link = document.createElement("a");
+        link.href = rawUrl;
+        if (link.protocol === "http:" || link.protocol === "https:") url = link.href;
+    }
+    return { username, url };
+}
+
+function openSiteSocialDialog(key) {
+    const platform = socialPlatforms[key];
+    const details = getSocialDetails(siteSocials[key]);
+    const dialog = document.getElementById("social-dialog");
+    const username = document.getElementById("social-dialog-username");
+    const actions = document.getElementById("social-dialog-actions");
+    const status = document.getElementById("social-dialog-status");
+
+    document.getElementById("social-dialog-title").textContent = platform.name;
+    username.replaceChildren();
+    actions.replaceChildren();
+    status.textContent = "";
+
+    if (details.username) {
+        username.append(
+            document.createTextNode("Username: "),
+            makeElement("code", "", details.username)
+        );
+        const copyButton = makeElement("button", "social-dialog-action", "Copy username");
+        copyButton.type = "button";
+        copyButton.addEventListener("click", () => {
+            if (!navigator.clipboard || !navigator.clipboard.writeText) {
+                status.textContent = "Clipboard access is unavailable. Select the username above to copy it.";
+                return;
+            }
+            navigator.clipboard.writeText(details.username).then(
+                () => { status.textContent = "Username copied."; },
+                () => { status.textContent = "Could not copy automatically. Select the username above to copy it."; }
+            );
+        });
+        actions.append(copyButton);
+    }
+
+    if (details.url) {
+        const profileLink = makeElement("a", "social-dialog-action", "Open profile");
+        profileLink.href = details.url;
+        profileLink.target = "_blank";
+        profileLink.rel = "noopener noreferrer";
+        actions.append(profileLink);
+    }
+
+    dialog.showModal();
+}
+
+function initSiteSocials() {
+    const container = document.querySelector(".social-icons");
+    const dialog = document.getElementById("social-dialog");
+    container.replaceChildren();
+
+    Object.entries(siteSocials).forEach(([key, social]) => {
+        const platform = socialPlatforms[key];
+        const details = getSocialDetails(social);
+        if (!platform || (!details.username && !details.url)) return;
+
+        const button = makeElement("button", "social-icon");
+        button.type = "button";
+        button.setAttribute("aria-label", "View " + platform.name + " details");
+        button.append(makeElement("span", "", platform.icon));
+        button.addEventListener("click", () => openSiteSocialDialog(key));
+        container.append(button);
+    });
+
+    document.getElementById("social-dialog-close").addEventListener("click", () => dialog.close());
+    dialog.addEventListener("click", event => {
+        if (event.target === dialog) dialog.close();
+    });
 }
 
 function makeOrganiserDetails(event) {
@@ -667,6 +767,7 @@ function initNavigation() {
 
 async function init() {
     initNavigation();
+    initSiteSocials();
     try {
         const [recordData, hallResponse, pokemmoResponse, cardLibraryResponse] = await Promise.all([
             loadRecords(),

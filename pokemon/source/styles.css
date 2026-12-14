@@ -246,13 +246,6 @@ p {
     transform: rotate(-24deg) scaleY(0.55);
 }
 
-/*
-.orbit-one {
-    transform: rotate(-24deg) scaleY(0.55);
-    animation: orbit-rotate-right 50s linear infinite;
-}
-*/
-
 .orbit-two {
     inset: 18% 0;
     border-color: #fab101a6;
@@ -845,8 +838,90 @@ p.event-organiser a:hover {
     margin: 0;
 }
 
+.social-icons {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    margin-top: 9px;
+}
+
+.social-icon {
+    display: inline-grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    color: var(--paper);
+    background: rgba(255, 255, 255, 0.035);
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    font: 700 14px "Space Grotesk", sans-serif;
+    cursor: pointer;
+    transition: color 160ms ease, border-color 160ms ease, background 160ms ease;
+}
+
+.social-icon:hover {
+    color: var(--mint);
+    border-color: var(--mint);
+    background: rgba(167, 243, 208, 0.08);
+}
+
+.social-icon:focus-visible,
+.social-dialog-action:focus-visible {
+    outline: 2px solid var(--mint);
+    outline-offset: 3px;
+}
+
 .site-footer>a:last-child {
     color: var(--mint);
+}
+
+.social-dialog {
+    width: min(390px, calc(100vw - 28px));
+}
+
+.social-dialog-username {
+    margin: 0 0 16px;
+    color: #aab4c3;
+    font-size: 12px;
+}
+
+.social-dialog-username code {
+    margin-left: 5px;
+    color: var(--paper);
+    font: 500 12px "Space Grotesk", sans-serif;
+}
+
+.social-dialog-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+}
+
+.social-dialog-action {
+    display: inline-flex;
+    align-items: center;
+    min-height: 38px;
+    padding: 0 13px;
+    color: var(--paper);
+    background: rgba(255, 255, 255, 0.035);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    font: 600 11px "DM Sans", sans-serif;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.social-dialog-action:hover {
+    color: var(--mint);
+    border-color: var(--mint);
+}
+
+.social-dialog-status {
+    min-height: 1.4em;
+    margin: 12px 0 0;
+    color: #aab4c3;
+    font-size: 11px;
 }
 
 @media (max-width: 800px) {
