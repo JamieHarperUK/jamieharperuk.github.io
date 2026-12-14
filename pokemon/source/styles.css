@@ -1304,7 +1304,7 @@ p.event-organiser a:hover {
 
 .hall-route-section {
     min-height: 320px;
-    margin-bottom: 82px;
+    margin-bottom: 0;
 }
 
 .hall-route-section .empty-state {
@@ -1437,7 +1437,7 @@ p.event-organiser a:hover {
     }
 
     .hall-route-section {
-        margin: 0 -5.6% 62px;
+        margin: 0 -5.6%;
     }
 }
 
@@ -1464,7 +1464,7 @@ p.event-organiser a:hover {
     }
 
     .hall-route-section {
-        margin: 0 -5.6% 52px;
+        margin: 0 -5.6%;
     }
 }
 

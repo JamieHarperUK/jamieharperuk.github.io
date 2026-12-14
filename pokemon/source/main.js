@@ -396,6 +396,41 @@ function makeHallEvent(event, isMilestone = false) {
     return item;
 };
 
+function parseHallDate(value) {
+    if (typeof value !== "string" || !value.trim()) return null;
+    const normalizedDate = value
+        .trim()
+        .replace(/^[A-Za-z]+,\s*/, "")
+        .replace(/\s+-\s+/, " ");
+    const timestamp = Date.parse(normalizedDate);
+    return Number.isNaN(timestamp) ? null : timestamp;
+};
+
+function hallEventTimestamp(event) {
+    const eventDate = parseHallDate(event.date);
+    if (eventDate !== null) return eventDate;
+    const updatedDate = parseHallDate(event.last_updated);
+    return updatedDate === null ? Number.NEGATIVE_INFINITY : updatedDate;
+};
+
+function partitionHallEvents(entries) {
+    const upcoming = [];
+    const past = [];
+
+    entries.forEach((event, index) => {
+        if (String(event.result || "").trim().toUpperCase() === "TBD") {
+            upcoming.push(event);
+        } else {
+            past.push({ event, index, timestamp: hallEventTimestamp(event) });
+        }
+    });
+
+    past.sort((first, second) =>
+        second.timestamp - first.timestamp || first.index - second.index
+    );
+    return { upcoming, past: past.map(item => item.event) };
+};
+
 function resolveDeckCard(deckCard, format) {
     if (!deckCard || typeof deckCard !== "object" || !deckCard.cardId) return deckCard || {};
     const formatCards = cardLibrary.cards[format.key] || [];
@@ -691,17 +726,24 @@ function render(recordsByKey, hallOfFame, pokemmoData) {
         ));
     }
 
-    const hallEventList = document.getElementById("hall-events");
-    hallEventList.replaceChildren();
     const hallEntries = Array.isArray(hallOfFame) ? hallOfFame : [];
-    if (hallEntries.length) {
-        hallEntries.forEach(event => hallEventList.append(makeHallEvent(event, true)));
+    const hallEventGroups = partitionHallEvents(hallEntries);
+    const upcomingList = document.getElementById("hall-upcoming-events");
+    upcomingList.replaceChildren();
+    if (hallEventGroups.upcoming.length) {
+        hallEventGroups.upcoming.forEach(event => upcomingList.append(makeHallEvent(event, true)));
     } else {
-        hallEventList.append(makeEmptyState(
-            "No entries yet.",
-            "This Hall of Fame is waiting for its first milestone."
+        upcomingList.append(makeEmptyState(
+            "No upcoming tournaments.",
+            "Tournaments marked TBD will appear here."
         ));
     }
+
+    const pastSection = document.getElementById("hall-past-section");
+    const pastList = document.getElementById("hall-past-events");
+    pastSection.hidden = !hallEventGroups.past.length;
+    pastList.replaceChildren();
+    hallEventGroups.past.forEach(event => pastList.append(makeHallEvent(event, true)));
 
     document.getElementById("format-count").textContent = String(records.length + 1);
     renderPokeMMO(pokemmoData);
