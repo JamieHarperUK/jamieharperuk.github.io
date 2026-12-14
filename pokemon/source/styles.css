@@ -1303,7 +1303,7 @@ p.event-organiser a:hover {
 }
 
 .hall-route-section {
-    min-height: 320px;
+    min-height: fit-content;
     margin-bottom: 0;
 }
 
