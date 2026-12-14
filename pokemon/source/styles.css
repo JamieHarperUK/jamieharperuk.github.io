@@ -109,9 +109,12 @@ select {
     font-size: 13px;
 }
 
-.site-header nav a:hover,
-.site-footer a:hover {
+.site-header nav a:hover {
     color: var(--red);
+}
+
+.site-footer a:hover {
+    color: var(--mint);
 }
 
 .manage-link {
@@ -836,6 +839,7 @@ p.event-organiser a:hover {
 
 .site-footer p {
     margin: 0;
+    text-align: center;
 }
 
 .social-icons {
@@ -864,6 +868,12 @@ p.event-organiser a:hover {
     color: var(--mint);
     border-color: var(--mint);
     background: rgba(167, 243, 208, 0.08);
+}
+
+.social-icon svg {
+    display: block;
+    width: 18px;
+    height: 18px;
 }
 
 .social-icon:focus-visible,
@@ -918,7 +928,7 @@ p.event-organiser a:hover {
 }
 
 .social-dialog-status {
-    min-height: 1.4em;
+    max-height: fit-content;
     margin: 12px 0 0;
     color: #aab4c3;
     font-size: 11px;
