@@ -8,8 +8,15 @@
         brokerUrl: "https://ghwe.oakshiftsoftware.workers.dev",
         sessionKey: "pokemon-record-editor-session",
         sessionTtlSeconds: 8 * 60 * 60,
-        energyTypes: ["Grass", "Fire", "Water", "Lightning", "Psychic", "Fighting", "Darkness", "Metal", "Fairy", "Dragon", "Colorless"],
-        trainerTypes: ["Item", "Supporter", "Pokémon Tool", "Stadium", "Technical Machine"],
+        energyTypes: [
+            "Grass", "Fire", "Water", "Lightning", 
+            "Psychic", "Fighting", "Darkness", "Metal", 
+            "Fairy", "Dragon", "Colorless", "Special"
+        ],
+        trainerTypes: [
+            "Item", "Supporter", "Pokémon Tool", 
+            "Stadium", "Technical Machine"
+        ],
         regions: pokemmo_regions,
         files: [
             { key: "play", label: "Pokémon TCG Play!", path: "pokemon/source/data/tcg_play.json" },
