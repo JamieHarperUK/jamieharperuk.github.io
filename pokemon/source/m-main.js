@@ -68,6 +68,7 @@
                 "trainer-pokemon-tool-powerglass.png",
                 "trainer-pokemon-tool-punk-helmet.png",
                 "trainer-pokemon-tool-counter-gain.png",
+                "trainer-pokemon-tool-heros-cape.png",
 
                 // Trainer (Stadiums)
                 "trainer-stadium-gravity-mountain.png", 
