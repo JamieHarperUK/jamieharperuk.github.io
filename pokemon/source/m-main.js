@@ -35,12 +35,14 @@
                 "0098-zweilous.png", "0104-gengar-ex.png", "0107-magmortar.png", 
                 "0114-eevee.png", "0119-hydreigon-ex.png", "0123-mega-malamar-ex.png",
                 "0130-moltres.png", "0296-makuhita.png", "0297-hariyama.png", 
-                "0337-lunatone.png", "0338-solrock.png", "0383-groudon.png", 
-                "0447-riolu.png", "0448-mega-Lucario-ex.png", "1014-okidogi.png",
+                "0336-seviper.png", "0337-lunatone.png", "0338-solrock.png", 
+                "0383-groudon.png", "0442-spiritomb.png", "0447-riolu.png", 
+                "0448-mega-Lucario-ex.png", "0717-yveltal.png", "0848-toxel.png", 
+                "0849-toxtricity.png", "1014-okidogi.png",
 
                 // Energy
                 "basic-fighting-energy.png", "basic-darkness-energy.png",
-                "basic-fire-energy.png",
+                "basic-fire-energy.png", "neo-upper-energy.png",
 
                 // Trainer (Items)
                 "trainer-item-night-stretcher.png", "trainer-item-poke-pad.png",
@@ -57,6 +59,7 @@
                 "trainer-pokemon-tool-brave-bangle.png",
                 "trainer-pokemon-tool-powerglass.png",
                 "trainer-pokemon-tool-punk-helmet.png",
+                "trainer-pokemon-tool-counter-gain.png",
 
                 // Trainer (Stadiums)
                 "trainer-stadium-gravity-mountain.png", 
