@@ -1,7 +1,7 @@
 {
   "metadata": {
     "last_updated": "11-12-2026 03:19 GMT",
-    "card_count": 114
+    "card_count": 119
   },
   "cards": {
     "live": [
@@ -362,6 +362,82 @@
           "Colourless x1"
         ],
         "id": "library-live-45cdae8c7bfe5a1d"
+      },
+      {
+        "name": "Spiritomb",
+        "imageUrl": "source/images/live/0442-spiritomb.png",
+        "stage": "Basic",
+        "type": "Darkness",
+        "hp": 80,
+        "ability": "Spiteful Swirl - If your Active Darkness Pokémon is damaged by an attack from your opponent's Active Pokémon (even if your Active Darkness Pokémon is Knocked Out), place 1 damage counter on the Attacking Pokémon.",
+        "attacks": [
+          {
+            "name": "Mountain Breaker",
+            "energyCost": [
+              "Darkness x1"
+            ],
+            "damage": 10,
+            "effect": "Discard the top card of your opponent's deck."
+          }
+        ],
+        "weakness": [
+          "Leaf x2"
+        ],
+        "retreat": [
+          "Colourless x1"
+        ],
+        "id": "card-mxoskh43-un74s4qs"
+      },
+      {
+        "name": "Seviper",
+        "imageUrl": "source/images/live/0336-seviper.png",
+        "stage": "Basic",
+        "type": "Darkness",
+        "hp": 120,
+        "ability": "Excited Power - If you have any Darkness Mega Evolution Pokémon ex in play, attacks used by this Pokémon do 120 more damage to your opponent's Active Pokémon (before applying Weakness and Resistance).",
+        "attacks": [
+          {
+            "name": "Pitch-Black Fangs",
+            "energyCost": [
+              "Darkness x3"
+            ],
+            "damage": 120,
+            "effect": ""
+          }
+        ],
+        "weakness": [
+          "Fighting x2"
+        ],
+        "retreat": [
+          "Colourless x1"
+        ],
+        "id": "card-mxos9orc-uqjble68"
+      },
+      {
+        "name": "Yveltal",
+        "imageUrl": "source/images/live/0717-yveltal.png",
+        "stage": "Basic",
+        "type": "Darkness",
+        "hp": 120,
+        "ability": "Life-Locked - Your opponent's Active Pokémon can't be healed.",
+        "attacks": [
+          {
+            "name": "Dark Cutter",
+            "energyCost": [
+              "Darkness x1",
+              "Colourless x2"
+            ],
+            "damage": 90,
+            "effect": ""
+          }
+        ],
+        "weakness": [
+          "Lightning x2"
+        ],
+        "retreat": [
+          "Colourless x1"
+        ],
+        "id": "card-mxosctzm-563j27o0"
       },
       {
         "name": "Carvanha",
@@ -1287,6 +1363,13 @@
         "id": "library-live-ef4423502dc61434"
       },
       {
+        "name": "Neo Upper Energy",
+        "imageUrl": "source/images/live/neo-upper-energy.png",
+        "type": "Special",
+        "effect": "As long as this card is attached to a Pokémon, it provides 1 Colourless Energy.\n\nIf this card is attached to a Stage 2 Pokémon, this card provides every type of Energy but provides only 2 Energy at a time.",
+        "id": "card-mxos0qbp-b0vn7b6v"
+      },
+      {
         "name": "Boss's Orders",
         "imageUrl": "source/images/live/trainer-supporter-boss-orders.png",
         "type": "Supporter",
@@ -1421,6 +1504,14 @@
         "effect": "If the Darkness Pokémon this card is attached to is in the Active Spot and is damaged by an attack from your opponent's Pokémon (even if this Pokémon is Knocked Out), place 4 damage counters on the Attacking Pokémon.",
         "additionalInfo": "You may attach any number of Pokémon Tools to your Pokémon during this turn. You may attach only 1 Pokémon Tool to each Pokémon, and it stays attached.",
         "id": "card-mxm1ymjb-rbj78irx"
+      },
+      {
+        "name": "Counter Gain",
+        "imageUrl": "source/images/live/trainer-pokemon-tool-counter-gain.png",
+        "type": "Pokémon Tool",
+        "effect": "If you have more Prize cards remaining than your opponent, attacks used by the Pokémon this card is attached to cost 1 less.",
+        "additionalInfo": "You may attach any number of Pokémon Tools to your Pokémon during this turn. You may attach only 1 Pokémon Tool to each Pokémon, and it stays attached.",
+        "id": "card-mxos404f-sk9kvymz"
       },
       {
         "name": "Maximum Belt",
