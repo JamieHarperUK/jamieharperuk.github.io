@@ -18,5 +18,25 @@
     "last_updated": "12 Dec 2026, 17:26",
     "organiser": "Elite Four Meta Center",
     "organiser_url": "https://play.limitlesstcg.com/organizer/2819"
+  },
+  {
+    "name": "The Underground Live",
+    "organiser": "The Underground",
+    "organiser_url": "https://play.limitlesstcg.com/organizer/30",
+    "format": "TCG Live",
+    "date": "Wednesday, 16 December 2026 - 20:00 GMT",
+    "result": "TBD",
+    "description": "Standard Deck Format",
+    "last_updated": "15 Dec 2026, 16:27"
+  },
+  {
+    "name": "Elite Four Fridays",
+    "organiser": "Elite Four Meta Center",
+    "organiser_url": "https://play.limitlesstcg.com/organizer/2819",
+    "format": "TCG Live",
+    "date": "Saturday, 19 December 2026 - 00:00 GMT",
+    "result": "TBD",
+    "description": "Standard Deck Format",
+    "last_updated": "15 Dec 2026, 16:29"
   }
 ]
