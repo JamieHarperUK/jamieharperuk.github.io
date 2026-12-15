@@ -8,6 +8,7 @@
         brokerUrl: "https://ghwe.oakshiftsoftware.workers.dev",
         sessionKey: "pokemon-record-editor-session",
         sessionTtlSeconds: 8 * 60 * 60,
+        pokemonStages: ["Basic", "Stage 1", "Stage 2"],
         energyTypes: [
             "Grass", "Fire", "Water", "Lightning", 
             "Psychic", "Fighting", "Darkness", "Metal", 
@@ -213,7 +214,7 @@
     };
     const knownCardFields = new Set([
         "id", "name", "quantity", "imageUrl", "stage", "type", "hp", "ability",
-        "attacks", "weakness", "retreat", "effect", "additionalInfo"
+        "attacks", "weakness", "resistance", "retreat", "effect", "additionalInfo"
     ]);
 
     function setStatus(element, message, kind) {
@@ -651,8 +652,9 @@
         details.append(title, type);
         const fields = [
             ["Stage", card.stage], ["HP", card.hp], ["Ability", card.ability],
-            ["Effect / rules text", card.effect], ["Additional information", card.additionalInfo],
-            ["Weakness", card.weakness], ["Retreat cost", card.retreat]
+            ["Effect / rules text", card.effect], 
+            ["Additional information", card.additionalInfo], ["Weakness", card.weakness], 
+            ["Resistance", card.resistance], ["Retreat cost", card.retreat]
         ].filter(([, value]) => value !== undefined && value !== null && value !== "" &&
             (!Array.isArray(value) || value.length));
         if (fields.length) {
@@ -1734,6 +1736,7 @@
         document.getElementById("card-effect").value = existing.effect || "";
         document.getElementById("card-additional").value = existing.additionalInfo || "";
         document.getElementById("card-weakness").value = Array.isArray(existing.weakness) ? existing.weakness.join(", ") : "";
+        document.getElementById("card-resistance").value = Array.isArray(existing.resistance) ? existing.resistance.join(", ") : "";
         document.getElementById("card-retreat").value = Array.isArray(existing.retreat) ? existing.retreat.join(", ") : "";
         document.getElementById("attack-list").replaceChildren();
         (Array.isArray(existing.attacks) ? existing.attacks : []).forEach(attack => addAttackRow(attack));
@@ -1854,6 +1857,7 @@
                     };
                 }).filter(attack => attack.name || attack.effect || attack.damage || attack.energyCost.length),
                 weakness: splitList(document.getElementById("card-weakness").value),
+                resistance: splitList(document.getElementById("card-resistance").value),
                 retreat: splitList(document.getElementById("card-retreat").value)
             };
         }

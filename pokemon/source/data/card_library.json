@@ -42,6 +42,7 @@
         "weakness": [
           "Leaf x2"
         ],
+        "resistance": [],
         "retreat": [
           "Colourless x4"
         ],
@@ -67,6 +68,7 @@
         "weakness": [
           "Leaf x2"
         ],
+        "resistance": [],
         "retreat": [
           "Colourless x1"
         ],
@@ -100,6 +102,7 @@
         "weakness": [
           "Psychic x2"
         ],
+        "resistance": [],
         "retreat": [
           "Colourless x2"
         ],
@@ -125,6 +128,7 @@
         "weakness": [
           "Psychic x2"
         ],
+        "resistance": [],
         "retreat": [
           "Colourless x3"
         ],
@@ -159,6 +163,7 @@
         "weakness": [
           "Psychic x2"
         ],
+        "resistance": [],
         "retreat": [
           "Colourless x3"
         ],
@@ -184,6 +189,7 @@
         "weakness": [
           "Psychic x2"
         ],
+        "resistance": [],
         "retreat": [
           "Colourless x2"
         ],
@@ -217,6 +223,7 @@
         "weakness": [
           "Psychic x2"
         ],
+        "resistance": [],
         "retreat": [
           "Colourless x2"
         ],
@@ -242,6 +249,7 @@
         "weakness": [
           "Leaf x2"
         ],
+        "resistance": [],
         "retreat": [
           "Colourless x1"
         ],
@@ -267,6 +275,7 @@
         "weakness": [
           "Fighting x2"
         ],
+        "resistance": [],
         "retreat": [
           "Colourless x1"
         ],
@@ -292,6 +301,7 @@
         "weakness": [
           "Leaf x2"
         ],
+        "resistance": [],
         "retreat": [
           "Colourless x1"
         ],
@@ -317,6 +327,7 @@
         "weakness": [
           "Leaf x2"
         ],
+        "resistance": [],
         "retreat": [
           "Colourless x1"
         ],
@@ -358,6 +369,7 @@
         "weakness": [
           "Leaf x2"
         ],
+        "resistance": [],
         "retreat": [
           "Colourless x1"
         ],
@@ -383,6 +395,7 @@
         "weakness": [
           "Leaf x2"
         ],
+        "resistance": [],
         "retreat": [
           "Colourless x1"
         ],
@@ -408,6 +421,7 @@
         "weakness": [
           "Fighting x2"
         ],
+        "resistance": [],
         "retreat": [
           "Colourless x1"
         ],
@@ -434,6 +448,7 @@
         "weakness": [
           "Lightning x2"
         ],
+        "resistance": [],
         "retreat": [
           "Colourless x1"
         ],
@@ -459,6 +474,7 @@
         "weakness": [
           "Leaf x2"
         ],
+        "resistance": [],
         "retreat": [
           "Colourless x1"
         ],
@@ -492,6 +508,7 @@
         "weakness": [
           "Leaf x2"
         ],
+        "resistance": [],
         "retreat": [],
         "id": "library-live-b18e7d7f2a45dfc6"
       },
@@ -524,6 +541,7 @@
         "weakness": [
           "Leaf x2"
         ],
+        "resistance": [],
         "retreat": [
           "Colourless x2"
         ],
@@ -549,6 +567,7 @@
         "weakness": [
           "Fighting x2"
         ],
+        "resistance": [],
         "retreat": [
           "Colourless x1"
         ],
@@ -574,6 +593,7 @@
         "weakness": [
           "Fighting x2"
         ],
+        "resistance": [],
         "retreat": [
           "Colourless x1"
         ],
@@ -599,6 +619,7 @@
         "weakness": [
           "Fighting x2"
         ],
+        "resistance": [],
         "retreat": [
           "Colourless x2"
         ],
@@ -632,6 +653,7 @@
         "weakness": [
           "Leaf x2"
         ],
+        "resistance": [],
         "retreat": [
           "Colourless x2"
         ],
@@ -657,6 +679,7 @@
         "weakness": [
           "Leaf x2"
         ],
+        "resistance": [],
         "retreat": [
           "Colourless x1"
         ],
@@ -682,6 +705,7 @@
         "weakness": [
           "Fighting x2"
         ],
+        "resistance": [],
         "retreat": [
           "Colourless x1"
         ],
@@ -707,6 +731,7 @@
         "weakness": [
           "Leaf x2"
         ],
+        "resistance": [],
         "retreat": [
           "Colourless x1"
         ],
@@ -741,6 +766,7 @@
         "weakness": [
           "Leaf x2"
         ],
+        "resistance": [],
         "retreat": [
           "Colourless x1"
         ],
@@ -774,6 +800,7 @@
         "weakness": [
           "Leaf x2"
         ],
+        "resistance": [],
         "retreat": [
           "Colourless x1"
         ],
@@ -807,6 +834,7 @@
         "weakness": [
           "Leaf x2"
         ],
+        "resistance": [],
         "retreat": [
           "Colourless x2"
         ],
@@ -841,6 +869,7 @@
         "weakness": [
           "Leaf x2"
         ],
+        "resistance": [],
         "retreat": [
           "Colourless x2"
         ],
@@ -875,6 +904,7 @@
         "weakness": [
           "Leaf x2"
         ],
+        "resistance": [],
         "retreat": [
           "Colourless x2"
         ],
@@ -912,6 +942,7 @@
         "weakness": [
           "Leaf x2"
         ],
+        "resistance": [],
         "retreat": [
           "Colourless x3"
         ],
@@ -945,6 +976,7 @@
         "weakness": [
           "Fighting x2"
         ],
+        "resistance": [],
         "retreat": [
           "Colourless x1"
         ],
@@ -971,6 +1003,7 @@
         "weakness": [
           "Leaf x2"
         ],
+        "resistance": [],
         "retreat": [
           "Colourless x2"
         ],
@@ -1004,6 +1037,7 @@
         "weakness": [
           "Water x2"
         ],
+        "resistance": [],
         "retreat": [
           "Colourless x1"
         ],
@@ -1039,6 +1073,7 @@
         "weakness": [
           "Water x2"
         ],
+        "resistance": [],
         "retreat": [
           "Colourless x1"
         ],
@@ -1072,6 +1107,7 @@
         "weakness": [
           "Water x2"
         ],
+        "resistance": [],
         "retreat": [
           "Colourless x2"
         ],
@@ -1107,6 +1143,7 @@
         "weakness": [
           "Water x2"
         ],
+        "resistance": [],
         "retreat": [
           "Colourless x4"
         ],
@@ -1133,6 +1170,7 @@
         "weakness": [
           "Water x2"
         ],
+        "resistance": [],
         "retreat": [
           "Colourless x2"
         ],
@@ -1159,6 +1197,7 @@
         "weakness": [
           "Water x2"
         ],
+        "resistance": [],
         "retreat": [
           "Colourless x3"
         ],
@@ -1185,6 +1224,7 @@
         "weakness": [
           "Water x2"
         ],
+        "resistance": [],
         "retreat": [
           "Colourless x1"
         ],
@@ -1220,6 +1260,7 @@
         "weakness": [
           "Water x2"
         ],
+        "resistance": [],
         "retreat": [
           "Colourless x2"
         ],
@@ -1245,6 +1286,7 @@
         "weakness": [
           "Water x2"
         ],
+        "resistance": [],
         "retreat": [
           "Colourless x1"
         ],
@@ -1279,6 +1321,7 @@
         "weakness": [
           "Water x2"
         ],
+        "resistance": [],
         "retreat": [
           "Colourless x2"
         ],
@@ -1305,6 +1348,7 @@
         "weakness": [
           "Water x2"
         ],
+        "resistance": [],
         "retreat": [
           "Colourless x1"
         ],
@@ -1331,6 +1375,7 @@
         "weakness": [
           "Water x2"
         ],
+        "resistance": [],
         "retreat": [
           "Colourless x2"
         ],
@@ -1357,6 +1402,7 @@
         "weakness": [
           "Water x2"
         ],
+        "resistance": [],
         "retreat": [
           "Colourless x2"
         ],

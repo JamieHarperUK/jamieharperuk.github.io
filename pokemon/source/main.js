@@ -579,6 +579,7 @@ function openPublishedCardDialog(card, format) {
     appendDetail(details, "Effect / rules text", card.effect);
     appendDetail(details, "Additional information", card.additionalInfo);
     appendDetail(details, "Weakness", card.weakness);
+    appendDetail(details, "Resistance", card.resistance);
     appendDetail(details, "Retreat cost", card.retreat);
 
     if (Array.isArray(card.attacks) && card.attacks.length) {
