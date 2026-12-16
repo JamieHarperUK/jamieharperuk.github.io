@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="shortcut icon" href="source/rso-logo.png" type="image/png">
+        <meta name="theme-color" content="#171a1b">
+        <meta name="description" content="Raider Support Operations is a fan-created ARC Raiders group built around teamwork, field support, and learning together.">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="source/styles.css">
+        <title>Raider Support Operations [RSO] - ARC Raiders Clan</title>
+        <script src="source/main.js" defer></script>
+    </head>
+
+    <body>
+        <div class="page-shell">
+            <header class="site-header">
+                <a class="brand" href="#home" aria-label="Raider Support Operations home">
+                    <img src="source/rso-logo.png" alt="RSO shield logo" width="48" height="48">
+                    <span class="brand-copy"><strong>RSO</strong><small>RAIDER SUPPORT OPERATIONS</small></span>
+                </a>
+                <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open navigation">
+                    <span></span><span></span>
+                </button>
+                <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
+                    <a href="#roster">Roster</a>
+                    <a href="#structure">Structure</a>
+                    <a href="#roles">Field roles</a>
+                    <a class="nav-cta" href="#join">Join the operation <span aria-hidden="true">↗</span></a>
+                </nav>
+            </header>
+
+            <main>
+                <section class="hero" id="home" aria-labelledby="hero-title">
+                    <div class="hero-copy">
+                        <p class="eyebrow"><span class="signal-dot"></span> INDEPENDENT ARC RAIDERS COMMUNITY</p>
+                        <h1 id="hero-title">No raider<br>left <span>behind.</span></h1>
+                        <p class="hero-description">A support-first crew for the Rust Belt. We deploy together, share what we know, and make every run count.</p>
+                        <div class="hero-actions">
+                            <a class="button button-primary" href="#join">Find your place <span aria-hidden="true">↗</span></a>
+                            <a class="text-link" href="#roster">Meet the roster <span aria-hidden="true">↓</span></a>
+                        </div>
+                        <div class="hero-stats" aria-label="Group overview">
+                            <div><strong id="member-count">—</strong><span>ON THE ROSTER</span></div>
+                            <i aria-hidden="true"></i>
+                            <div><strong id="cadre-count">—</strong><span>ACTIVE CADRE</span></div>
+                            <i aria-hidden="true"></i>
+                            <div><strong>ONE</strong><span>CREW, EVERY RUN</span></div>
+                        </div>
+                    </div>
+                    <div class="hero-mark" aria-label="Raider Support Operations emblem">
+                        <span class="mark-index">FIELD UNIT / 01</span>
+                        <svg class="hero-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="RSO logo">
+                            <circle cx="200" cy="200" r="190" fill="#18191C" stroke="#D9A036" stroke-width="10" />
+                            <circle cx="200" cy="200" r="176" fill="none" stroke="#E6E1D6" stroke-width="2" stroke-dasharray="6,4" />
+                            <defs><clipPath id="innerCircle"><circle cx="200" cy="200" r="172" /></clipPath></defs>
+                            <g clip-path="url(#innerCircle)">
+                                <polygon points="0,330 400,150 400,180 0,360" fill="#C83E2B" />
+                                <polygon points="0,360 400,180 400,210 0,390" fill="#E07A28" />
+                                <polygon points="0,390 400,210 400,240 0,420" fill="#E6B333" />
+                                <polygon points="0,420 400,240 400,270 0,450" fill="#3B8EA5" />
+                            </g>
+                            <path d="M200 62 L262 88 L262 145 C262 185 200 215 200 215 C200 215 138 185 138 145 L138 88 Z" fill="#18191C" stroke="#E6E1D6" stroke-width="6" />
+                            <rect x="190" y="102" width="20" height="68" rx="2" fill="#C83E2B" />
+                            <rect x="166" y="126" width="68" height="20" rx="2" fill="#C83E2B" />
+                            <text x="200" y="295" font-family="'Avant Garde', 'Century Gothic', Arial, sans-serif" font-weight="900" font-size="76" letter-spacing="6" fill="#E6E1D6" text-anchor="middle">RSO</text>
+                            <rect x="65" y="312" width="270" height="24" rx="4" fill="#18191C" stroke="#D9A036" stroke-width="2" />
+                            <text x="200" y="328" font-family="monospace, sans-serif" font-weight="bold" font-size="12" letter-spacing="2" fill="#D9A036" text-anchor="middle">RAIDER SUPPORT OPS</text>
+                        </svg>
+                        <span class="mark-caption">RAIDER SUPPORT OPERATIONS <b>·</b> EST. IN THE FIELD</span>
+                    </div>
+                    <div class="hero-footer"><span>FIELD NOTES / RSO</span><span>CO-OP FIRST. ALWAYS.</span></div>
+                </section>
+
+                <section class="roster-section content-wrap" id="roster" aria-labelledby="roster-title">
+                    <div class="section-heading">
+                        <div><p class="eyebrow">01 / THE PEOPLE</p><h2 id="roster-title">On the roster<span class="heading-mark">.</span></h2></div>
+                        <p class="section-intro">Every successful extraction starts with people you can count on. Get to know the crew.</p>
+                    </div>
+                    <div class="roster-toolbar">
+                        <div class="roster-summary"><span class="live-dot"></span><span id="roster-status" aria-live="polite">Loading roster</span></div>
+                        <div class="roster-controls">
+                            <label class="search-field"><span class="sr-only">Search roster</span><span aria-hidden="true">⌕</span><input id="roster-search" type="search" placeholder="Find an operative" autocomplete="off"></label>
+                            <label class="filter-field"><span class="sr-only">Filter roster by cadre</span><select id="cadre-filter"><option value="all">All cadres</option></select></label>
+                        </div>
+                    </div>
+                    <div class="roster-grid" id="roster-grid" aria-live="polite"></div>
+                    <p class="roster-updated" id="roster-updated"></p>
+                </section>
+
+                <section class="structure-section" id="structure" aria-labelledby="structure-title">
+                    <div class="content-wrap">
+                        <div class="section-heading section-heading-light">
+                            <div><p class="eyebrow">02 / HOW WE OPERATE</p><h2 id="structure-title">Built to back<br>each other up<span class="heading-mark">.</span></h2></div>
+                            <p class="section-intro">Clear leadership, room to grow, and a place for every kind of raider. Our structure keeps the squad moving as one.</p>
+                        </div>
+                        <div class="structure-grid">
+                            <div class="rank-panel">
+                                <div class="panel-label"><span>RANKING / 04 TIERS</span><span aria-hidden="true">↘</span></div>
+                                <div class="rank-list" id="rank-list"></div>
+                            </div>
+                            <div class="cadre-panel">
+                                <div class="panel-label"><span>FIELD UNITS</span><span id="cadre-panel-count">01</span></div>
+                                <div class="cadre-list" id="cadre-list"></div>
+                                <div class="squad-note"><span class="note-symbol">+</span><p><strong>Room to grow.</strong> Cadres can support up to four squads, with at least one squad in every unit.</p></div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="roles-section content-wrap" id="roles" aria-labelledby="roles-title">
+                    <div class="section-heading">
+                        <div><p class="eyebrow">03 / YOUR LOADOUT</p><h2 id="roles-title">Different skills.<br>Same side<span class="heading-mark">.</span></h2></div>
+                        <p class="section-intro">A good squad is more than firepower. Bring what you’re good at, or find something new to learn.</p>
+                    </div>
+                    <div class="role-grid" id="role-grid"></div>
+                </section>
+
+                <section class="join-section" id="join" aria-labelledby="join-title">
+                    <div class="join-inner content-wrap">
+                        <div class="join-copy"><p class="eyebrow">04 / DEPLOY WITH US</p><h2 id="join-title">Your next run<br>starts <span>here.</span></h2><p>Tell us a little about your playstyle. We’ll prepare an intro you can share with the RSO crew.</p></div>
+                        <form class="join-form" id="join-form">
+                            <label for="join-name">In-game name</label>
+                            <input id="join-name" name="name" type="text" placeholder="Your raider name" maxlength="40" required>
+                            <label for="join-role">Role that sounds like you</label>
+                            <select id="join-role" name="role" required><option value="">Choose a field role</option></select>
+                            <button class="button button-primary" type="submit"><span>Copy my intro</span><span aria-hidden="true">↗</span></button>
+                            <p class="form-feedback" id="form-feedback" aria-live="polite">No account or sign-up required.</p>
+                        </form>
+                    </div>
+                    <div class="join-stamp" aria-hidden="true">RSO<br><span>READY WHEN YOU ARE</span></div>
+                </section>
+            </main>
+
+            <footer class="site-footer content-wrap">
+                <a class="footer-brand" href="#home"><img src="source/rso-logo.png" alt="" width="38" height="38"><span>RAIDER SUPPORT OPERATIONS</span></a>
+                <p>Fan-created community. Not affiliated with Embark Studios.</p>
+                <a class="back-top" href="#home">BACK TO TOP <span aria-hidden="true">↑</span></a>
+            </footer>
+        </div>
+    </body>
+</html>
