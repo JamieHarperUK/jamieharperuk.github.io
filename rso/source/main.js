@@ -1,3 +1,4 @@
+// - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - //
 const clanConfig = {
     info: {
         name: "Raider Support Operations",
@@ -53,6 +54,7 @@ const clanConfig = {
         }
     ]
 };
+// - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - //
 
 const rosterGrid = document.querySelector("#roster-grid");
 const rosterStatus = document.querySelector("#roster-status");
