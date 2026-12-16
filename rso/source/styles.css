@@ -54,6 +54,10 @@ select:focus-visible {
 	overflow: hidden;
 }
 
+main > section[hidden] {
+	display: none !important;
+}
+
 .content-wrap,
 .site-header {
 	width: min(1180px, calc(100% - 88px));
@@ -163,6 +167,24 @@ select:focus-visible {
 
 .nav-cta span {
 	padding-left: 9px;
+}
+
+.primary-nav .nav-discord {
+	padding: 9px 10px;
+	border: 1px solid #657371;
+	color: #e0e5df;
+	font-size: 9px;
+}
+
+.primary-nav .nav-discord[aria-disabled="true"] {
+	border-color: #465050;
+	color: #9da6a2;
+	cursor: default;
+}
+
+.primary-nav .nav-discord:not([aria-disabled="true"]):hover {
+	border-color: var(--teal);
+	background: rgba(59, 142, 165, .16);
 }
 
 .menu-toggle {
@@ -748,6 +770,98 @@ select:focus-visible {
 	padding-bottom: 100px;
 }
 
+.rules-page {
+	min-height: calc(100vh - 168px);
+	padding-block: 74px 82px;
+}
+
+.rules-heading {
+	display: flex;
+	align-items: end;
+	justify-content: space-between;
+	gap: 24px;
+}
+
+.rules-heading .eyebrow {
+	margin-bottom: 14px;
+}
+
+.rules-heading h1 {
+	margin: 0;
+	font: 800 clamp(64px, 8vw, 94px)/.86 var(--display);
+	text-transform: uppercase;
+}
+
+.draft-label {
+	margin-bottom: 7px;
+	padding: 8px 10px;
+	border: 1px solid #c9a657;
+	color: #765d23;
+	font: 500 9px var(--mono);
+	white-space: nowrap;
+}
+
+.rules-intro {
+	max-width: 650px;
+	margin: 23px 0 0;
+	color: #636a67;
+	font-size: 13px;
+	line-height: 1.8;
+}
+
+.rules-list {
+	margin: 35px 0 0;
+	padding: 0;
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	border-top: 1px solid var(--line);
+	list-style: none;
+}
+
+.rules-list li {
+	min-width: 0;
+	padding: 21px 23px 22px 0;
+	display: grid;
+	grid-template-columns: 34px minmax(0, 1fr);
+	align-content: start;
+	gap: 12px;
+	border-bottom: 1px solid var(--line);
+}
+
+.rule-number {
+	padding-top: 3px;
+	color: var(--red);
+	font: 500 10px var(--mono);
+}
+
+.rules-list h2 {
+	margin: 0;
+	font: 700 24px/.95 var(--display);
+	text-transform: uppercase;
+}
+
+.rules-list p {
+	margin: 8px 0 0;
+	color: #666d69;
+	font-size: 11px;
+	line-height: 1.7;
+}
+
+.rules-footer {
+	padding-top: 21px;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 20px;
+}
+
+.rules-footer p {
+	margin: 0;
+	color: #727975;
+	font-size: 10px;
+	line-height: 1.6;
+}
+
 .role-grid {
 	display: grid;
 	grid-template-columns: repeat(5, minmax(0, 1fr));
@@ -837,6 +951,21 @@ select:focus-visible {
 	color: #f2d9d3;
 	font-size: 12px;
 	line-height: 1.8;
+}
+
+.button-discord {
+	margin-top: 22px;
+}
+
+.button-discord[aria-disabled="true"] {
+	border: 1px solid rgba(255, 255, 255, .42);
+	color: #f4e3df;
+	background: rgba(31, 32, 31, .18);
+	cursor: default;
+}
+
+.button-discord[aria-disabled="true"]:hover {
+	transform: none;
 }
 
 .join-form {
@@ -1088,6 +1217,24 @@ select:focus-visible {
 		gap: 0;
 		background: var(--ink);
 		box-shadow: 0 14px 18px rgba(0, 0, 0, .22);
+	}
+
+	.rules-page {
+		min-height: calc(100vh - 150px);
+		padding-block: 58px 65px;
+	}
+
+	.rules-list {
+		grid-template-columns: 1fr;
+	}
+
+	.rules-list li {
+		padding-right: 0;
+	}
+
+	.rules-footer {
+		align-items: start;
+		flex-direction: column;
 	}
 
 	.primary-nav.is-open {

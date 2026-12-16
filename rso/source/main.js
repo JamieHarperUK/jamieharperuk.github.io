@@ -2,7 +2,8 @@ const clanConfig = {
     info: {
         name: "Raider Support Operations",
         tag: "RSO",
-        description: "A support-first fan community for ARC Raiders."
+        description: "A support-first fan community for ARC Raiders.",
+        discordInviteUrl: "https://dc.gg/rso"
     },
     ranks: [
         [
@@ -199,6 +200,59 @@ function setupNavigation() {
     });
 }
 
+function setupHashRoutes() {
+    const rulesPage = document.querySelector("#rules");
+    const homeSections = [...document.querySelectorAll("main > section:not(#rules)")];
+    const homeTitle = document.title;
+
+    function renderRoute() {
+        const isRulesPage = window.location.hash === "#rules";
+        homeSections.forEach((section) => {
+            section.hidden = isRulesPage;
+        });
+        rulesPage.hidden = !isRulesPage;
+        document.title = isRulesPage ? "Server Rules | Raider Support Operations" : homeTitle;
+
+        if (isRulesPage) {
+            window.scrollTo(0, 0);
+            return;
+        }
+
+        const targetId = window.location.hash.slice(1);
+        if (targetId) {
+            requestAnimationFrame(() => document.getElementById(targetId)?.scrollIntoView());
+        } else {
+            window.scrollTo(0, 0);
+        }
+    }
+
+    window.addEventListener("hashchange", renderRoute);
+    renderRoute();
+}
+
+function setupDiscordLinks() {
+    const inviteUrl = clanConfig.info.discordInviteUrl.trim();
+
+    document.querySelectorAll("[data-discord-link]").forEach((link) => {
+        if (!inviteUrl) {
+            link.removeAttribute("href");
+            link.setAttribute("aria-disabled", "true");
+            link.setAttribute("tabindex", "-1");
+            link.textContent = link.dataset.pendingLabel || "Discord invite pending";
+            return;
+        }
+
+        link.href = inviteUrl;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.removeAttribute("aria-disabled");
+        link.removeAttribute("tabindex");
+        const arrow = makeElement("span", "", "↗");
+        arrow.setAttribute("aria-hidden", "true");
+        link.replaceChildren(document.createTextNode("Join the Discord "), arrow);
+    });
+}
+
 async function copyText(text) {
     if (navigator.clipboard && window.isSecureContext) {
         await navigator.clipboard.writeText(text);
@@ -241,5 +295,7 @@ renderRanks();
 renderCadres();
 renderRoles();
 setupNavigation();
+setupHashRoutes();
+setupDiscordLinks();
 setupJoinForm();
 loadRoster();
