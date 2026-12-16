@@ -1165,8 +1165,10 @@ main > section[hidden] {
 	.site-header {
 		min-height: 70px;
 		height: auto;
-		flex-wrap: wrap;
-		align-content: center;
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) 42px;
+		grid-template-rows: 70px auto;
+		align-items: center;
 	}
 
 	.site-header::before,
@@ -1208,8 +1210,8 @@ main > section[hidden] {
 	}
 
 	.primary-nav {
-		position: static;
-		flex: 0 0 calc(100% + 40px);
+		grid-column: 1 / -1;
+		grid-row: 2;
 		margin-inline: -20px;
 		padding: 12px 20px 20px;
 		display: none;
