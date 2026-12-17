@@ -8,20 +8,20 @@ const clanConfig = {
     },
     ranks: [
         [
-            "Coordinator",
-            "The most senior rank within the RSO. Usually responsible for creating or leading a 'Cadre' (a sub-group within the RSO - up to 4 squads, minimum of 1 squad)."
-        ],
-        [
-            "Officer",
-            "A senior rank within the RSO. Trained to effectively lead squads comprised of 'Soldier's and 'Raider's."
+            "Raider",
+            "A new RSO trainee member."
         ],
         [
             "Soldier",
             "The first rank within the RSO. Can usually lead a squad of 'Raider's."
         ],
         [
-            "Raider",
-            "A new RSO trainee member."
+            "Officer",
+            "A senior rank within the RSO. Trained to effectively lead squads comprised of 'Soldier's and 'Raider's."
+        ],
+        [
+            "Coordinator",
+            "The most senior rank within the RSO. Usually responsible for creating or leading a 'Cadre' (a sub-group within the RSO - up to 4 squads, minimum of 1 squad)."
         ]
     ],
     roles: [
@@ -240,7 +240,7 @@ function setupDiscordLinks() {
             link.removeAttribute("href");
             link.setAttribute("aria-disabled", "true");
             link.setAttribute("tabindex", "-1");
-            link.textContent = link.dataset.pendingLabel || "Discord invite pending";
+            link.textContent = link.dataset.pendingLabel || "Discord Link Pending";
             return;
         }
 
@@ -251,7 +251,7 @@ function setupDiscordLinks() {
         link.removeAttribute("tabindex");
         const arrow = makeElement("span", "", "↗");
         arrow.setAttribute("aria-hidden", "true");
-        link.replaceChildren(document.createTextNode("Join the Discord "), arrow);
+        link.replaceChildren(document.createTextNode("Join Discord "), arrow);
     });
 }
 
