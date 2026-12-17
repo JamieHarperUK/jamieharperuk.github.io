@@ -54,6 +54,10 @@ select:focus-visible {
 	overflow: hidden;
 }
 
+main {
+    background-color: #fdfdfd;
+}
+
 main > section[hidden] {
 	display: none !important;
 }
