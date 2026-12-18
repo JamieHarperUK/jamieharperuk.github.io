@@ -1580,7 +1580,6 @@ main > section[hidden] {
 	top: 0;
 	right: 0;
 	content: "";
-	background: linear-gradient(135deg, transparent 49%, var(--amber) 50% 54%, transparent 55%);
 	opacity: .8;
 }
 
@@ -1680,7 +1679,7 @@ main > section[hidden] {
 	right: -7px;
 	bottom: 13px;
 	color: rgba(238, 237, 231, .09);
-	font: 900 48px/.76 var(--display);
+	font: 900 38px/.76 var(--display);
 	text-align: right;
 	transform: rotate(-8deg);
 	pointer-events: none;
