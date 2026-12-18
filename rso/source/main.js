@@ -204,23 +204,32 @@ function setupNavigation() {
 
 function setupHashRoutes() {
     const rulesPage = document.querySelector("#rules");
-    const homeSections = [...document.querySelectorAll("main > section:not(#rules)")];
+    const exchangePage = document.querySelector(".exchange-page");
+    const homeSections = [...document.querySelectorAll("main > section:not(.route-page)")];
     const homeTitle = document.title;
 
     function renderRoute() {
-        const isRulesPage = window.location.hash === "#rules";
+        const hash = window.location.hash;
+        const isRulesPage = hash === "#rules";
+        const isExchangePage = hash === "#exchange" || hash.startsWith("#exchange-");
+        const isStandalonePage = isRulesPage || isExchangePage;
         homeSections.forEach((section) => {
-            section.hidden = isRulesPage;
+            section.hidden = isStandalonePage;
         });
         rulesPage.hidden = !isRulesPage;
-        document.title = isRulesPage ? "Server Rules | Raider Support Operations" : homeTitle;
+        exchangePage.hidden = !isExchangePage;
+        document.title = isRulesPage
+            ? "Server Rules | Raider Support Operations"
+            : isExchangePage
+                ? "The Exchange | Raider Support Operations"
+                : homeTitle;
 
-        if (isRulesPage) {
+        if (isRulesPage || hash === "#exchange") {
             window.scrollTo(0, 0);
             return;
         }
 
-        const targetId = window.location.hash.slice(1);
+        const targetId = hash.slice(1);
         if (targetId) {
             requestAnimationFrame(() => document.getElementById(targetId)?.scrollIntoView());
         } else {

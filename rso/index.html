@@ -38,6 +38,7 @@
                     <a href="#roster">Roster</a>
                     <a href="#structure">Structure</a>
                     <a href="#roles">Field Roles</a>
+                    <a href="#exchange">The Exchange</a>
                     <a href="#rules">Server Rules</a>
                     <a class="discord-link nav-discord" data-discord-link data-pending-label="Discord invite pending" aria-disabled="true" tabindex="-1">Discord Link</a>
                     <a class="nav-cta" href="#join">Join Up <span aria-hidden="true">↗</span></a>
@@ -141,7 +142,7 @@
                     <div class="role-grid" id="role-grid"></div>
                 </section>
 
-                <section class="rules-page content-wrap" id="rules" aria-labelledby="rules-title" hidden>
+                <section class="rules-page route-page content-wrap" id="rules" aria-labelledby="rules-title" hidden>
                     <div class="rules-heading">
                         <div>
                             <p class="eyebrow">RSO / COMMUNITY STANDARDS</p>
@@ -162,6 +163,128 @@
                         <p>These are proposed community rules. The final server rules can replace this draft.</p>
                         <a class="button button-primary" href="#home">Back to operations <span aria-hidden="true">↗</span></a>
                     </div>
+                </section>
+
+                <section class="exchange-page route-page" aria-labelledby="exchange-title" hidden>
+                    <div class="exchange-hero">
+                        <div class="exchange-hero-inner content-wrap">
+                            <div class="exchange-hero-copy">
+                                <p class="eyebrow"><span class="signal-dot"></span> RSO / MEMBER TRADE NETWORK</p>
+                                <h1 id="exchange-title">Trade with<br><span>trust.</span></h1>
+                                <p>A structured way for RSO raiders to post item offers, find a trade partner, and confirm the exchange together.</p>
+                                <div class="hero-actions">
+                                    <a class="button button-primary discord-link" data-discord-link data-pending-label="Discord invite pending" aria-disabled="true" tabindex="-1">Discord Link</a>
+                                    <a class="text-link" href="#exchange-process">How it works <span aria-hidden="true">↓</span></a>
+                                </div>
+                            </div>
+                            <div class="exchange-listing" aria-label="Example Exchange listing">
+                                <div class="exchange-listing-top">
+                                    <span>EXAMPLE / NOT A LIVE LISTING</span>
+                                    <span class="exchange-status"><i></i> OPEN</span>
+                                </div>
+                                <p class="exchange-listing-type">WANT / RESOURCES</p>
+                                <h2>Trade supplies.<br>Extract together.</h2>
+                                <div class="exchange-listing-items">
+                                    <div><span>OFFERING</span><strong>3 x Metal Parts</strong></div>
+                                    <b aria-hidden="true">↔</b>
+                                    <div><span>LOOKING FOR</span><strong>1 x Bandage</strong></div>
+                                </div>
+                                <div class="exchange-listing-footer">
+                                    <span>POSTER RATING</span>
+                                    <strong>04 <small>EXCHANGE</small></strong>
+                                </div>
+                            </div>
+                            <div class="exchange-hero-stamp" aria-hidden="true">FIELD<br>EXCHANGE <span>RSO / 01</span></div>
+                        </div>
+                    </div>
+
+                    <section class="exchange-section content-wrap" aria-labelledby="exchange-types-title">
+                        <div class="section-heading">
+                            <div><p class="eyebrow">TWO WAYS TO TRADE</p><h2 id="exchange-types-title">Make your offer<span class="heading-mark">.</span></h2></div>
+                            <p class="section-intro">Listings are organized by Resources, Equipment, and Weapons so raiders can find the right trade in the right place.</p>
+                        </div>
+                        <div class="exchange-type-grid">
+                            <article class="exchange-type-card">
+                                <span class="exchange-card-index">01 / WANT</span>
+                                <h3>Offer one.<br>Request one.</h3>
+                                <p>List the item and quantity you can trade, then name the item and quantity you want in return.</p>
+                                <span class="exchange-card-mark" aria-hidden="true">W</span>
+                            </article>
+                            <article class="exchange-type-card exchange-type-offer">
+                                <span class="exchange-card-index">02 / OFFER</span>
+                                <h3>Put an item<br>on the table.</h3>
+                                <p>List the item and quantity you have available. Discuss possible trades with members in the private thread.</p>
+                                <span class="exchange-card-mark" aria-hidden="true">O</span>
+                            </article>
+                            <article class="exchange-type-card exchange-type-thread">
+                                <span class="exchange-card-index">03 / DISCUSS</span>
+                                <h3>Talk it<br>through.</h3>
+                                <p>Interested members request access to the private thread to ask questions and arrange the exchange.</p>
+                                <span class="exchange-card-mark" aria-hidden="true">T</span>
+                            </article>
+                        </div>
+                    </section>
+
+                    <section class="exchange-process" id="exchange-process" aria-labelledby="exchange-process-title">
+                        <div class="content-wrap">
+                            <div class="section-heading section-heading-light">
+                                <div><p class="eyebrow">FROM LISTING TO EXTRACTION</p><h2 id="exchange-process-title">Four steps.<br>One agreed trade<span class="heading-mark">.</span></h2></div>
+                                <p class="section-intro">Each member confirms their part. The bot keeps the listing, private discussion, and completion record together.</p>
+                            </div>
+                            <ol class="exchange-steps">
+                                <li><span>01</span><div><h3>Post</h3><p>Run <code>/post</code> in the matching channel. Set your in-game name when prompted; update it later with <code>/name-change</code>.</p></div></li>
+                                <li><span>02</span><div><h3>Join</h3><p>Click <strong>Request to join</strong> on a listing to enter its private discussion thread.</p></div></li>
+                                <li><span>03</span><div><h3>Agree</h3><p>The poster runs <code>/confirm</code> and selects a member. That member runs <code>/agree</code>; both then receive each other's in-game names by DM.</p></div></li>
+                                <li><span>04</span><div><h3>Complete</h3><p>After the exchange, both members run <code>/complete</code>. The listing is marked complete, the thread is locked, and both ratings increase by 1.</p></div></li>
+                            </ol>
+                        </div>
+                    </section>
+
+                    <section class="exchange-trust content-wrap" aria-labelledby="exchange-trust-title">
+                        <div class="exchange-trust-heading">
+                            <p class="eyebrow">ACCOUNTABILITY / COMMUNITY MODERATED</p>
+                            <h2 id="exchange-trust-title">A record of completed trades.<br><span>Not a guarantee.</span></h2>
+                        </div>
+                        <div class="exchange-trust-copy">
+                            <p>Exchange Rating starts at 0. Successful exchanges add 1 after both members confirm completion. An investigated moderator demerit removes 1 rating point and adds a warning.</p>
+                            <p>At three warnings, Exchange access is suspended for 60 days. Moderators are notified, and access must be restored manually after the suspension period.</p>
+                            <div class="exchange-trust-actions">
+                                <a href="#exchange-commands" class="text-link">See member commands <span aria-hidden="true">↓</span></a>
+                                <span class="exchange-mod-note">Report concerns with <code>/report</code>.</span>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="exchange-commands content-wrap" id="exchange-commands" aria-labelledby="exchange-commands-title">
+                        <div class="section-heading">
+                            <div><p class="eyebrow">QUICK REFERENCE</p><h2 id="exchange-commands-title">Commands in the field<span class="heading-mark">.</span></h2></div>
+                            <p class="section-intro">Use the Exchange commands in the relevant channel or private thread. Discord will show command options as you type.</p>
+                        </div>
+                        <div class="exchange-command-list">
+                            <div><code>/post</code><span>Create a Want or Offer listing.</span></div>
+                            <div><code>/name-change</code><span>Set or update your in-game name.</span></div>
+                            <div><code>/confirm</code><span>Poster reserves an interested member.</span></div>
+                            <div><code>/agree</code><span>Selected member accepts the trade.</span></div>
+                            <div><code>/complete</code><span>Each member confirms successful extraction.</span></div>
+                            <div><code>/cancel-post</code><span>Poster cancels a listing; a closed thread may require its exchange ID.</span></div>
+                            <div><code>/report</code><span>Notify moderators about an Exchange concern.</span></div>
+                            <div><code>/exchange-id</code><span>Post your saveable member ID card.</span></div>
+                        </div>
+                        <p class="exchange-rating-note">A rating reflects recorded completions and moderator demerits; it cannot guarantee another member's conduct. Use <code>/report</code> to contact moderators about suspected baiting or other concerns.</p>
+                    </section>
+
+                    <section class="exchange-join">
+                        <div class="content-wrap exchange-join-inner">
+                            <div>
+                                <p class="eyebrow">READY TO TRADE?</p>
+                                <h2>Meet your next<br><span>trade partner.</span></h2>
+                            </div>
+                            <div>
+                                <p>Join the RSO Discord, read the server rules, and open the Exchange channel for your item category.</p>
+                                <a class="button button-primary discord-link" data-discord-link data-pending-label="Discord invite pending" aria-disabled="true" tabindex="-1">Discord Link</a>
+                            </div>
+                        </div>
+                    </section>
                 </section>
 
                 <section class="join-section" id="join" aria-labelledby="join-title">
