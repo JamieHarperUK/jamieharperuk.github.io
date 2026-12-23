@@ -177,6 +177,7 @@ main > section[hidden] {
 	color: var(--amber);
 	font-size: 15px;
 	line-height: 1;
+	margin-top: -11px;
 }
 
 .nav-dropdown[open] > summary,
