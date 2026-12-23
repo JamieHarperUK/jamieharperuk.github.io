@@ -38,7 +38,13 @@
                     <a href="#roster">Roster</a>
                     <a href="#structure">Structure</a>
                     <a href="#roles">Field Roles</a>
-                    <a href="#exchange">The Exchange</a>
+                    <details class="nav-dropdown">
+                        <summary>Facilities <span aria-hidden="true">⌄</span></summary>
+                        <div class="nav-dropdown-menu">
+                            <a href="#exchange">The Exchange</a>
+                            <a href="#missions">RSO Missions</a>
+                        </div>
+                    </details>
                     <a href="#rules">Server Rules</a>
                     <a class="discord-link nav-discord" data-discord-link data-pending-label="Discord invite pending" aria-disabled="true" tabindex="-1">Discord Link</a>
                     <a class="nav-cta" href="#join">Join Up <span aria-hidden="true">↗</span></a>
@@ -283,6 +289,75 @@
                                 <p>Join the RSO Discord, read the server rules, and open the Exchange channel for your item category.</p>
                                 <a class="button button-primary discord-link" data-discord-link data-pending-label="Discord invite pending" aria-disabled="true" tabindex="-1">Discord Link</a>
                             </div>
+                        </div>
+                    </section>
+                </section>
+
+                <section class="missions-page route-page" id="missions" aria-labelledby="missions-title" hidden>
+                    <div class="mission-hero">
+                        <div class="mission-hero-inner content-wrap">
+                            <div class="mission-hero-copy">
+                                <p class="eyebrow"><span class="signal-dot"></span> RSO / MEMBER MISSIONS</p>
+                                <h1 id="missions-title">One crew.<br><span>One objective.</span></h1>
+                                <p>Join an RSO Mission, work through its objectives with your team, and earn EXP as you go. Every Mission has a private place to coordinate and a clear end date.</p>
+                                <div class="hero-actions">
+                                    <a class="button button-primary discord-link" data-discord-link data-pending-label="Discord invite pending" aria-disabled="true" tabindex="-1">Join the RSO <span aria-hidden="true">↗</span></a>
+                                    <a class="text-link" href="#mission-steps">How to take part <span aria-hidden="true">↓</span></a>
+                                </div>
+                            </div>
+                            <aside class="mission-brief" aria-label="Example Mission brief">
+                                <div class="mission-brief-top"><span>RSO / MISSION BRIEF</span><span class="mission-live"><i></i> OPEN</span></div>
+                                <p class="mission-brief-id">MISSION / 014</p>
+                                <h2>Support the squad.<br>Complete the objective.</h2>
+                                <div class="mission-brief-meta">
+                                    <div><span>OBJECTIVES</span><strong>Work as a team</strong></div>
+                                    <div><span>REWARD</span><strong>5 EXP each + completion EXP</strong></div>
+                                </div>
+                                <p class="mission-brief-foot">EXAMPLE ONLY / CHECK #MISSION-BOARD</p>
+                            </aside>
+                            <span class="mission-hero-stamp" aria-hidden="true">DEPLOY<br><span>AS A TEAM</span></span>
+                        </div>
+                    </div>
+
+                    <section class="mission-section content-wrap" id="mission-steps" aria-labelledby="mission-steps-title">
+                        <div class="section-heading">
+                            <div><p class="eyebrow">YOUR NEXT DEPLOYMENT</p><h2 id="mission-steps-title">Four steps to take part<span class="heading-mark">.</span></h2></div>
+                            <p class="section-intro">Missions are open to RSO members with the Raider, Soldier, Officer or Coordinator role.</p>
+                        </div>
+                        <ol class="mission-steps">
+                            <li><span>01</span><div><h3>Prepare</h3><p>Set your in-game name with <code>/change-ign</code> if prompted. Choose a Field Role with <code>/field-role</code> if you want one displayed on your RSO profile.</p></div></li>
+                            <li><span>02</span><div><h3>Accept</h3><p>Find an open Mission in <code>#mission-board</code>. Read its details and end date, then click <strong>Accept</strong> to get access to its private text and voice channels.</p></div></li>
+                            <li><span>03</span><div><h3>Work together</h3><p>Use the Mission channels to coordinate with the other participants and work towards the listed objectives. Each objective awarded to you gives <strong>5 EXP</strong>.</p></div></li>
+                            <li><span>04</span><div><h3>Complete</h3><p>When all your objectives are complete, you can receive the Mission Completion EXP shown in the Mission details and a completed Mission on your profile.</p></div></li>
+                        </ol>
+                    </section>
+
+                    <section class="mission-outcomes">
+                        <div class="content-wrap">
+                            <div class="section-heading section-heading-light">
+                                <div><p class="eyebrow">YOUR MISSION / YOUR CHOICE</p><h2>Keep going or<br>step away<span class="heading-mark">.</span></h2></div>
+                                <p class="section-intro">You can leave an active Mission at any time. When the Mission ends, your progress and rewards depend on what you completed.</p>
+                            </div>
+                            <div class="mission-outcome-grid">
+                                <article><span>01 / COMPLETE</span><h3>All objectives done</h3><p>Receive the Mission Completion EXP and have the Mission added to your completed total. You’ll then leave the Mission channels.</p></article>
+                                <article><span>02 / ABANDON</span><h3>Leave at any time</h3><p>Use <code>/abandon</code> in the Mission text channel. You keep objective EXP already earned, but cannot rejoin or receive the completion reward.</p></article>
+                                <article><span>03 / INCOMPLETE</span><h3>Mission reaches its end</h3><p>If you have not completed or abandoned it by the end date, you keep objective EXP already earned but receive no completion reward or completed-Mission credit.</p></article>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="mission-profile content-wrap" aria-labelledby="mission-profile-title">
+                        <div class="mission-profile-copy">
+                            <p class="eyebrow">YOUR SERVICE RECORD</p>
+                            <h2 id="mission-profile-title">Track your progress<span class="heading-mark">.</span></h2>
+                            <p>Mission EXP contributes to your RSO rank. Raider begins at 0 EXP, Soldier at 25 EXP, and Officer at 100 EXP. Coordinator is assigned manually and is not earned through Missions.</p>
+                            <p>Use <code>/rso-id</code> for a private, saveable card with your in-game name, rank, EXP, completed Missions and Field Role.</p>
+                        </div>
+                        <div class="mission-profile-card" aria-label="RSO profile command reference">
+                            <span>PERSONNEL / QUICK REFERENCE</span>
+                            <div><code>/change-ign</code><p>Set or update your in-game name.</p></div>
+                            <div><code>/field-role</code><p>Choose or clear your Field Role.</p></div>
+                            <div><code>/rso-id</code><p>View your private RSO ID card.</p></div>
                         </div>
                     </section>
                 </section>

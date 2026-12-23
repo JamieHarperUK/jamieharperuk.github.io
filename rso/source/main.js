@@ -187,6 +187,7 @@ async function loadRoster() {
 function setupNavigation() {
     const toggle = document.querySelector(".menu-toggle");
     const navigation = document.querySelector("#primary-nav");
+    const facilityMenus = navigation.querySelectorAll(".nav-dropdown");
     toggle.addEventListener("click", () => {
         const isOpen = toggle.getAttribute("aria-expanded") === "true";
         toggle.setAttribute("aria-expanded", String(!isOpen));
@@ -198,6 +199,7 @@ function setupNavigation() {
             toggle.setAttribute("aria-expanded", "false");
             toggle.setAttribute("aria-label", "Open navigation");
             navigation.classList.remove("is-open");
+            facilityMenus.forEach((menu) => { menu.open = false; });
         }
     });
 }
@@ -205,6 +207,7 @@ function setupNavigation() {
 function setupHashRoutes() {
     const rulesPage = document.querySelector("#rules");
     const exchangePage = document.querySelector(".exchange-page");
+    const missionsPage = document.querySelector("#missions");
     const homeSections = [...document.querySelectorAll("main > section:not(.route-page)")];
     const homeTitle = document.title;
 
@@ -212,19 +215,23 @@ function setupHashRoutes() {
         const hash = window.location.hash;
         const isRulesPage = hash === "#rules";
         const isExchangePage = hash === "#exchange" || hash.startsWith("#exchange-");
-        const isStandalonePage = isRulesPage || isExchangePage;
+        const isMissionsPage = hash === "#missions" || hash.startsWith("#missions-");
+        const isStandalonePage = isRulesPage || isExchangePage || isMissionsPage;
         homeSections.forEach((section) => {
             section.hidden = isStandalonePage;
         });
         rulesPage.hidden = !isRulesPage;
         exchangePage.hidden = !isExchangePage;
+        missionsPage.hidden = !isMissionsPage;
         document.title = isRulesPage
             ? "Server Rules | Raider Support Operations"
             : isExchangePage
                 ? "The Exchange | Raider Support Operations"
-                : homeTitle;
+                : isMissionsPage
+                    ? "RSO Missions | Raider Support Operations"
+                    : homeTitle;
 
-        if (isRulesPage || hash === "#exchange") {
+        if (isRulesPage || hash === "#exchange" || hash === "#missions") {
             window.scrollTo(0, 0);
             return;
         }
