@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#171a1b">
+  <meta name="description" content="Community Scrappy - the RSO community browser game.">
+  <meta name="scrappy-api-base" content="https://api.jhuk.co.uk/rso/scrappy">
+  <title>Community Scrappy | RSO</title>
+  <link rel="stylesheet" href="data/styles.css">
+  <script src="data/main.js" defer></script>
+</head>
+<body>
+  <div class="noise" aria-hidden="true"></div>
+  <main class="game-shell">
+    <header class="topbar">
+      <a class="brand" href="/rso" aria-label="Raider Support Operations home">
+        <span class="brand-mark">RSO</span>
+        <span><strong>COMMUNITY SCRAPPY</strong><small>RAIDER SUPPORT OPERATIONS</small></span>
+      </a>
+      <div class="account-actions">
+        <span class="connection" id="connection-status"><i></i> Connecting</span>
+        <button class="button ghost" id="login-button" type="button">Discord Login</button>
+        <button class="button ghost" id="logout-button" type="button" hidden>Logout</button>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="scrappy-stage" id="scrappy-stage" aria-label="Community Scrappy">
+        <div class="stage-grid" aria-hidden="true"></div>
+        <svg class="scrappy-rooster" id="scrappy-rooster" viewBox="0 0 520 520" role="img" aria-label="Scrappy the rooster">
+          <ellipse cx="260" cy="448" rx="160" ry="24" fill="#0d1011" opacity=".45"/>
+          <g class="rooster-body">
+            <path d="M205 374c-16-72 5-158 55-213 58 31 92 106 70 183-18 65-94 91-125 30z" fill="#d9d7ce" stroke="#171a1b" stroke-width="10"/>
+            <path d="M252 174c-30-32-21-83 10-113 24 12 44 30 57 54 12 23 5 55-9 73z" fill="#c94b37" stroke="#171a1b" stroke-width="10"/>
+            <path d="M225 151c-42-30-58-5-65 19 24 10 48 22 67 38z" fill="#d7a53b" stroke="#171a1b" stroke-width="9"/>
+            <circle cx="292" cy="126" r="75" fill="#d9d7ce" stroke="#171a1b" stroke-width="10"/>
+            <path d="M274 103c-21-25-11-63 19-73 18 28 20 57 2 80z" fill="#c94b37" stroke="#171a1b" stroke-width="8"/>
+            <path d="M310 103c-2-35 19-62 49-58 2 31-10 57-34 74z" fill="#c94b37" stroke="#171a1b" stroke-width="8"/>
+            <path d="M328 109c27-27 55-22 72-4-19 24-41 33-71 25z" fill="#c94b37" stroke="#171a1b" stroke-width="8"/>
+            <path d="M351 145l42 17-45 16z" fill="#d7a53b" stroke="#171a1b" stroke-width="8"/>
+            <circle cx="307" cy="119" r="8" fill="#171a1b"/>
+            <path d="M230 215c-42 10-70 50-69 94 36-4 67-23 91-57z" fill="#bfc1ba" stroke="#171a1b" stroke-width="10"/>
+            <path d="M198 257c-38 32-49 71-35 113 36-16 62-42 78-78z" fill="#efb642" stroke="#171a1b" stroke-width="10"/>
+            <path d="M242 375l-44 67h48l16-64zM298 378l16 64h49l-49-68z" fill="#d7a53b" stroke="#171a1b" stroke-width="10"/>
+            <path d="M198 442l-30 24h70M314 442l-12 24h70" fill="none" stroke="#171a1b" stroke-width="10" stroke-linecap="round"/>
+          </g>
+        </svg>
+
+        <div class="major-overlay" id="major-overlay" hidden>
+          <span>MAJOR ACTION IN PROGRESS</span>
+          <strong id="major-label">Community action</strong>
+          <time id="major-countdown">00:00:00</time>
+        </div>
+        <div class="cooldown-overlay" id="cooldown-overlay" hidden>
+          <span>MAJOR COOLDOWN</span>
+          <time id="cooldown-countdown">00:00:00</time>
+        </div>
+      </div>
+
+      <aside class="state-panel">
+        <div class="name-row">
+          <div>
+            <span class="eyebrow">COMMUNITY UNIT</span>
+            <h1 id="scrappy-name">Community Scrappy</h1>
+          </div>
+          <button class="icon-button" id="rename-button" type="button" aria-label="Change name">✎</button>
+        </div>
+
+        <div class="level-strip">
+          <div><span>LEVEL</span><strong id="level-value">0</strong></div>
+          <div class="exp-block">
+            <div><span>CUMULATIVE EXP</span><strong id="exp-value">0</strong></div>
+            <div class="exp-track"><i id="exp-progress"></i></div>
+            <small id="next-level">100 EXP to Level 1</small>
+          </div>
+        </div>
+
+        <div class="attribute-grid" id="attribute-grid"></div>
+
+        <div class="stash-strip">
+          <button id="stash-button" type="button">
+            <span>MONTHLY STASH</span>
+            <strong id="stash-count">0 items</strong>
+            <b id="stash-exp">0 EXP</b>
+          </button>
+          <button id="actions-button" type="button">Actions <span>↗</span></button>
+        </div>
+      </aside>
+    </section>
+
+    <section class="action-dock" aria-label="Available actions">
+      <div class="allowance">
+        <div><span>MINOR</span><strong id="minor-count">—</strong></div>
+        <i></i>
+        <div><span>MAJOR</span><strong id="major-count">—</strong></div>
+      </div>
+      <div class="minor-actions" id="minor-actions"></div>
+      <button class="major-trigger" id="major-button" type="button">
+        <span>LAUNCH MAJOR ACTION</span>
+        <b>↗</b>
+      </button>
+    </section>
+
+    <footer>
+      <span>RSO / COMMUNITY PROGRAM</span>
+      <span id="utc-clock">00:00:00 UTC</span>
+    </footer>
+  </main>
+
+  <div class="modal-backdrop" id="modal-backdrop" hidden>
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <header>
+        <div><span class="eyebrow">COMMUNITY SCRAPPY</span><h2 id="modal-title">Actions</h2></div>
+        <button class="icon-button" id="modal-close" type="button" aria-label="Close">×</button>
+      </header>
+      <div class="modal-content" id="modal-content"></div>
+    </section>
+  </div>
+
+  <div class="toast-region" id="toast-region" aria-live="polite"></div>
+</body>
+</html>

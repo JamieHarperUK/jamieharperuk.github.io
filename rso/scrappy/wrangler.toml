@@ -1,0 +1,17 @@
+name = "rso-community-scrappy"
+main = "worker/src/index.js"
+compatibility_date = "2026-01-01"
+
+[vars]
+SITE_BASE_URL = "https://jhuk.co.uk/rso/scrappy/"
+ALLOWED_ORIGIN = "https://jhuk.co.uk"
+DISCORD_GUILD_ID = "1582717021085368353"
+DISCORD_OAUTH_REDIRECT_URI = "https://api.jhuk.co.uk/rso/scrappy/api/auth/callback"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "scrappy-db"
+database_id = "replace-with-your-d1-database-id"
+
+[triggers]
+crons = ["*/5 * * * *"]
