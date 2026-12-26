@@ -29,21 +29,32 @@
       <div class="scrappy-stage" id="scrappy-stage" aria-label="Community Scrappy">
         <div class="stage-grid" aria-hidden="true"></div>
         <svg class="scrappy-rooster" id="scrappy-rooster" viewBox="0 0 520 520" role="img" aria-label="Scrappy the rooster">
-          <ellipse cx="260" cy="448" rx="160" ry="24" fill="#0d1011" opacity=".45"/>
-          <g class="rooster-body">
-            <path d="M205 374c-16-72 5-158 55-213 58 31 92 106 70 183-18 65-94 91-125 30z" fill="#d9d7ce" stroke="#171a1b" stroke-width="10"/>
-            <path d="M252 174c-30-32-21-83 10-113 24 12 44 30 57 54 12 23 5 55-9 73z" fill="#c94b37" stroke="#171a1b" stroke-width="10"/>
-            <path d="M225 151c-42-30-58-5-65 19 24 10 48 22 67 38z" fill="#d7a53b" stroke="#171a1b" stroke-width="9"/>
-            <circle cx="292" cy="126" r="75" fill="#d9d7ce" stroke="#171a1b" stroke-width="10"/>
-            <path d="M274 103c-21-25-11-63 19-73 18 28 20 57 2 80z" fill="#c94b37" stroke="#171a1b" stroke-width="8"/>
-            <path d="M310 103c-2-35 19-62 49-58 2 31-10 57-34 74z" fill="#c94b37" stroke="#171a1b" stroke-width="8"/>
-            <path d="M328 109c27-27 55-22 72-4-19 24-41 33-71 25z" fill="#c94b37" stroke="#171a1b" stroke-width="8"/>
-            <path d="M351 145l42 17-45 16z" fill="#d7a53b" stroke="#171a1b" stroke-width="8"/>
-            <circle cx="307" cy="119" r="8" fill="#171a1b"/>
-            <path d="M230 215c-42 10-70 50-69 94 36-4 67-23 91-57z" fill="#bfc1ba" stroke="#171a1b" stroke-width="10"/>
-            <path d="M198 257c-38 32-49 71-35 113 36-16 62-42 78-78z" fill="#efb642" stroke="#171a1b" stroke-width="10"/>
-            <path d="M242 375l-44 67h48l16-64zM298 378l16 64h49l-49-68z" fill="#d7a53b" stroke="#171a1b" stroke-width="10"/>
-            <path d="M198 442l-30 24h70M314 442l-12 24h70" fill="none" stroke="#171a1b" stroke-width="10" stroke-linecap="round"/>
+          <defs>
+            <linearGradient id="scrappy-body" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#f3f0e7"/>
+              <stop offset="1" stop-color="#c8c7bf"/>
+            </linearGradient>
+            <linearGradient id="scrappy-feather" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#efbd4e"/>
+              <stop offset="1" stop-color="#cf842a"/>
+            </linearGradient>
+          </defs>
+          <ellipse cx="266" cy="458" rx="158" ry="20" fill="#0d1011" opacity=".24"/>
+          <g stroke="#171a1b" stroke-linejoin="round" stroke-linecap="round">
+            <g stroke-width="9">
+              <path d="M190 311C133 291 106 248 116 205c35 7 66 29 91 65-15-54-5-94 29-119 22 49 25 91 5 126 40-32 78-39 111-21-20 46-55 76-105 88z" fill="url(#scrappy-feather)"/>
+              <path d="M192 322c-12 47-18 91-15 132h45l20-96zM286 355l17 99h48l-31-127z" fill="#d59b32"/>
+              <path d="M180 450l-40 19h92l10-15M303 450l9 19h92l-52-19" fill="none" stroke-width="12"/>
+            </g>
+            <path d="M180 306c-9-74 18-136 76-166 45-23 106-10 138 34 34 46 42 125 14 190-22 52-80 83-144 70-49-10-78-57-84-128z" fill="url(#scrappy-body)" stroke-width="11"/>
+            <path d="M200 286c18-41 47-61 88-60 32 0 55 15 72 41-25 9-46 24-62 45 30-7 53-4 72 10-27 27-63 37-108 28-30-6-51-28-62-64z" fill="#b7b8b1" stroke-width="8"/>
+            <path d="M232 188c-7-35 2-69 28-91 17-15 40-21 65-17 28 5 49 25 55 51 7 28-2 55-21 75l-3 62-91 3 4-62c-18-3-31-10-37-21z" fill="url(#scrappy-body)" stroke-width="11"/>
+            <path d="M246 99c-5-26 3-48 23-65 9 12 13 25 12 40 11-25 29-39 54-41 2 19-3 35-15 49 24-14 46-13 65 2-10 20-26 31-49 34" fill="#c94b37" stroke-width="9"/>
+            <path d="M361 139l72 23-67 27c9-16 8-34-5-50z" fill="#d9a33a" stroke-width="9"/>
+            <path d="M344 194c-2 25-12 42-31 51-18-12-24-27-18-46 17 8 34 6 49-5z" fill="#c94b37" stroke-width="8"/>
+            <circle cx="330" cy="123" r="8" fill="#171a1b" stroke="none"/>
+            <circle cx="332" cy="121" r="2.5" fill="#f4f0e6" stroke="none"/>
+            <path d="M255 293c24-19 49-25 76-18M254 316c24-15 49-19 73-13" fill="none" stroke="#8c918d" stroke-width="5"/>
           </g>
         </svg>
 
@@ -64,7 +75,7 @@
             <span class="eyebrow">COMMUNITY UNIT</span>
             <h1 id="scrappy-name">Community Scrappy</h1>
           </div>
-          <button class="icon-button" id="rename-button" type="button" aria-label="Change name">✎</button>
+          <button class="icon-button" id="rename-button" type="button" aria-label="Change name" title="Owner only" hidden>✎</button>
         </div>
 
         <div class="level-strip">

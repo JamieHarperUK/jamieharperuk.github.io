@@ -7,6 +7,7 @@ SITE_BASE_URL = "https://jhuk.co.uk/rso/scrappy/"
 ALLOWED_ORIGIN = "https://jhuk.co.uk"
 DISCORD_GUILD_ID = "1582717021085368353"
 DISCORD_OAUTH_REDIRECT_URI = "https://rso-community-scrappy.jayhc.workers.dev/api/auth/callback"
+SCRAPPY_OWNER_ID = "1195471188143652874"
 
 [[d1_databases]]
 binding = "DB"

@@ -449,6 +449,7 @@ async function publicState(env, session) {
   return {
     authenticated: Boolean(session),
     nickname: session?.nickname || null,
+    canRename: Boolean(session && env.SCRAPPY_OWNER_ID && session.discord_id === env.SCRAPPY_OWNER_ID),
     name: state.name,
     nameChangeCount: state.name_change_count || 0,
     level: state.level,
@@ -592,6 +593,9 @@ async function majorAction(env, session, actionKey, idempotencyKey) {
 
 async function changeName(env, session, requestedName, idempotencyKey) {
   if (!session) throw Object.assign(new Error("Sign in with Discord first."), { status: 401 });
+  if (!env.SCRAPPY_OWNER_ID || session.discord_id !== env.SCRAPPY_OWNER_ID) {
+    throw Object.assign(new Error("Only the Community Scrappy owner can change its name."), { status: 403 });
+  }
   const name = Array.from(requestedName || "").join("");
   if (!name.trim()) throw Object.assign(new Error("A name is required."), { status: 400 });
   if (Array.from(name).length > 32) throw Object.assign(new Error("Names are limited to 32 characters."), { status: 400 });

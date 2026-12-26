@@ -163,6 +163,10 @@ function renderActionsModal() {
 }
 
 function renderRenameModal() {
+  if (!state?.canRename) {
+    toast("Only the Community Scrappy owner can change its name.", true);
+    return;
+  }
   openModal("Set Community Scrappy's Name", `
     <form class="rename-form" id="rename-form">
       <label>Name
@@ -199,8 +203,10 @@ function render() {
 
   const login = document.querySelector("#login-button");
   const logout = document.querySelector("#logout-button");
+  const renameButton = document.querySelector("#rename-button");
   login.hidden = Boolean(state.authenticated);
   logout.hidden = !state.authenticated;
+  renameButton.hidden = !state.canRename;
   document.querySelector("#connection-status").classList.toggle("online", true);
   document.querySelector("#connection-status").innerHTML = "<i></i> Connected";
 
@@ -295,10 +301,6 @@ document.addEventListener("DOMContentLoaded", () => {
   document.querySelector("#stash-button").addEventListener("click", renderStashModal);
   document.querySelector("#actions-button").addEventListener("click", renderActionsModal);
   document.querySelector("#rename-button").addEventListener("click", () => {
-    if (!state?.authenticated) {
-      toast("Sign in with Discord to change the name.", true);
-      return;
-    }
     renderRenameModal();
   });
   document.querySelector("#modal-close").addEventListener("click", closeModal);

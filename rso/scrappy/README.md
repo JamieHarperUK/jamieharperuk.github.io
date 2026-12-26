@@ -328,3 +328,5 @@ For the current `workers.dev` deployment, `index.html` sets the `scrappy-api-bas
 Discord OAuth should use the redirect URI configured in `DISCORD_OAUTH_REDIRECT_URI` and request `identify guilds.members.read`.
 
 The Worker cron runs every 5 minutes to reconcile Major Action completion and monthly stash sales. The outbox retries Discord webhook delivery without re-processing game state.
+
+Only the Discord account whose ID is configured as `SCRAPPY_OWNER_ID` can change Community Scrappy's name. The Worker enforces this permission; the frontend only hides the name-change control for other members.
