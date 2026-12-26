@@ -717,7 +717,7 @@ async function handleRequest(request, env) {
         user.username ||
         `Discord-${String(user.id).slice(-6)}`;
       const sessionToken = randomToken();
-      const expires = iso(new Date(Date.now() + 30 * 60 * 1000));
+      const expires = iso(new Date(Date.now() + 60 * 60 * 1000));
       await env.DB.prepare(
         "INSERT INTO sessions (token, discord_id, nickname, expires_at, created_at) VALUES (?, ?, ?, ?, ?)"
       ).bind(sessionToken, String(user.id), nickname, expires, iso(utcNow())).run();
