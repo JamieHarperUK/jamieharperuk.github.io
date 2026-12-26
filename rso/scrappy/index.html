@@ -1,203 +1,203 @@
 <!doctype html>
 <html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#171a1b">
-  <meta name="description" content="Community Scrappy - the RSO community browser game.">
-  <meta name="scrappy-api-base" content="https://rso-community-scrappy.jayhc.workers.dev">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#171a1b">
+    <meta name="description" content="Community Scrappy - the RSO community browser game.">
+    <meta name="scrappy-api-base" content="https://rso-community-scrappy.jayhc.workers.dev">
 
-  <title>Community Scrappy | RSO</title>
-  <link rel="shortcut icon" href="./cs-logo.png" type="image/png">
-  <link rel="stylesheet" href="data/styles.css">
-  <script src="data/main.js" defer></script>
-</head>
-<body>
-  <div class="noise" aria-hidden="true"></div>
-  <main class="game-shell">
-    <header class="topbar">
-      <a class="brand" href="/rso" aria-label="Raider Support Operations home">
-        <img src="./cs-logo.png" alt="RSO shield logo" width="48" height="48">
-        <span><strong>COMMUNITY SCRAPPY</strong><small>RAIDER SUPPORT OPERATIONS</small></span>
-      </a>
-      <div class="account-actions">
-        <span class="connection" id="connection-status"><i></i> Connecting</span>
-        <button class="button ghost" id="login-button" type="button">Discord Login</button>
-        <button class="button ghost" id="logout-button" type="button" hidden>Logout</button>
-      </div>
-    </header>
-
-    <section class="hero">
-      <div class="scrappy-stage" id="scrappy-stage" aria-label="Community Scrappy">
-        <div class="stage-grid" aria-hidden="true"></div>
-        <svg class="scrappy-rooster" id="scrappy-rooster" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="Scrappy the rooster">
-          <defs>
-            <!-- Gradients for depth and feather shading -->
-            <linearGradient id="bodyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#8B3A2B" />
-              <stop offset="60%" stop-color="#5C2218" />
-              <stop offset="100%" stop-color="#2E130E" />
-            </linearGradient>
-            <linearGradient id="neckGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-              <stop offset="0%" stop-color="#D97236" />
-              <stop offset="70%" stop-color="#A64324" />
-              <stop offset="100%" stop-color="#6B2514" />
-            </linearGradient>
-            <linearGradient id="tailDark" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#1E3A3A" />
-              <stop offset="100%" stop-color="#0E171A" />
-            </linearGradient>
-            <linearGradient id="hatGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-              <stop offset="0%" stop-color="#C8A98E" />
-              <stop offset="100%" stop-color="#8C6D53" />
-            </linearGradient>
-          </defs>
-
-          <!-- Ground Shadow -->
-          <ellipse cx="205" cy="368" rx="95" ry="14" fill="#1A1A1A" opacity="0.2" />
-
-          <!-- Legs & Claws -->
-          <g stroke="#B8864B" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none">
-            <!-- Back Leg -->
-            <path d="M185,285 L175,330 L178,358" />
-            <path d="M178,358 L155,362 M178,358 L175,366 M178,358 L195,362" stroke-width="4.5" />
-            <!-- Front Leg -->
-            <path d="M218,288 L212,332 L215,362" />
-            <path d="M215,362 L190,366 M215,362 L212,370 M215,362 L235,366" stroke-width="4.5" />
-            <!-- Spurs -->
-            <path d="M213,345 L224,341" stroke="#E0C39E" stroke-width="4" />
-          </g>
-
-          <!-- Lush Tail Feathers -->
-          <g id="scrappy-tail">
-            <path d="M250,210 C310,140 365,175 355,245 C340,210 305,195 265,225 Z" fill="url(#tailDark)" />
-            <path d="M255,220 C320,165 375,205 360,275 C345,235 310,220 265,238 Z" fill="#2A4D45" />
-            <path d="M255,230 C315,195 360,235 342,295 C330,260 300,245 260,250 Z" fill="#172426" />
-            <path d="M245,215 C295,165 335,195 325,250 C312,225 285,215 255,230 Z" fill="#8C3B2B" opacity="0.8" />
-          </g>
-
-          <!-- Main Body -->
-          <path d="M135,200 C130,255 165,305 225,295 C265,288 280,250 265,210 C250,175 180,165 135,200 Z" fill="url(#bodyGrad)" />
-
-          <!-- Chest Puff -->
-          <path d="M135,195 C115,225 125,270 165,285 C150,255 150,220 165,195 Z" fill="#421811" />
-
-          <!-- Wing & Feather Layering -->
-          <g>
-            <path d="M175,205 C215,195 255,215 260,255 C235,268 195,262 170,235 Z" fill="#A34427" />
-            <path d="M180,212 C210,205 240,220 245,245 C225,252 195,248 178,228 Z" fill="#C96432" />
-            <!-- Wing Feather Tips -->
-            <path d="M210,256 Q225,268 242,258 M225,252 Q242,262 256,250" stroke="#2E130E" stroke-width="3" fill="none" stroke-linecap="round" />
-          </g>
-
-          <!-- Neck Hackles (Golden-Orange Feathers) -->
-          <path d="M132,125 C125,155 118,185 130,215 L145,205 L155,220 L168,205 L180,218 C185,185 175,150 165,125 Z" fill="url(#neckGrad)" />
-
-          <!-- Wattle & Comb -->
-          <g fill="#C82323">
-            <!-- Wattle -->
-            <path d="M126,132 C118,148 122,168 134,166 C143,164 143,146 136,132 Z" />
-            <!-- Comb (partially tucked under hat) -->
-            <path d="M132,96 C128,82 138,76 144,86 C148,74 160,74 162,88 C168,80 178,86 172,98 Z" />
-          </g>
-
-          <!-- Head -->
-          <ellipse cx="148" cy="116" rx="22" ry="20" fill="#B8472A" />
-
-          <!-- Beak -->
-          <path d="M128,114 L106,121 L128,125 Z" fill="#E6A83A" />
-          <path d="M128,125 L110,124 L128,129 Z" fill="#B57B1D" />
-
-          <!-- Eye (Scrappy's fierce expression) -->
-          <g id="scrappy-eye">
-            <circle cx="139" cy="112" r="4.5" fill="#F29F05" />
-            <circle cx="138" cy="112" r="2.2" fill="#111111" />
-            <path d="M132,107 L146,109" stroke="#5C2218" stroke-width="2.5" stroke-linecap="round" />
-          </g>
-
-          <!-- Iconic Scrappy Cowboy Hat (Optional Group) -->
-          <g id="cowboy-hat" transform="rotate(-8, 152, 92)">
-            <!-- Crown -->
-            <path d="M128,92 C130,68 142,65 152,70 C162,65 174,68 176,92 Z" fill="url(#hatGrad)" />
-            <!-- Hat Band -->
-            <path d="M128,88 Q152,93 176,88 L176,92 Q152,97 128,92 Z" fill="#4A3222" />
-            <!-- Brim -->
-            <path d="M102,90 C125,98 180,98 202,88 C192,102 115,104 102,90 Z" fill="#DFC3A8" />
-            <path d="M102,90 C125,96 180,96 202,88" stroke="#7A5B43" stroke-width="2" fill="none" />
-          </g>
-        </svg>
-
-        <div class="major-overlay" id="major-overlay" hidden>
-          <span>MAJOR ACTION IN PROGRESS</span>
-          <strong id="major-label">Community action</strong>
-          <time id="major-countdown">00:00:00</time>
+    <title>Community Scrappy | RSO</title>
+    <link rel="shortcut icon" href="./cs-logo.png" type="image/png">
+    <link rel="stylesheet" href="data/styles.css">
+    <script src="data/main.js" defer></script>
+  </head>
+  <body>
+    <div class="noise" aria-hidden="true"></div>
+    <main class="game-shell">
+      <header class="topbar">
+        <a class="brand" href="/rso" aria-label="Raider Support Operations home">
+          <img src="./cs-logo.png" alt="RSO shield logo" width="48" height="48">
+          <span><strong>COMMUNITY SCRAPPY</strong><small>RAIDER SUPPORT OPERATIONS</small></span>
+        </a>
+        <div class="account-actions">
+          <span class="connection" id="connection-status"><i></i> Connecting</span>
+          <button class="button ghost" id="login-button" type="button">Discord Login</button>
+          <button class="button ghost" id="logout-button" type="button" hidden>Logout</button>
         </div>
-        <div class="cooldown-overlay" id="cooldown-overlay" hidden>
-          <span>MAJOR COOLDOWN</span>
-          <time id="cooldown-countdown">00:00:00</time>
-        </div>
-      </div>
-
-      <aside class="state-panel">
-        <div class="name-row">
-          <div>
-            <span class="eyebrow">COMMUNITY UNIT</span>
-            <h1 id="scrappy-name">Community Scrappy</h1>
-          </div>
-          <button class="icon-button" id="rename-button" type="button" aria-label="Change name" title="Owner only" hidden>✎</button>
-        </div>
-
-        <div class="level-strip">
-          <div><span>LEVEL</span><strong id="level-value">0</strong></div>
-          <div class="exp-block">
-            <div><span>CUMULATIVE EXP</span><strong id="exp-value">0</strong></div>
-            <div class="exp-track"><i id="exp-progress"></i></div>
-            <small id="next-level">100 EXP to Level 1</small>
-          </div>
-        </div>
-
-        <div class="attribute-grid" id="attribute-grid"></div>
-
-        <div class="stash-strip">
-          <button id="stash-button" type="button">
-            <span>MONTHLY STASH</span>
-            <strong id="stash-count">0 items</strong>
-            <b id="stash-exp">0 EXP</b>
-          </button>
-          <button id="actions-button" type="button">Actions <span>↗</span></button>
-        </div>
-      </aside>
-    </section>
-
-    <section class="action-dock" aria-label="Available actions">
-      <div class="allowance">
-        <div><span>MINOR</span><strong id="minor-count">—</strong></div>
-        <i></i>
-        <div><span>MAJOR</span><strong id="major-count">—</strong></div>
-      </div>
-      <div class="minor-actions" id="minor-actions"></div>
-      <button class="major-trigger" id="major-button" type="button">
-        <span>LAUNCH MAJOR ACTION</span>
-        <b>↗</b>
-      </button>
-    </section>
-
-    <footer>
-      <span>RSO / COMMUNITY PROGRAM</span>
-      <span id="utc-clock">00:00:00 UTC</span>
-    </footer>
-  </main>
-
-  <div class="modal-backdrop" id="modal-backdrop" hidden>
-    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-      <header>
-        <div><span class="eyebrow">COMMUNITY SCRAPPY</span><h2 id="modal-title">Actions</h2></div>
-        <button class="icon-button" id="modal-close" type="button" aria-label="Close">×</button>
       </header>
-      <div class="modal-content" id="modal-content"></div>
-    </section>
-  </div>
 
-  <div class="toast-region" id="toast-region" aria-live="polite"></div>
-</body>
+      <section class="hero">
+        <div class="scrappy-stage" id="scrappy-stage" aria-label="Community Scrappy">
+          <div class="stage-grid" aria-hidden="true"></div>
+          <svg class="scrappy-rooster" id="scrappy-rooster" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="Scrappy the rooster">
+            <defs>
+              <!-- Gradients for depth and feather shading -->
+              <linearGradient id="bodyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#8B3A2B" />
+                <stop offset="60%" stop-color="#5C2218" />
+                <stop offset="100%" stop-color="#2E130E" />
+              </linearGradient>
+              <linearGradient id="neckGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#D97236" />
+                <stop offset="70%" stop-color="#A64324" />
+                <stop offset="100%" stop-color="#6B2514" />
+              </linearGradient>
+              <linearGradient id="tailDark" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#1E3A3A" />
+                <stop offset="100%" stop-color="#0E171A" />
+              </linearGradient>
+              <linearGradient id="hatGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#C8A98E" />
+                <stop offset="100%" stop-color="#8C6D53" />
+              </linearGradient>
+            </defs>
+
+            <!-- Ground Shadow -->
+            <ellipse cx="205" cy="368" rx="95" ry="14" fill="#1A1A1A" opacity="0.2" />
+
+            <!-- Legs & Claws -->
+            <g stroke="#B8864B" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none">
+              <!-- Back Leg -->
+              <path d="M185,285 L175,330 L178,358" />
+              <path d="M178,358 L155,362 M178,358 L175,366 M178,358 L195,362" stroke-width="4.5" />
+              <!-- Front Leg -->
+              <path d="M218,288 L212,332 L215,362" />
+              <path d="M215,362 L190,366 M215,362 L212,370 M215,362 L235,366" stroke-width="4.5" />
+              <!-- Spurs -->
+              <path d="M213,345 L224,341" stroke="#E0C39E" stroke-width="4" />
+            </g>
+
+            <!-- Lush Tail Feathers -->
+            <g id="scrappy-tail">
+              <path d="M250,210 C310,140 365,175 355,245 C340,210 305,195 265,225 Z" fill="url(#tailDark)" />
+              <path d="M255,220 C320,165 375,205 360,275 C345,235 310,220 265,238 Z" fill="#2A4D45" />
+              <path d="M255,230 C315,195 360,235 342,295 C330,260 300,245 260,250 Z" fill="#172426" />
+              <path d="M245,215 C295,165 335,195 325,250 C312,225 285,215 255,230 Z" fill="#8C3B2B" opacity="0.8" />
+            </g>
+
+            <!-- Main Body -->
+            <path d="M135,200 C130,255 165,305 225,295 C265,288 280,250 265,210 C250,175 180,165 135,200 Z" fill="url(#bodyGrad)" />
+
+            <!-- Chest Puff -->
+            <path d="M135,195 C115,225 125,270 165,285 C150,255 150,220 165,195 Z" fill="#421811" />
+
+            <!-- Wing & Feather Layering -->
+            <g>
+              <path d="M175,205 C215,195 255,215 260,255 C235,268 195,262 170,235 Z" fill="#A34427" />
+              <path d="M180,212 C210,205 240,220 245,245 C225,252 195,248 178,228 Z" fill="#C96432" />
+              <!-- Wing Feather Tips -->
+              <path d="M210,256 Q225,268 242,258 M225,252 Q242,262 256,250" stroke="#2E130E" stroke-width="3" fill="none" stroke-linecap="round" />
+            </g>
+
+            <!-- Neck Hackles (Golden-Orange Feathers) -->
+            <path d="M132,125 C125,155 118,185 130,215 L145,205 L155,220 L168,205 L180,218 C185,185 175,150 165,125 Z" fill="url(#neckGrad)" />
+
+            <!-- Wattle & Comb -->
+            <g fill="#C82323">
+              <!-- Wattle -->
+              <path d="M126,132 C118,148 122,168 134,166 C143,164 143,146 136,132 Z" />
+              <!-- Comb (partially tucked under hat) -->
+              <path d="M132,96 C128,82 138,76 144,86 C148,74 160,74 162,88 C168,80 178,86 172,98 Z" />
+            </g>
+
+            <!-- Head -->
+            <ellipse cx="148" cy="116" rx="22" ry="20" fill="#B8472A" />
+
+            <!-- Beak -->
+            <path d="M128,114 L106,121 L128,125 Z" fill="#E6A83A" />
+            <path d="M128,125 L110,124 L128,129 Z" fill="#B57B1D" />
+
+            <!-- Eye (Scrappy's fierce expression) -->
+            <g id="scrappy-eye">
+              <circle cx="139" cy="112" r="4.5" fill="#F29F05" />
+              <circle cx="138" cy="112" r="2.2" fill="#111111" />
+              <path d="M132,107 L146,109" stroke="#5C2218" stroke-width="2.5" stroke-linecap="round" />
+            </g>
+
+            <!-- Iconic Scrappy Cowboy Hat (Optional Group) -->
+            <g id="cowboy-hat" transform="rotate(-8, 152, 92)">
+              <!-- Crown -->
+              <path d="M128,92 C130,68 142,65 152,70 C162,65 174,68 176,92 Z" fill="url(#hatGrad)" />
+              <!-- Hat Band -->
+              <path d="M128,88 Q152,93 176,88 L176,92 Q152,97 128,92 Z" fill="#4A3222" />
+              <!-- Brim -->
+              <path d="M102,90 C125,98 180,98 202,88 C192,102 115,104 102,90 Z" fill="#DFC3A8" />
+              <path d="M102,90 C125,96 180,96 202,88" stroke="#7A5B43" stroke-width="2" fill="none" />
+            </g>
+          </svg>
+
+          <div class="major-overlay" id="major-overlay" hidden>
+            <span>MAJOR ACTION IN PROGRESS</span>
+            <strong id="major-label">Community action</strong>
+            <time id="major-countdown">00:00:00</time>
+          </div>
+          <div class="cooldown-overlay" id="cooldown-overlay" hidden>
+            <span>MAJOR COOLDOWN</span>
+            <time id="cooldown-countdown">00:00:00</time>
+          </div>
+        </div>
+
+        <aside class="state-panel">
+          <div class="name-row">
+            <div>
+              <span class="eyebrow">COMMUNITY UNIT</span>
+              <h1 id="scrappy-name">Community Scrappy</h1>
+            </div>
+            <button class="icon-button" id="rename-button" type="button" aria-label="Change name" title="Owner only" hidden>✎</button>
+          </div>
+
+          <div class="level-strip">
+            <div><span>LEVEL</span><strong id="level-value">0</strong></div>
+            <div class="exp-block">
+              <div><span>CUMULATIVE EXP</span><strong id="exp-value">0</strong></div>
+              <div class="exp-track"><i id="exp-progress"></i></div>
+              <small id="next-level">100 EXP to Level 1</small>
+            </div>
+          </div>
+
+          <div class="attribute-grid" id="attribute-grid"></div>
+
+          <div class="stash-strip">
+            <button id="stash-button" type="button">
+              <span>MONTHLY STASH</span>
+              <strong id="stash-count">0 items</strong>
+              <b id="stash-exp">0 EXP</b>
+            </button>
+            <button id="actions-button" type="button">Actions <span>↗</span></button>
+          </div>
+        </aside>
+      </section>
+
+      <section class="action-dock" aria-label="Available actions">
+        <div class="allowance">
+          <div><span>MINOR</span><strong id="minor-count">—</strong></div>
+          <i></i>
+          <div><span>MAJOR</span><strong id="major-count">—</strong></div>
+        </div>
+        <div class="minor-actions" id="minor-actions"></div>
+        <button class="major-trigger" id="major-button" type="button">
+          <span>LAUNCH MAJOR ACTION</span>
+          <b>↗</b>
+        </button>
+      </section>
+
+      <footer>
+        <span>RSO / COMMUNITY PROGRAM</span>
+        <span id="utc-clock">00:00:00 UTC</span>
+      </footer>
+    </main>
+
+    <div class="modal-backdrop" id="modal-backdrop" hidden>
+      <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <header>
+          <div><span class="eyebrow">COMMUNITY SCRAPPY</span><h2 id="modal-title">Actions</h2></div>
+          <button class="icon-button" id="modal-close" type="button" aria-label="Close">×</button>
+        </header>
+        <div class="modal-content" id="modal-content"></div>
+      </section>
+    </div>
+
+    <div class="toast-region" id="toast-region" aria-live="polite"></div>
+  </body>
 </html>

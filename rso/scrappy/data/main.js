@@ -236,7 +236,7 @@ function updateCountdowns() {
   }
 
   if (!state?.activeMajor && state?.majorCooldownUntil &&
-      new Date(state.majorCooldownUntil).getTime() > Date.now()) {
+    new Date(state.majorCooldownUntil).getTime() > Date.now()) {
     cooldownOverlay.hidden = false;
     document.querySelector("#cooldown-countdown").textContent = formatCountdown(state.majorCooldownUntil);
   } else {
