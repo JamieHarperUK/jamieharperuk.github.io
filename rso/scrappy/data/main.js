@@ -82,7 +82,9 @@ function renderMinorActions() {
     button.className = "minor-action";
     button.type = "button";
     button.dataset.action = key;
-    button.disabled = !state?.authenticated || Boolean(state?.activeMajor) || state?.member?.minorRemaining < 1;
+    const minorAllowanceExhausted =
+      !state?.member?.minorUnlimited && (state?.member?.minorRemaining ?? 0) < 1;
+    button.disabled = !state?.authenticated || Boolean(state?.activeMajor) || minorAllowanceExhausted;
     button.innerHTML = `<span>${icons[key] || "•"}</span>${escapeHtml(action.label)}`;
     container.append(button);
   }
@@ -199,8 +201,9 @@ function render() {
   document.querySelector("#stash-count").textContent = `${stashQuantity} item${stashQuantity === 1 ? "" : "s"}`;
   document.querySelector("#stash-exp").textContent = `${state.stashExp} EXP`;
   document.querySelector("#minor-count").textContent =
-    state.member?.minorUnlimited ? "∞" : state.member?.minorRemaining ?? "—";
-  document.querySelector("#major-count").textContent = state.member?.majorRemaining ?? "—";
+    !state.authenticated ? "—" : state.member?.minorUnlimited ? "∞" : state.member?.minorRemaining ?? "—";
+  document.querySelector("#major-count").textContent =
+    state.authenticated ? state.member?.majorRemaining ?? "—" : "—";
   renderMinorActions();
 
   const login = document.querySelector("#login-button");
@@ -209,8 +212,9 @@ function render() {
   login.hidden = Boolean(state.authenticated);
   logout.hidden = !state.authenticated;
   renameButton.hidden = !state.canRename;
-  document.querySelector("#connection-status").classList.toggle("online", true);
-  document.querySelector("#connection-status").innerHTML = "<i></i> Connected";
+  document.querySelector("#connection-status").classList.toggle("online", Boolean(state.authenticated));
+  document.querySelector("#connection-status").innerHTML =
+    state.authenticated ? "<i></i> Connected" : "<i></i> Sign in to act";
 
   const majorButton = document.querySelector("#major-button");
   majorButton.disabled =

@@ -434,7 +434,14 @@ function isScrappyOwner(env, session) {
 }
 
 async function memberState(env, session) {
-  if (!session) return { actionMode: null, minorRemaining: 5, majorRemaining: 1 };
+  if (!session) {
+    return {
+      actionMode: null,
+      minorUnlimited: false,
+      minorRemaining: null,
+      majorRemaining: null
+    };
+  }
   const day = await getMemberDay(env, session.discord_id);
   const owner = isScrappyOwner(env, session);
   return {
