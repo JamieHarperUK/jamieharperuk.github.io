@@ -1,5 +1,6 @@
 rso/scrappy/node_modules/
 rso/scrappy/.wrangler/
+rso/scrappy/README.md
 .dev.vars
 .dev.vars.*
 *.log

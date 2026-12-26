@@ -180,6 +180,7 @@ function renderRenameModal() {
 
 function render() {
   if (!state) return;
+  document.querySelector("#scrappy-rooster").classList.toggle("is-busy", Boolean(state.activeMajor));
   document.querySelector("#scrappy-name").textContent = state.name;
   document.querySelector("#level-value").textContent = state.level;
   document.querySelector("#exp-value").textContent = state.cumulativeExp;
@@ -197,7 +198,8 @@ function render() {
   const stashQuantity = (state.stash || []).reduce((sum, item) => sum + item.quantity, 0);
   document.querySelector("#stash-count").textContent = `${stashQuantity} item${stashQuantity === 1 ? "" : "s"}`;
   document.querySelector("#stash-exp").textContent = `${state.stashExp} EXP`;
-  document.querySelector("#minor-count").textContent = state.member?.minorRemaining ?? "—";
+  document.querySelector("#minor-count").textContent =
+    state.member?.minorUnlimited ? "∞" : state.member?.minorRemaining ?? "—";
   document.querySelector("#major-count").textContent = state.member?.majorRemaining ?? "—";
   renderMinorActions();
 
@@ -240,6 +242,26 @@ function updateCountdowns() {
   const now = new Date();
   document.querySelector("#utc-clock").textContent =
     `${String(now.getUTCHours()).padStart(2, "0")}:${String(now.getUTCMinutes()).padStart(2, "0")}:${String(now.getUTCSeconds()).padStart(2, "0")} UTC`;
+}
+
+function scheduleIdleAnimation() {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const poses = [
+    ["idle-peck", 900],
+    ["idle-hop", 1000],
+    ["idle-stretch", 1100],
+    ["idle-blink", 200],
+    ["idle-tail-flick", 800]
+  ];
+  setTimeout(() => {
+    const rooster = document.querySelector("#scrappy-rooster");
+    if (rooster && !state?.activeMajor) {
+      const [pose, duration] = poses[Math.floor(Math.random() * poses.length)];
+      rooster.classList.add(pose);
+      setTimeout(() => rooster.classList.remove(pose), duration);
+    }
+    scheduleIdleAnimation();
+  }, 4500 + Math.random() * 6500);
 }
 
 async function loadState(showError = false) {
@@ -334,4 +356,5 @@ document.addEventListener("DOMContentLoaded", () => {
   loadState(true);
   setInterval(() => loadState(false), 15000);
   countdownTimer = setInterval(updateCountdowns, 1000);
+  scheduleIdleAnimation();
 });

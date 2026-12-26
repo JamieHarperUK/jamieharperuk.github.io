@@ -429,12 +429,18 @@ async function getMemberDay(env, discordId) {
   return row;
 }
 
+function isScrappyOwner(env, session) {
+  return Boolean(session && env.SCRAPPY_OWNER_ID && session.discord_id === env.SCRAPPY_OWNER_ID);
+}
+
 async function memberState(env, session) {
   if (!session) return { actionMode: null, minorRemaining: 5, majorRemaining: 1 };
   const day = await getMemberDay(env, session.discord_id);
+  const owner = isScrappyOwner(env, session);
   return {
     actionMode: day.action_mode,
-    minorRemaining: day.action_mode === "major" ? 0 : Math.max(0, 5 - day.minor_count),
+    minorUnlimited: owner,
+    minorRemaining: owner ? null : day.action_mode === "major" ? 0 : Math.max(0, 5 - day.minor_count),
     majorRemaining: day.action_mode === "minor" || day.major_used ? 0 : 1
   };
 }
@@ -449,7 +455,7 @@ async function publicState(env, session) {
   return {
     authenticated: Boolean(session),
     nickname: session?.nickname || null,
-    canRename: Boolean(session && env.SCRAPPY_OWNER_ID && session.discord_id === env.SCRAPPY_OWNER_ID),
+    canRename: isScrappyOwner(env, session),
     name: state.name,
     nameChangeCount: state.name_change_count || 0,
     level: state.level,
@@ -474,6 +480,7 @@ async function publicState(env, session) {
 async function minorAction(env, session, actionKey, idempotencyKey) {
   if (!session) throw Object.assign(new Error("Sign in with Discord first."), { status: 401 });
   if (!MINOR_ACTIONS[actionKey]) throw Object.assign(new Error("Unknown Minor Action."), { status: 400 });
+  const owner = isScrappyOwner(env, session);
 
   const already = await env.DB.prepare(
     "SELECT 1 FROM completed_actions WHERE dedupe_key = ?"
@@ -484,8 +491,8 @@ async function minorAction(env, session, actionKey, idempotencyKey) {
   if (state.active_action) throw Object.assign(new Error("Community Scrappy is busy."), { status: 409 });
 
   const day = await getMemberDay(env, session.discord_id);
-  if (day.action_mode === "major") throw Object.assign(new Error("This member has already chosen a Major Action today."), { status: 409 });
-  if (day.minor_count >= 5) throw Object.assign(new Error("All 5 Minor Actions have been used today."), { status: 409 });
+  if (!owner && day.action_mode === "major") throw Object.assign(new Error("This member has already chosen a Major Action today."), { status: 409 });
+  if (!owner && day.minor_count >= 5) throw Object.assign(new Error("All 5 Minor Actions have been used today."), { status: 409 });
 
   const action = MINOR_ACTIONS[actionKey];
   const unavailable =
@@ -504,10 +511,15 @@ async function minorAction(env, session, actionKey, idempotencyKey) {
   const oldLevel = state.level;
   await saveState(env, state);
   state = await addExp(env, state, 5);
-  await env.DB.batch([
-    env.DB.prepare(
+  const usageUpdate = owner
+    ? env.DB.prepare(
+      "INSERT INTO member_actions (discord_id, utc_date, action_mode, minor_count, major_used, updated_at) VALUES (?, ?, 'minor', 1, 0, ?) ON CONFLICT(discord_id, utc_date) DO UPDATE SET action_mode=CASE WHEN member_actions.action_mode='major' THEN 'major' ELSE 'minor' END, minor_count=minor_count+1, updated_at=excluded.updated_at"
+    ).bind(session.discord_id, utcDate(utcNow()), iso(utcNow()))
+    : env.DB.prepare(
       "INSERT INTO member_actions (discord_id, utc_date, action_mode, minor_count, major_used, updated_at) VALUES (?, ?, 'minor', 1, 0, ?) ON CONFLICT(discord_id, utc_date) DO UPDATE SET action_mode='minor', minor_count=minor_count+1, updated_at=excluded.updated_at"
-    ).bind(session.discord_id, utcDate(utcNow()), iso(utcNow())),
+    ).bind(session.discord_id, utcDate(utcNow()), iso(utcNow()));
+  await env.DB.batch([
+    usageUpdate,
     env.DB.prepare(
       "INSERT INTO completed_actions (dedupe_key, completed_at) VALUES (?, ?)"
     ).bind(`minor:${idempotencyKey}`, iso(utcNow())),

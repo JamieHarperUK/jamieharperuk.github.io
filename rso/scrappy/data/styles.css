@@ -23,8 +23,19 @@ button{cursor:pointer}
 .hero{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(330px,.75fr);min-height:420px}
 .scrappy-stage{position:relative;overflow:hidden;border-right:1px solid var(--line);background:radial-gradient(circle at 50% 72%,rgba(211,163,59,.24),transparent 18%),linear-gradient(145deg,transparent 65%,rgba(223,118,40,.12))}
 .stage-grid{position:absolute;inset:0;opacity:.16;background-image:linear-gradient(var(--ink) 1px,transparent 1px),linear-gradient(90deg,var(--ink) 1px,transparent 1px);background-size:42px 42px;mask-image:linear-gradient(to bottom,transparent,#000 35%,#000)}
-.scrappy-rooster{position:absolute;height:92%;left:50%;bottom:-5%;transform:translateX(-50%);filter:drop-shadow(0 18px 12px rgba(23,26,27,.12));animation:idle 4.8s ease-in-out infinite}
-@keyframes idle{0%,100%{transform:translateX(-50%) translateY(0) rotate(-.4deg)}50%{transform:translateX(-50%) translateY(-8px) rotate(.5deg)}}
+.scrappy-rooster{position:absolute;height:92%;left:50%;bottom:-5%;transform:translateX(-50%);transform-origin:50% 86%;filter:drop-shadow(0 18px 12px rgba(23,26,27,.12));animation:scrappy-bob 5.2s ease-in-out infinite}
+@keyframes scrappy-bob{0%,100%{transform:translateX(-50%) translateY(0) rotate(-.3deg)}50%{transform:translateX(-50%) translateY(-5px) rotate(.3deg)}}
+@keyframes scrappy-peck{0%,100%{transform:translateX(-50%) rotate(0)}35%{transform:translateX(-50%) translateY(3px) rotate(-3deg)}65%{transform:translateX(-50%) translateY(1px) rotate(-1deg)}}
+@keyframes scrappy-hop{0%,100%{transform:translateX(-50%) translateY(0)}35%{transform:translateX(-50%) translateY(-13px) rotate(1deg)}65%{transform:translateX(-50%) translateY(-8px) rotate(-1deg)}}
+@keyframes scrappy-stretch{0%,100%{transform:translateX(-50%) scale(1)}45%{transform:translateX(-50%) scale(1.025,.98)}}
+@keyframes scrappy-blink{0%,100%{transform:scaleY(1)}45%,60%{transform:scaleY(.08)}}
+@keyframes scrappy-tail-flick{0%,100%{transform:rotate(0)}50%{transform:rotate(-7deg)}}
+.scrappy-rooster.idle-peck{animation:scrappy-peck .9s ease-in-out}
+.scrappy-rooster.idle-hop{animation:scrappy-hop 1s ease-in-out}
+.scrappy-rooster.idle-stretch{animation:scrappy-stretch 1.1s ease-in-out}
+.scrappy-rooster.idle-blink #scrappy-eye{transform-box:fill-box;transform-origin:center;animation:scrappy-blink .2s ease-in-out}
+.scrappy-rooster.idle-tail-flick #scrappy-tail{transform-box:fill-box;transform-origin:center bottom;animation:scrappy-tail-flick .8s ease-in-out}
+.scrappy-rooster.is-busy,.scrappy-rooster.is-busy #scrappy-eye,.scrappy-rooster.is-busy #scrappy-tail{animation:none!important}
 .state-panel{padding:34px 28px 24px;display:flex;flex-direction:column;justify-content:space-between}
 .name-row{justify-content:space-between}.eyebrow{display:block;font-size:9px;font-weight:800;letter-spacing:.18em;text-transform:uppercase}
 .name-row h1{max-width:310px;margin:7px 0 0;font-family:Georgia,serif;font-size:clamp(28px,3vw,44px);line-height:.96;overflow-wrap:anywhere}
@@ -63,4 +74,4 @@ footer{height:40px;justify-content:space-between;font-size:8px;letter-spacing:.1
 [hidden]{display:none!important}
 @media(max-width:900px){.game-shell{padding:10px 16px;grid-template-rows:auto minmax(590px,auto) auto auto}.hero{grid-template-columns:1fr}.scrappy-stage{min-height:360px;border-right:0;border-bottom:1px solid var(--line)}.state-panel{min-height:300px;gap:20px}.action-dock{grid-template-columns:110px 1fr 180px;min-height:170px}.minor-actions{grid-template-columns:repeat(2,1fr)}.minor-action{min-height:80px}}
 @media(max-width:620px){.topbar{align-items:flex-start}.brand small,.connection{display:none}.button.ghost{min-height:34px;padding:0 9px}.hero{min-height:700px}.scrappy-stage{min-height:300px}.scrappy-rooster{width:94%;height:auto;bottom:-2%}.state-panel{padding:24px 8px}.action-dock{grid-template-columns:1fr}.allowance{min-height:70px}.minor-actions{min-height:150px}.major-trigger{min-height:64px}.major-overlay{top:8%;width:250px}.major-overlay time{font-size:34px}footer{padding:0 4px}}
-@media(prefers-reduced-motion:reduce){.scrappy-rooster{animation:none}*{scroll-behavior:auto!important;transition:none!important}}
+@media(prefers-reduced-motion:reduce){.scrappy-rooster,.scrappy-rooster #scrappy-eye,.scrappy-rooster #scrappy-tail{animation:none!important}*{scroll-behavior:auto!important;transition:none!important}}

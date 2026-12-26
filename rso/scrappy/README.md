@@ -329,4 +329,4 @@ Discord OAuth should use the redirect URI configured in `DISCORD_OAUTH_REDIRECT_
 
 The Worker cron runs every 5 minutes to reconcile Major Action completion and monthly stash sales. The outbox retries Discord webhook delivery without re-processing game state.
 
-Only the Discord account whose ID is configured as `SCRAPPY_OWNER_ID` can change Community Scrappy's name. The Worker enforces this permission; the frontend only hides the name-change control for other members.
+Only the Discord account whose ID is configured as `SCRAPPY_OWNER_ID` can change Community Scrappy's name. The Worker enforces this permission; the frontend only hides the name-change control for other members. This account can also use unlimited Minor Actions, including after using its daily Major Action. The community-wide busy lock still applies, and the owner still gets at most one Major Action per UTC day.
