@@ -160,7 +160,7 @@ function renderStashModal() {
     <div class="stash-row">
       <strong>${escapeHtml(item.item_name)}</strong>
       <span>${escapeHtml(item.rarity)}</span>
-      <b>${item.quantity} × ${item.exp_value}</b>
+      <b>${item.exp_value} EXP x ${item.quantity}</b>
     </div>`).join("");
   openModal("Monthly Stash", `
     <p><strong>${state?.stashExp || 0} EXP</strong> will be gained at the next 00:01 UTC monthly sale.</p>
