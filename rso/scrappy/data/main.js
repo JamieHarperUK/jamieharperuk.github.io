@@ -158,7 +158,7 @@ function renderMajorModal() {
 function renderStashModal() {
   const rows = (state?.stash || []).map((item) => `
     <div class="stash-row">
-      <strong>${escapeHtml(item.item_name)} (${item.quantity})</strong>
+      <strong>${escapeHtml(item.item_name)} <i style="font-weight: normal;">(x${item.quantity})</i></strong>
       <span>${escapeHtml(item.rarity)}</span>
       <b>${item.exp_value * item.quantity} EXP</b>
     </div>`).join("");
