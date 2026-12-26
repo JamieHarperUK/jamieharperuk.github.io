@@ -265,7 +265,8 @@ Name changes require an accepted name, and the server must reject blank names or
 - Visible active counter for Minor and Major Actions available to the logged in member
 - Ability to view the contents of Scrappy's Stash (with a refresh button, and total EXP value count too)
 - Major Actions to have the Minimum Requirements and costs preview before confirming the Action
-- Actions menu which includes a modal explaining how all the intrucacies of Community Scrappy works
+- Menu modal containing the how-to-play guide, fan-made / non-endorsement disclaimer, and recent actions
+- Minor Action tooltips explaining their Attribute benefits and drawbacks on hover or keyboard focus
 - Modal showing recent actions by other discord members (only printing their server nickname next to the Action, not their discord user id)
 - Any 'Loading', 'Success', 'Failure' or 'Cooldown' states will be clearly visible in their own respective appropriate way
 - Should be a mobile responsive UI

@@ -78,15 +78,37 @@ function renderMinorActions() {
   container.replaceChildren();
   const icons = { feed: "✚", pet: "♥", wash: "◒", play: "◆" };
   for (const [key, action] of Object.entries(state?.minor || {})) {
+    const gains = Object.entries(action.gains || {}).map(([attribute, range]) =>
+      `${ATTRIBUTE_LABELS[attribute]} +${range[0]} to +${range[1]}%`
+    );
+    const deductions = Object.entries(action.deductions || {}).map(([attribute, range]) =>
+      `${ATTRIBUTE_LABELS[attribute]} -${range[0]} to -${range[1]}%`
+    );
+    const description = [
+      gains.length ? `Benefit: ${gains.join("; ")}` : "",
+      deductions.length ? `Drawback: ${deductions.join("; ")}` : ""
+    ].filter(Boolean).join(". ");
+    const tooltipId = `minor-tooltip-${key}`;
     const button = document.createElement("button");
     button.className = "minor-action";
     button.type = "button";
     button.dataset.action = key;
+    button.setAttribute("aria-describedby", tooltipId);
     const minorAllowanceExhausted =
       !state?.member?.minorUnlimited && (state?.member?.minorRemaining ?? 0) < 1;
     button.disabled = !state?.authenticated || Boolean(state?.activeMajor) || minorAllowanceExhausted;
-    button.innerHTML = `<span>${icons[key] || "•"}</span>${escapeHtml(action.label)}`;
-    container.append(button);
+    button.innerHTML = `<span class="action-icon" aria-hidden="true">${icons[key] || "•"}</span><span class="action-label">${escapeHtml(action.label)}</span>`;
+
+    const tooltip = document.createElement("span");
+    tooltip.className = "action-tooltip";
+    tooltip.id = tooltipId;
+    tooltip.setAttribute("role", "tooltip");
+    tooltip.textContent = description;
+
+    const wrapper = document.createElement("div");
+    wrapper.className = "minor-action-wrap";
+    wrapper.append(button, tooltip);
+    container.append(wrapper);
   }
 }
 
@@ -146,20 +168,24 @@ function renderStashModal() {
   `);
 }
 
-function renderActionsModal() {
-  const recent = (state?.recent || []).map((entry) => `
+function renderMenuModal() {
+  const recent = (state?.recent || []).slice(0, 5).map((entry) => `
     <div class="how-row">
       <div><h3>${escapeHtml(entry.nickname || "Community")}</h3><p>${escapeHtml(entry.action_name || entry.action_kind)} · ${escapeHtml(entry.result || "")}</p></div>
       <span>${escapeHtml(entry.created_at ? entry.created_at.slice(11, 16) : "")} UTC</span>
     </div>`).join("");
-  openModal("How Community Scrappy Works", `
-    <div class="major-list">
-      <div class="how-row"><div><h3>Daily choices</h3><p>Each member chooses 5 Minor Actions or 1 Major Action per UTC day.</p></div></div>
-      <div class="how-row"><div><h3>Level recovery</h3><p>EXP is banked if an Attribute is below 50%. Banked EXP releases immediately when all Attributes reach 50%.</p></div></div>
-      <div class="how-row"><div><h3>Major Actions</h3><p>Major costs apply when started. Items and EXP apply when the server-owned timer completes.</p></div></div>
-      <div class="how-row"><div><h3>Monthly sale</h3><p>The Stash is sold at 00:01 UTC on the 1st of each month.</p></div></div>
+  openModal("Field Guide & Menu", `
+    <h3>How to Play</h3>
+    <div class="guide-list">
+      <article class="guide-card"><h3>Choose your daily actions</h3><p>Each member can use up to 5 Minor Actions or 1 Major Action per UTC day. Scrappy's owner has unlimited Minor Actions, but still only 1 Major Action per day.</p></article>
+      <article class="guide-card"><h3>Care for Scrappy</h3><p>Minor Actions are instant and grant 5 EXP. They also change Scrappy's Attributes by the ranges shown when you hover over or focus an action. Attributes stay between 0% and 100% and do not decay over time.</p></article>
+      <article class="guide-card"><h3>Send Scrappy out</h3><p>Major Actions require every listed Attribute minimum. Their Attribute costs apply when they start; their EXP and collected items are awarded when they finish. No actions can be started while a Major Action is in progress.</p></article>
+      <article class="guide-card"><h3>Major cooldown</h3><p>After a Major Action completes, there is a shared 30-minute cooldown before another Major Action can start. Minor Actions are allowed during this cooldown.</p></article>
+      <article class="guide-card"><h3>Level up</h3><p>EXP thresholds are cumulative. If an Attribute is below 50% when EXP reaches a level threshold, that EXP is banked until every Attribute is at least 50%.</p></article>
+      <article class="guide-card"><h3>Monthly stash sale</h3><p>Collected items stay in Scrappy's Stash until they are sold for EXP at 00:01 UTC on the first day of each month.</p></article>
     </div>
-    <h3>Recent Actions</h3>
+    <aside class="disclaimer-box"><strong>Fan-made community project</strong><p>Community Scrappy is an unofficial fan-made project and is not endorsed by Embark Studios.</p></aside>
+    <h3 class="recent-heading">Recent Actions</h3>
     <div class="major-list">${recent || "<p>No recent actions.</p>"}</div>
   `);
 }
@@ -325,7 +351,7 @@ document.addEventListener("DOMContentLoaded", () => {
   });
   document.querySelector("#major-button").addEventListener("click", renderMajorModal);
   document.querySelector("#stash-button").addEventListener("click", renderStashModal);
-  document.querySelector("#actions-button").addEventListener("click", renderActionsModal);
+  document.querySelector("#actions-button").addEventListener("click", renderMenuModal);
   document.querySelector("#rename-button").addEventListener("click", () => {
     renderRenameModal();
   });
