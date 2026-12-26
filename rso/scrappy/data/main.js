@@ -384,7 +384,7 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   loadState(true);
-  setInterval(() => loadState(false), 15000);
+  setInterval(() => loadState(false), 30000);
   countdownTimer = setInterval(updateCountdowns, 1000);
   scheduleIdleAnimation();
 });
