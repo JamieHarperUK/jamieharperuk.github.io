@@ -702,7 +702,7 @@ async function handleRequest(request, env) {
       const secure = url.protocol === "https:" ? "; Secure" : "";
       const headers = new Headers(cors);
       headers.set("Location", env.SITE_BASE_URL);
-      headers.append("Set-Cookie", `scrappy_session=${encodeURIComponent(sessionToken)}; Path=/; HttpOnly; SameSite=Lax${secure}; Max-Age=1800`);
+      headers.append("Set-Cookie", `scrappy_session=${encodeURIComponent(sessionToken)}; Path=/; HttpOnly; SameSite=None; Secure; Max-Age=1800`);
       return new Response(null, { status: 302, headers });
     } catch (error) {
       return json(500, { error: "Discord sign-in failed.", detail: String(error.message || error) }, cors);
@@ -715,7 +715,7 @@ async function handleRequest(request, env) {
       await env.DB.prepare("DELETE FROM sessions WHERE token = ?").bind(session.token).run();
     }
     const headers = new Headers(cors);
-    headers.append("Set-Cookie", "scrappy_session=; Path=/; HttpOnly; SameSite=Lax; Max-Age=0");
+    headers.append("Set-Cookie", "scrappy_session=; Path=/; HttpOnly; SameSite=None; Secure; Max-Age=0");
     return json(200, { success: true }, Object.fromEntries(headers));
   }
 

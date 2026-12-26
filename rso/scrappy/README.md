@@ -305,7 +305,7 @@ The implementation is split into the GitHub Pages frontend and a Cloudflare Work
 - `data/main.js` communicates with the Worker API and renders live game state.
 - `data/styles.css` provides the responsive RSO visual system.
 
-When deployed on the same custom domain as the Worker, set `API_BASE` to an empty value by leaving the `scrappy-api-base` meta content blank. For a separate Worker hostname, set that meta content to the Worker origin. The frontend can also set `window.SCRAPPY_API_BASE` before loading `main.js`.
+For the current `workers.dev` deployment, `index.html` sets the `scrappy-api-base` meta content to the Worker origin. Keep it as an origin only (no `/api` suffix); the frontend appends API paths itself. If the Worker URL changes, update this value and `DISCORD_OAUTH_REDIRECT_URI` together.
 
 ### Cloudflare Worker
 
